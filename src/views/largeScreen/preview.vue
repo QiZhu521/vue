@@ -1,0 +1,125 @@
+<template>
+    <div class="large-screen preview">
+        <img src="@/assets/images/largeScreen/preview/preview-top.png" alt="" class="preview-top" />
+        <div class="preview-main flex-center">
+            <div class="preview-box left-top">
+                <div class="box-content">
+                    <img src="@/assets/images/largeScreen/preview/preview-banner.png" alt="" class="box-banner" />
+                    <img src="@/assets/images/largeScreen/preview/preview-img01.png" alt="" class="box-img" />
+                </div>
+            </div>
+            <div class="preview-box right-top">
+                <div class="box-content">
+                    <img src="@/assets/images/largeScreen/preview/preview-banner.png" alt="" class="box-banner" />
+                    <img src="@/assets/images/largeScreen/preview/preview-img02.png" alt="" class="box-img" />
+                </div>
+            </div>
+            <img src="@/assets/images/largeScreen/preview/preview-center.png" alt="" class="preview-center" />
+            <div class="preview-box left-bottom">
+                <div class="box-content">
+                    <img src="@/assets/images/largeScreen/preview/preview-banner.png" alt="" class="box-banner" />
+                    <img src="@/assets/images/largeScreen/preview/preview-img03.png" alt="" class="box-img" />
+                </div>
+            </div>
+            <div class="preview-box right-bottom">
+                <div class="box-content">
+                    <img src="@/assets/images/largeScreen/preview/preview-banner.png" alt="" class="box-banner" />
+                    <img src="@/assets/images/largeScreen/preview/preview-img04.png" alt="" class="box-img" />
+                </div>
+            </div>
+        </div>
+        <img src="@/assets/images/largeScreen/preview/preview-bg.png" alt="" class="preview-bg" />
+    </div>
+</template>
+
+<script>
+export default {
+    name: 'Preview',
+};
+</script>
+
+<style lang="scss">
+#app .large-screen.preview {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .preview-top {
+        width: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 3;
+    }
+    .preview-main {
+        width: 1200px;
+        height: 700px;
+        position: relative;
+        z-index: 5;
+        .preview-box {
+            width: 250px;
+            height: 330px;
+            position: absolute;
+            &.left-top {
+                left: 0;
+                top: 0;
+            }
+            &.right-top {
+                right: 0;
+                top: 0;
+            }
+            &.left-bottom {
+                left: 0;
+                bottom: 0;
+            }
+            &.right-bottom {
+                right: 0;
+                bottom: 0;
+            }
+            .box-content {
+                width: 100%;
+                height: 100%;
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                &:hover {
+                    .box-banner {
+                        transform: translate(0, -5px);
+                    }
+                    .box-img {
+                        transform: translate(0, 10px);
+                    }
+                }
+                .box-banner {
+                    position: relative;
+                    z-index: 6;
+                    transition: all 0.5s linear;
+                }
+                .box-img {
+                    width: 100%;
+                    height: 100%;
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    z-index: 5;
+                    transition: all 0.5s linear;
+                }
+            }
+        }
+        .preview-center {
+            width: 400px;
+        }
+    }
+    .preview-bg {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1;
+    }
+}
+</style>

@@ -1,0 +1,103 @@
+#app {
+    .zutai-dashboard {
+        width: 100%;
+        min-height: 100%;
+        height: 100%;
+        background-color: #f2f2f4;
+        font-family: 'yanfan-regular';
+
+        .board-view {
+            background: none;
+        }
+
+        .board-top {
+            margin-bottom: 20px;
+
+            .top-card {
+                width: calc((100% - 60px) / 4);
+
+                .top-show {
+                    display: flex;
+                    align-items: center;
+                    box-sizing: border-box;
+                    padding-left: 100px;
+                    height: 165px;
+
+                    .card-icon {
+                        width: 86px;
+                        height: 86px;
+                        margin-right: 36px;
+                    }
+
+                    .card-name {
+                        color: #000;
+                        font-size: 16px;
+                        line-height: 22px;
+                    }
+
+                    .card-value {
+                        font-family: 'yanfan-bold';
+                        font-size: 26px;
+                        line-height: 36px;
+                        color: #000;
+                    }
+                }
+
+                .top-info {
+                    height: 117px;
+
+                    .card-value {
+                        color: #333;
+                        font-family: 'D-DIN-Bold';
+                        font-size: 38px;
+                        line-height: 38px;
+                        font-weight: bolder;
+
+                        .card-unit {
+                            font-family: 'yanfan-regular';
+                            font-size: 14px;
+                        }
+                    }
+
+                    .card-chart {
+                        width: 1;
+                    }
+                }
+            }
+        }
+
+        .board-center {
+            height: 618px;
+            margin-bottom: 20px;
+
+            .center-pie {
+                width: calc(100% - 620px);
+                height: 100%;
+            }
+
+            .center-tree {
+                width: 600px;
+                height: 100%;
+                background-color: #f2f2f4;
+
+                .base-table.el-table .el-table__cell {
+                    border-right: 0;
+                    text-align: center;
+
+                    .cell.el-tooltip > div {
+                        margin: 0;
+                    }
+                }
+            }
+        }
+
+        .board-bottom {
+            height: 640px;
+            padding-bottom: 20px;
+
+            .board-bar {
+                height: 100%;
+            }
+        }
+    }
+}

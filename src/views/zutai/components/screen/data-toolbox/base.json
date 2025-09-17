@@ -1,0 +1,331 @@
+{
+    "title": "基本",
+    "icon": "payment",
+    "opened": false,
+    "items": [
+        {
+            "text": "文字",
+            "icon": "statics/topo/images/word.png",
+            "isFontIcon": false,
+            "info": {
+                "type": "text",
+                "componentShow": [
+                    "组件颜色"
+                ],
+                "action": [],
+                "dataBind": {
+                    "queryParam": {},
+                    "imei": "",
+                    "paramField": "",
+                    "paramName": "",
+                    "driveName": "",
+                    "action": "",
+                    "paramValue": "",
+                    "redirectUrl": ""
+                },
+                "dataAction": {
+                    "imei": "",
+                    "paramField": "",
+                    "paramName": "",
+                    "paramJudge": "",
+                    "paramJudgeData": "",
+                    "rotationSpeed": "中",
+                    "translateList": []
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 100,
+                        "h": 30
+                    },
+                    "backColor": "transparent",
+                    "foreColor": "#000",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "text": "Test",
+                    "textAlign": "center",
+                    "fontSize": 14,
+                    "fontFamily": "Arial"
+                }
+            }
+        },
+        {
+            "text": "萤石云视频",
+            "icon": "statics/topo/office/dev4.png",
+            "isFontIcon": false,
+            "info": {
+                "type": "video",
+                "componentShow": [
+                    "萤石云"
+                ],
+                "action": [],
+                "dataBind": {
+                    "sn": "",
+                    "title": "",
+                    "biz": "",
+                    "queryParam": {},
+                    "channelNumber": 1,
+                    "serialNumber": "G39444019",
+                    "accessToken": "ra.do8tekoj81wjt5fq2m4xq3jpdkpdrgbk-2dnv0o87ly-1cektuw-7yqahhaxk"
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 305,
+                        "h": 157
+                    },
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)"
+                }
+            }
+        },
+        {
+            "text": "直播视频",
+            "icon": "statics/topo/office/dev4.png",
+            "isFontIcon": false,
+            "info": {
+                "type": "video-mp4",
+                "componentShow": [
+                    "直播视频"
+                ],
+                "videoUrl": "https://sf1-hscdn-tos.pstatp.com/obj/media-fe/xgplayer_doc_video/flv/xgplayer-demo-360p.flv",
+                "action": [],
+                "dataBind": {
+                    "sn": "",
+                    "title": "",
+                    "biz": "",
+                    "queryParam": {}
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 305,
+                        "h": 157
+                    },
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)"
+                }
+            }
+        },
+        {
+            "text": "通用视频",
+            "icon": "statics/topo/office/dev4.png",
+            "isFontIcon": false,
+            "info": {
+                "type": "video-play",
+                "componentShow": [
+                    "通用视频"
+                ],
+                "videoUrl": "http://clips.vorwaerts-gmbh.de/big_buck_bunny.mp4",
+                "imageUrl": "",
+                "action": [],
+                "dataBind": {
+                    "sn": "",
+                    "title": "",
+                    "biz": "",
+                    "queryParam": {}
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 305,
+                        "h": 157
+                    },
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)"
+                }
+            }
+        },
+        {
+            "text": "时间",
+            "icon": "statics/topo/images/timer.png",
+            "isFontIcon": false,
+            "info": {
+                "type": "timer",
+                "componentShow": [
+                    "组件颜色"
+                ],
+                "action": [],
+                "dataBind": {
+                    "sn": "",
+                    "title": "",
+                    "biz": "",
+                    "queryParam": {}
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 300,
+                        "h": 70
+                    },
+                    "backColor": "transparent",
+                    "foreColor": "#00CED1",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "textAlign": "center",
+                    "fontSize": 30,
+                    "fontFamily": "Arial"
+                }
+            }
+        },
+        {
+            "text": "天气",
+            "icon": "statics/topo/images/weather.png",
+            "isFontIcon": false,
+            "info": {
+                "type": "weather",
+                "componentShow": [
+                    "天气",
+                    "组件颜色"
+                ],
+                "action": [],
+                "dataBind": {
+                    "queryParam": {},
+                    "provinceCode": "",
+                    "cityCode": "",
+                    "districtCode": ""
+                },
+                "weatherDetail": {
+                    "city": "",
+                    "tem": "",
+                    "wea": "",
+                    "wea_img": "",
+                    "win": "",
+                    "win_speed": "",
+                    "humidity": "",
+                    "pressure": "",
+                    "air_level": "",
+                    "alarm": {}
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 450,
+                        "h": 180
+                    },
+                    "backColor": "#fff",
+                    "foreColor": "#000",
+                    "fontFamily": "Arial",
+                    "waterBorderWidth": 1,
+                    "waterBorderColor": "#0000",
+                    "borderRadius": 10,
+                    "weatherModel": "完整模式",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)"
+                }
+            }
+        },
+        {
+            "text": "地图",
+            "isHide": false,
+            "icon": "statics/topo/images/map.png",
+            "isFontIcon": false,
+            "info": {
+                "type": "chart-map",
+                "componentShow": [
+                    "自定义echarts",
+                    "地图文件"
+                ],
+                "action": [],
+                "dataBind": {
+                    "echartOption": "",
+                    "echartRun": 0,
+                    "echartData": "",
+                    "mapAddress": "北京",
+                    "mapUrl": "https://www.isqqw.com/asset/get/areas_v3/country/china.json",
+                    "paramData": [
+                        {
+                            "key": "",
+                            "value": ""
+                        }
+                    ],
+                    "bodyDataTable": [
+                        {
+                            "key": "",
+                            "value": ""
+                        }
+                    ],
+                    "headerData": [
+                        {
+                            "key": "",
+                            "value": ""
+                        }
+                    ]
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 300,
+                        "h": 300
+                    },
+                    "backColor": "white",
+                    "foreColor": "#000",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)"
+                }
+            }
+        },
+        {
+            "text": "图表",
+            "icon": "statics/topo/images/echart.png",
+            "isFontIcon": false,
+            "isHide": false,
+            "info": {
+                "type": "chart-wrapper",
+                "componentShow": [
+                    "自定义echarts"
+                ],
+                "action": [],
+                "dataBind": {
+                    "echartOption": "",
+                    "echartRun": 0,
+                    "paramData": [
+                        {
+                            "key": "",
+                            "value": ""
+                        }
+                    ],
+                    "bodyDataTable": [
+                        {
+                            "key": "",
+                            "value": ""
+                        }
+                    ],
+                    "headerData": [
+                        {
+                            "key": "",
+                            "value": ""
+                        }
+                    ]
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 300,
+                        "h": 300
+                    },
+                    "backColor": "rgba(0, 0, 0, 0)",
+                    "foreColor": "#000",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)"
+                }
+            }
+        }
+    ]
+}

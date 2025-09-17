@@ -1,0 +1,76 @@
+.bigScreen {
+    &.fulll {
+        width: 100vw;
+        height: 100vh;
+    }
+
+    height:100%;
+    padding: 20px;
+    background-color:#f8f8f8;
+
+    .chart-card {
+        height: 200px;
+        background-color: #fff;
+        box-sizing: border-box;
+
+        .card-show {
+            height: 120px;
+            color: #000;
+            margin-bottom: 10px;
+
+            .card-left {
+                .card-title {
+                    font-size: 18px;
+                }
+
+                .card-value {
+                    font-size: 32px;
+                    margin: 20px 0;
+
+                    .card-unit {
+                        color: #999;
+                        font-size: 16px;
+                    }
+                }
+            }
+
+            .card-right {
+                .card-img {
+                    width: 80px;
+                }
+            }
+        }
+
+        .card-content {
+            .card-label {
+                font-size: 16px;
+                line-height: 30px;
+
+                .card-point {
+                    display: inline-block;
+                    width: 8px;
+                    height: 8px;
+                    border-radius: 50%;
+                    margin-right: 5px;
+                }
+            }
+        }
+    }
+
+    .line-chart {
+        height: 350px;
+        margin: 20px 0;
+        position: relative;
+
+        .date-type {
+            position: absolute;
+            right: 40px;
+            top: 20px;
+            z-index: 99;
+        }
+    }
+
+    .bar-chart {
+        height: 290px;
+    }
+}

@@ -1,0 +1,291 @@
+{
+    "title": "基本形状",
+    "icon": "payment",
+    "opened": false,
+    "items": [
+        {
+            "text": "三角",
+            "icon": "views/zutai/components/topo/images/triangle.png",
+            "info": {
+                "icon": "views/zutai/components/topo/images/triangle.png",
+                "type": "triangle",
+                "qIcon": "change_history",
+                "componentShow": [
+                    "组件颜色",
+                    "组件填充",
+                    "参数绑定"
+                ],
+                "action": [],
+                "dataBind": {
+                    "sn": "",
+                    "title": "",
+                    "biz": "",
+                    "queryParam": {},
+                    "stateList": []
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 200,
+                        "h": 200
+                    },
+                    "backColor": "transparent",
+                    "foreColor": "grey",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)"
+                }
+            }
+        },
+        {
+            "text": "矩形",
+            "icon": "views/zutai/components/topo/images/rect.png",
+            "info": {
+                "icon": "views/zutai/components/topo/images/rect.png",
+                "type": "rect",
+                "qIcon": "stop",
+                "componentShow": [
+                    "组件颜色",
+                    "组件填充",
+                    "参数绑定"
+                ],
+                "action": [],
+                "dataBind": {
+                    "sn": "",
+                    "title": "",
+                    "biz": "",
+                    "queryParam": {},
+                    "stateList": []
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 100,
+                        "h": 200
+                    },
+                    "backColor": "transparent",
+                    "foreColor": "grey",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "radius": 0
+                }
+            }
+        },
+        {
+            "text": "圆形",
+            "icon": "views/zutai/components/topo/images/circular.png",
+            "info": {
+                "icon": "views/zutai/components/topo/images/circular.png",
+                "type": "circular",
+                "qIcon": "fiber_manual_record",
+                "componentShow": [
+                    "组件颜色",
+                    "组件填充",
+                    "参数绑定"
+                ],
+                "action": [],
+                "dataBind": {
+                    "sn": "",
+                    "title": "",
+                    "biz": "",
+                    "queryParam": {},
+                    "stateList": []
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 200,
+                        "h": 200
+                    },
+                    "backColor": "transparent",
+                    "foreColor": "grey",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)"
+                }
+            }
+        },
+        {
+            "text": "直线",
+            "icon": "views/zutai/components/topo/images/line.png",
+            "info": {
+                "icon": "views/zutai/components/topo/images/line.png",
+                "type": "line",
+                "qIcon": "remove",
+                "componentShow": [
+                    "组件颜色",
+                    "组件填充",
+                    "参数绑定"
+                ],
+                "action": [],
+                "dataBind": {
+                    "sn": "",
+                    "title": "",
+                    "biz": "",
+                    "queryParam": {},
+                    "stateList": []
+                },
+                "style": {
+                    "position": {
+                        "x": 100,
+                        "y": 100,
+                        "w": 300,
+                        "h": 30
+                    },
+                    "backColor": "transparent",
+                    "foreColor": "grey",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "lineWidth": 2
+                }
+            }
+        },
+        {
+            "text": "线段",
+            "icon": "views/zutai/components/topo/images/line-arrow.png",
+            "info": {
+                "type": "line-arrow",
+                "icon": "views/zutai/components/topo/images/line-arrow.png",
+                "componentShow": [
+                    "组件颜色",
+                    "组件填充",
+                    "参数绑定"
+                ],
+                "action": [],
+                "dataBind": {
+                    "sn": "",
+                    "title": "",
+                    "biz": "",
+                    "queryParam": {},
+                    "stateList": []
+                },
+                "style": {
+                    "position": {
+                        "x": 100,
+                        "y": 100,
+                        "w": 600,
+                        "h": 300
+                    },
+                    "backColor": "transparent",
+                    "foreColor": "grey",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "lineWidth": 2,
+                    "points": [
+                        {
+                            "x": 20,
+                            "y": 10
+                        },
+                        {
+                            "x": 100,
+                            "y": 10
+                        },
+                        {
+                            "x": 200,
+                            "y": 10
+                        },
+                        {
+                            "x": 300,
+                            "y": 10
+                        },
+                        {
+                            "x": 400,
+                            "y": 10
+                        },
+                        {
+                            "x": 500,
+                            "y": 10
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "text": "曲线",
+            "icon": "views/zutai/components/topo/images/quxian.png",
+            "info": {
+                "type": "bizier-curve-arrow",
+                "icon": "views/zutai/components/topo/images/quxian.png",
+                "componentShow": [
+                    "组件颜色",
+                    "组件填充",
+                    "参数绑定"
+                ],
+                "action": [],
+                "dataBind": {
+                    "stateList": []
+                },
+                "style": {
+                    "position": {
+                        "x": 100,
+                        "y": 100,
+                        "w": 300,
+                        "h": 80
+                    },
+                    "backColor": "transparent",
+                    "foreColor": "grey",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "lineWidth": 2,
+                    "points": [
+                        {
+                            "x": 20,
+                            "y": 20
+                        },
+                        {
+                            "x": 20,
+                            "y": 100
+                        },
+                        {
+                            "x": 200,
+                            "y": 100
+                        },
+                        {
+                            "x": 200,
+                            "y": 20
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "text": "竖线",
+            "icon": "views/zutai/components/topo/images/shuxian.png",
+            "info": {
+                "type": "line",
+                "icon": "views/zutai/components/topo/images/shuxian.png",
+                "direction": "vertical",
+                "componentShow": [
+                    "组件颜色",
+                    "组件填充",
+                    "参数绑定"
+                ],
+                "action": [],
+                "dataBind": {
+                    "stateList": []
+                },
+                "style": {
+                    "position": {
+                        "x": 100,
+                        "y": 100,
+                        "w": 30,
+                        "h": 200
+                    },
+                    "backColor": "transparent",
+                    "foreColor": "grey",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "lineWidth": 2
+                }
+            }
+        }
+    ]
+}

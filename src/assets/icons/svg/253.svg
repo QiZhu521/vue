@@ -1,0 +1,10 @@
+<svg viewBox="0 0 25.2952 25.2949" fill="none" xmlns="http://www.w3.org/2000/svg" class="design-iconfont">
+    <path d="M20.77 20.77C22.86 18.69 24.14 15.82 24.14 12.64C24.14 9.47 22.86 6.59 20.77 4.51C18.69 2.43 15.82 1.14 12.64 1.14C9.47 1.14 6.59 2.43 4.51 4.51C2.43 6.59 1.14 9.47 1.14 12.64C1.14 15.82 2.43 18.69 4.51 20.77C6.59 22.86 9.47 24.14 12.64 24.14C15.82 24.14 18.69 22.86 20.77 20.77Z"
+          stroke="#1F2D35" stroke-width="2.295048" stroke-linejoin="round"/>
+    <path d="M12.64 5.17C13.44 5.17 14.08 5.81 14.08 6.6C14.08 7.4 13.44 8.04 12.64 8.04C11.85 8.04 11.21 7.4 11.21 6.6C11.21 5.81 11.85 5.17 12.64 5.17Z"
+          fill="#1F2D35" fill-rule="evenodd"/>
+    <path d="M12.93 18.39L12.93 10.34L12.36 10.34L11.78 10.34" stroke="#1F2D35" stroke-width="2.295048"
+          stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M10.92 18.39L14.94 18.39" stroke="#1F2D35" stroke-width="2.295048" stroke-linejoin="round"
+          stroke-linecap="round"/>
+</svg>

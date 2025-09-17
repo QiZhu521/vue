@@ -1,0 +1,16 @@
+<svg viewBox="0 0 25.0112 25.2949" fill="none" xmlns="http://www.w3.org/2000/svg" class="design-iconfont">
+    <path d="M8.53 8.04C9.78 8.04 10.8 7.01 10.8 5.74C10.8 4.47 9.78 3.44 8.53 3.44C7.27 3.44 6.25 4.47 6.25 5.74C6.25 7.01 7.27 8.04 8.53 8.04Z"
+          stroke="#1F2D35" stroke-width="2.295048" stroke-linejoin="round"/>
+    <path d="M18.75 14.94C20 14.94 21.02 13.91 21.02 12.64C21.02 11.37 20 10.34 18.75 10.34C17.49 10.34 16.48 11.37 16.48 12.64C16.48 13.91 17.49 14.94 18.75 14.94Z"
+          stroke="#1F2D35" stroke-width="2.295048" stroke-linejoin="round"/>
+    <path d="M8.53 21.84C9.78 21.84 10.8 20.81 10.8 19.54C10.8 18.27 9.78 17.24 8.53 17.24C7.27 17.24 6.25 18.27 6.25 19.54C6.25 20.81 7.27 21.84 8.53 21.84Z"
+          stroke="#1F2D35" stroke-width="2.295048" stroke-linejoin="round"/>
+    <path d="M1.14 19.54L6.25 19.54" stroke="#1F2D35" stroke-width="2.295048" stroke-linecap="round"/>
+    <path d="M10.8 19.54L23.86 19.54" stroke="#1F2D35" stroke-width="2.295048" stroke-linecap="round"/>
+    <path d="M1.14 5.74L6.25 5.74" stroke="#1F2D35" stroke-width="2.295048" stroke-linecap="round"/>
+    <path d="M10.8 5.74L23.86 5.74" stroke="#1F2D35" stroke-width="2.295048" stroke-linecap="round"/>
+    <path d="M1.14 1.14L1.14 24.14" stroke="#1F2D35" stroke-width="2.295048" stroke-linejoin="round"
+          stroke-linecap="round"/>
+    <path d="M1.14 12.64L16.48 12.64" stroke="#1F2D35" stroke-width="2.295048" stroke-linecap="round"/>
+    <path d="M21.02 12.64L23.86 12.64" stroke="#1F2D35" stroke-width="2.295048" stroke-linecap="round"/>
+</svg>

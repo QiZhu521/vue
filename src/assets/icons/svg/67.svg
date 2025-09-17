@@ -1,0 +1,10 @@
+<svg viewBox="0 0 22.3566 24.2996" fill="none" xmlns="http://www.w3.org/2000/svg" class="design-iconfont">
+    <path d="M21.14 20.25L5.03 20.25C2.81 20.25 1.14 18.51 1.14 16.2C1.14 13.88 2.81 12.14 5.03 12.14L8.36 12.14"
+          stroke="#1F2D35" stroke-width="2.295048" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M8.36 12.14L17.25 12.14C19.48 12.14 21.14 10.41 21.14 8.09C21.14 5.77 19.48 4.04 17.25 4.04L7.25 4.04"
+          stroke="#1F2D35" stroke-width="2.295048" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M18.36 23.14L21.14 20.25L18.36 17.35" stroke="#1F2D35" stroke-width="2.295048" stroke-linejoin="round"
+          stroke-linecap="round"/>
+    <path transform="rotate(180 2.240415 2.02112)" stroke="#1F2D35" stroke-width="2.295048"
+          d="M0 -2.894732A2.777777 2.894732 0 1 0 0 2.894732A2.777777 2.894732 0 1 0 0 -2.894732Z"/>
+</svg>

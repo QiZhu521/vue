@@ -1,0 +1,1038 @@
+{
+    "title": "基本",
+    "icon": "payment",
+    "opened": false,
+    "items": [
+        {
+            "text": "跑马灯",
+            "icon": "views/zutai/components/topo/images/lunbo-text.png",
+            "isFontIcon": false,
+            "info": {
+                "type": "scroll-text",
+                "icon": "views/zutai/components/topo/images/lunbo-text.png",
+                "componentShow": ["组件颜色", "动画", "跑马灯", "文字绑定"],
+                "action": [],
+                "dataBind": {
+                    "echartData": "",
+                    "paramData": [
+                        {
+                            "key": "",
+                            "value": ""
+                        }
+                    ],
+                    "bodyDataTable": [
+                        {
+                            "key": "",
+                            "value": ""
+                        }
+                    ],
+                    "headerData": [
+                        {
+                            "key": "",
+                            "value": ""
+                        }
+                    ]
+                },
+                "dataAction": {},
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 400,
+                        "h": 60
+                    },
+                    "backColor": "transparent",
+                    "foreColor": "aqua",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "text": "这是一段跑马灯效果的文字。",
+                    "fontSize": 30,
+                    "fontFamily": "Arial",
+                    "fontWeight": 100,
+                    "carouselTime": 10
+                }
+            }
+        },
+        {
+            "text": "轮播图",
+            "icon": "views/zutai/components/topo/images/lunbo.png",
+            "info": {
+                "type": "carousel",
+                "icon": "views/zutai/components/topo/images/lunbo.png",
+                "componentShow": ["轮播图"],
+                "action": [],
+                "dataBind": {},
+                "dataAction": {},
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 500,
+                        "h": 250
+                    },
+                    "backColor": "#fff",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "trigger": "click",
+                    "interval": 3,
+                    "type": "",
+                    "carouselNum": 3,
+                    "carouselImageList": ["views/zutai/components/topo/images/lunbo.png", "views/zutai/components/topo/images/lunbo.png", "views/zutai/components/topo/images/lunbo.png"]
+                }
+            }
+        },
+        {
+            "text": "表格",
+            "icon": "views/zutai/components/topo/images/table.png",
+            "info": {
+                "type": "table",
+                "icon": "views/zutai/components/topo/images/table.png",
+                "componentShow": ["表格"],
+                "action": [],
+                "dataBind": {},
+                "dataAction": {},
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 500,
+                        "h": 250
+                    },
+                    "backColor": "#fff",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "outBorderWidth": 1,
+                    "outBorderColor": "#F0F0F0",
+                    "outBorderStyle": "none",
+                    "innerBorderWidth": 1,
+                    "innerBorderColor": "#1e1e1e",
+                    "innerBorderStyle": "solid",
+                    "rowNum": 5,
+                    "columnNum": 5
+                }
+            }
+        },
+        {
+            "text": "面板",
+            "icon": "views/zutai/components/topo/images/panel.png",
+            "info": {
+                "type": "panel",
+                "icon": "views/zutai/components/topo/images/panel.png",
+                "componentShow": ["组态界面"],
+                "action": [],
+                "dataBind": {
+                    "queryParam": {},
+                    "ztPageData": ""
+                },
+                "dataAction": {},
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 600,
+                        "h": 600
+                    },
+                    "backColor": "#fff",
+                    "foreColor": "#000",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "waterBorderWidth": 1,
+                    "waterBorderColor": "#0000",
+                    "borderRadius": 10
+                }
+            }
+        },
+        {
+            "text": "文字",
+            "icon": "views/zutai/components/topo/images/word.png",
+            "isFontIcon": false,
+            "info": {
+                "type": "text",
+                "icon": "views/zutai/components/topo/images/word.png",
+                "componentShow": ["单击", "组件颜色", "动画"],
+                "action": [],
+                "dataBind": {
+                    "queryParam": {},
+                    "imei": "",
+                    "paramField": "",
+                    "paramName": "",
+                    "driveName": "",
+                    "action": "",
+                    "paramValue": "",
+                    "redirectUrl": "",
+                    "xyAction": false,
+                    "xzAction": false,
+                    "ssAction": false,
+                    "hdAction": false,
+                    "djAction": false
+                },
+                "dataAction": {
+                    "imei": "",
+                    "paramField": "",
+                    "paramName": "",
+                    "paramJudge": "",
+                    "paramJudgeData": "",
+                    "rotationSpeed": "中",
+                    "translateList": []
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 100,
+                        "h": 30
+                    },
+                    "backColor": "transparent",
+                    "foreColor": "#000",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "text": "Test",
+                    "textAlign": "center",
+                    "fontSize": 14,
+                    "fontFamily": "Arial",
+                    "fontWeight": 100
+                }
+            }
+        },
+        {
+            "text": "运算符",
+            "icon": "views/zutai/components/topo/images/operator.png",
+            "isFontIcon": false,
+            "info": {
+                "type": "text",
+                "icon": "views/zutai/components/topo/images/operator.png",
+                "componentShow": ["点位计算", "单击", "计算", "组件颜色", "动画"],
+                "action": [],
+                "operateResult": "",
+                "dataBind": [],
+                "dataAction": {
+                    "imei": "",
+                    "paramField": "",
+                    "paramName": "",
+                    "paramJudge": "",
+                    "paramJudgeData": "",
+                    "rotationSpeed": "中",
+                    "translateList": []
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 50,
+                        "h": 50
+                    },
+                    "backColor": "#fff",
+                    "foreColor": "#000",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "textAlign": "center",
+                    "fontSize": 14,
+                    "fontFamily": "Arial",
+                    "text": "0",
+                    "fontWeight": 100
+                }
+            }
+        },
+        {
+            "text": "数显框",
+            "icon": "views/zutai/components/topo/images/number.png",
+            "info": {
+                "type": "text",
+                "icon": "views/zutai/components/topo/images/number.png",
+                "componentShow": ["参数绑定", "单击", "组件颜色", "动画", "状态字段"],
+                "action": [],
+                "dataBind": {
+                    "queryParam": {},
+                    "imei": "",
+                    "paramField": "",
+                    "paramName": "",
+                    "driveName": "",
+                    "action": "",
+                    "paramValue": "",
+                    "redirectUrl": "",
+                    "paramUnit": "",
+                    "stateTextList": [],
+                    "xyAction": false,
+                    "xzAction": false,
+                    "ssAction": false,
+                    "hdAction": false,
+                    "djAction": false
+                },
+                "dataAction": {
+                    "imei": "",
+                    "paramField": "",
+                    "paramName": "",
+                    "paramJudge": "",
+                    "paramJudgeData": "",
+                    "rotationSpeed": "中",
+                    "translateList": []
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 50,
+                        "h": 50
+                    },
+                    "backColor": "#fff",
+                    "foreColor": "#000",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "textAlign": "center",
+                    "fontSize": 14,
+                    "fontFamily": "Arial",
+                    "text": "0",
+                    "fontWeight": 100
+                }
+            }
+        },
+        {
+            "text": "状态开关",
+            "icon": "views/zutai/components/topo/images/switch.png",
+            "info": {
+                "type": "imageSwitch",
+                "icon": "views/zutai/components/topo/images/switch.png",
+                "componentShow": ["状态开关", "参数绑定", "单击", "组件颜色", "设备状态", "滤镜渲染"],
+                "action": [],
+                "dataBind": {
+                    "queryParam": {},
+                    "stateList": [],
+                    "imei": "",
+                    "paramName": "",
+                    "paramField": "",
+                    "paramValue": "",
+                    "shutImageUrl": "",
+                    "openImageUrl": "",
+                    "warnImageUrl": "",
+                    "driveName": "",
+                    "action": "",
+                    "redirectUrl": "",
+                    "controValue": "",
+                    "activeName": "变量状态",
+                    "xyAction": false,
+                    "xzAction": false,
+                    "ssAction": false,
+                    "hdAction": false,
+                    "djAction": false
+                },
+                "dataAction": {
+                    "actualValue": "",
+                    "paramJudge": "",
+                    "paramJudgeData": "",
+                    "paramJudge01": "",
+                    "paramJudgeData01": ""
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 50,
+                        "h": 50
+                    },
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "url": ""
+                }
+            }
+        },
+        {
+            "text": "水流",
+            "icon": "views/zutai/components/topo/images/water.png",
+            "info": {
+                "type": "flow-bar-dynamic",
+                "icon": "views/zutai/components/topo/images/water.png",
+                "componentShow": ["参数绑定", "运算绑定", "组件颜色", "水流"],
+                "action": [],
+                "dataBind": {
+                    "queryParam": {},
+                    "imei": "",
+                    "paramField": "",
+                    "paramValue": "",
+                    "activeName": "变量选择"
+                },
+                "operateBind": "",
+                "operateList": [],
+                "dataAction": {
+                    "direction": "",
+                    "paramJudge": "",
+                    "paramJudgeData": "",
+                    "direction01": "",
+                    "paramJudge01": "",
+                    "paramJudgeData01": ""
+                },
+                "style": {
+                    "position": {
+                        "x": 100,
+                        "y": 100,
+                        "w": 320,
+                        "h": 50
+                    },
+                    "backColor": "#6D7B92",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "foreColor": "#F1A94B",
+                    "lineHeight": 10,
+                    "direction": "水平",
+                    "animations": "正向",
+                    "speed": "中",
+                    "lineWidth": 15,
+                    "lineInterval": 20,
+                    "lineType": "矩形",
+                    "anchorPointNum": 6,
+                    "spotPoints": []
+                }
+            }
+        },
+        {
+            "text": "液位",
+            "icon": "views/zutai/components/topo/images/yewei.png",
+            "info": {
+                "type": "chart-water",
+                "icon": "views/zutai/components/topo/images/yewei.png",
+                "componentShow": ["参数绑定"],
+                "action": [],
+                "dataBind": {
+                    "sn": "",
+                    "title": "",
+                    "biz": "",
+                    "queryParam": {},
+                    "imei": "",
+                    "paramName": "",
+                    "paramField": "",
+                    "paramValue": 50
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 200,
+                        "h": 200
+                    },
+                    "backColor": "transparent",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "waterShape": "container",
+                    "waterColor": "#1cb5fc",
+                    "waterFontSize": 12,
+                    "waterBorderWidth": 1,
+                    "waterBorderColor": "#fff",
+                    "waterBackColor": "transparent"
+                }
+            }
+        },
+        {
+            "text": "摄像头",
+            "icon": "views/zutai/components/topo/images/office/dev4.png",
+            "info": {
+                "type": "device-sip",
+                "componentShow": ["摄像头"],
+                "deviceChannel": {},
+                "action": [],
+                "dataBind": {
+                    "sn": "",
+                    "title": "",
+                    "biz": "",
+                    "queryParam": {}
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 305,
+                        "h": 157
+                    },
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)"
+                }
+            }
+        },
+        {
+            "text": "直播视频",
+            "icon": "views/zutai/components/topo/images/office/device.png",
+            "info": {
+                "type": "video-mp4",
+                "icon": "views/zutai/components/topo/images/office/device.png",
+                "componentShow": ["直播视频"],
+                "videoUrl": "https://sf1-hscdn-tos.pstatp.com/obj/media-fe/xgplayer_doc_video/flv/xgplayer-demo-360p.flv",
+                "action": [],
+                "dataBind": {
+                    "sn": "",
+                    "title": "",
+                    "biz": "",
+                    "queryParam": {}
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 305,
+                        "h": 157
+                    },
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)"
+                }
+            }
+        },
+        {
+            "text": "通用视频",
+            "icon": "views/zutai/components/topo/images/office/dev-pulic.png",
+            "info": {
+                "type": "video-play",
+                "icon": "views/zutai/components/topo/images/office/dev-pulic.png",
+                "componentShow": ["通用视频"],
+                "videoUrl": "http://clips.vorwaerts-gmbh.de/big_buck_bunny.mp4",
+                "imageUrl": "",
+                "action": [],
+                "dataBind": {
+                    "sn": "",
+                    "title": "",
+                    "biz": "",
+                    "queryParam": {}
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 305,
+                        "h": 157
+                    },
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)"
+                }
+            }
+        },
+        {
+            "text": "时间",
+            "icon": "views/zutai/components/topo/images/timer.png",
+            "info": {
+                "type": "timer",
+                "icon": "views/zutai/components/topo/images/timer.png",
+                "componentShow": ["组件颜色"],
+                "action": [],
+                "dataBind": {
+                    "sn": "",
+                    "title": "",
+                    "biz": "",
+                    "queryParam": {}
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 300,
+                        "h": 70
+                    },
+                    "backColor": "transparent",
+                    "foreColor": "#00CED1",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "textAlign": "center",
+                    "fontSize": 30,
+                    "fontFamily": "Arial"
+                }
+            }
+        },
+        {
+            "text": "百度地图",
+            "icon": "views/zutai/components/topo/images/baidumap.png",
+            "info": {
+                "type": "map",
+                "icon": "views/zutai/components/topo/images/baidumap.png",
+                "action": [],
+                "dataBind": {
+                    "queryParam": {}
+                },
+                "componentShow": ["百度地图"],
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1200,
+                        "h": 600
+                    },
+                    "zIndex": 1,
+                    "mapModel": "normal",
+                    "transform": 0,
+                    "transformType": "rotate(0deg)"
+                }
+            }
+        },
+        {
+            "text": "高德地图",
+            "icon": "views/zutai/components/topo/images/gaodemap.png",
+            "info": {
+                "type": "gd-map",
+                "icon": "views/zutai/components/topo/images/gaodemap.png",
+                "action": [],
+                "dataBind": {
+                    "queryParam": {}
+                },
+                "componentShow": ["高德地图"],
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1200,
+                        "h": 600
+                    },
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "mapModel": "normal",
+                    "mapContent": ["bg", "road", "building", "point"],
+                    "mapType": "3D",
+                    "zoom": 15,
+                    "pitch": 50,
+                    "skyColor": "#53A9DE"
+                }
+            }
+        },
+        {
+            "text": "天气",
+            "icon": "views/zutai/components/topo/images/weather.png",
+            "info": {
+                "type": "weather",
+                "icon": "views/zutai/components/topo/images/weather.png",
+                "componentShow": ["天气", "组件颜色"],
+                "action": [],
+                "dataBind": {
+                    "queryParam": {},
+                    "provinceCode": "",
+                    "cityCode": "",
+                    "districtCode": ""
+                },
+                "weatherDetail": {
+                    "city": "",
+                    "tem": "",
+                    "wea": "",
+                    "wea_img": "",
+                    "win": "",
+                    "win_speed": "",
+                    "humidity": "",
+                    "pressure": "",
+                    "air_level": "",
+                    "alarm": {}
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 450,
+                        "h": 180
+                    },
+                    "backColor": "#fff",
+                    "foreColor": "#000",
+                    "fontFamily": "Arial",
+                    "waterBorderWidth": 1,
+                    "waterBorderColor": "#0000",
+                    "borderRadius": 10,
+                    "weatherModel": "完整模式",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)"
+                }
+            }
+        },
+        {
+            "text": "能源监控",
+            "icon": "views/zutai/components/topo/images/energy-monitoring.png",
+            "info": {
+                "type": "realData",
+                "icon": "views/zutai/components/topo/images/energy-monitoring.png",
+                "componentShow": ["组件颜色"],
+                "action": [],
+                "dataBind": {
+                    "queryParam": {}
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1000,
+                        "h": 300
+                    },
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "rowNum": 5,
+                    "foreColor": "#fff",
+                    "headerBGC": "#00BAFF",
+                    "oddRowBGC": "#003B51",
+                    "evenRowBGC": "#0A2732",
+                    "waitTime": 2000,
+                    "headerHeight": 35,
+                    "columnWidth": "60,160,160",
+                    "align": ["center"],
+                    "index": true,
+                    "carousel": "single",
+                    "indexHeader": "序号"
+                }
+            }
+        },
+        {
+            "text": "报警记录",
+            "icon": "views/zutai/components/topo/images/warn.png",
+            "info": {
+                "type": "warn",
+                "icon": "views/zutai/components/topo/images/warn.png",
+                "componentShow": ["组件颜色","表格"],
+                "action": [],
+                "dataBind": {
+                    "queryParam": {}
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1000,
+                        "h": 110
+                    },
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "rowNum": 5,
+                    "foreColor": "#000",
+                    "headerBGC": "#00BAFF",
+                    "oddRowBGC": "#003B51",
+                    "evenRowBGC": "#0A2732",
+                    "waitTime": 2000,
+                    "headerHeight": 35,
+                    "columnWidth": "60,160,160",
+                    "align": ["center"],
+                    "index": true,
+                    "carousel": "single",
+                    "indexHeader": "序号"
+                }
+            }
+        },
+        {
+            "text": "告警弹窗",
+            "icon": "views/zutai/components/topo/images/warn-notice.png",
+            "info": {
+                "type": "warn-notice",
+                "icon": "views/zutai/components/topo/images/warn-notice.png",
+                "componentShow": ["组件颜色"],
+                "action": [],
+                "dataBind": {
+                    "queryParam": {}
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 320,
+                        "h": 570
+                    },
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "rowNum": 5,
+                    "foreColor": "#fdcf36",
+                    "backColor": "rgba(0, 0, 0, 0.2)",
+                    "waitTime": 2000,
+                    "headerHeight": 35,
+                    "columnWidth": "60,160,160",
+                    "align": ["center"],
+                    "index": true,
+                    "carousel": "single",
+                    "indexHeader": "序号"
+                }
+            }
+        },
+        {
+            "text": "维修记录",
+            "icon": "views/zutai/components/topo/images/repair.png",
+            "info": {
+                "type": "order",
+                "icon": "views/zutai/components/topo/images/repair.png",
+                "componentShow": ["组件颜色"],
+                "action": [],
+                "dataBind": {
+                    "queryParam": {}
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1000,
+                        "h": 110
+                    },
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "rowNum": 5,
+                    "foreColor": "#000",
+                    "headerBGC": "#00BAFF",
+                    "oddRowBGC": "#003B51",
+                    "evenRowBGC": "#0A2732",
+                    "waitTime": 2000,
+                    "headerHeight": 35,
+                    "columnWidth": "60,160,160",
+                    "align": ["center"],
+                    "index": true,
+                    "carousel": "single",
+                    "indexHeader": "序号"
+                }
+            }
+        },
+        {
+            "text": "历史报表",
+            "icon": "views/zutai/components/topo/images/history.png",
+            "info": {
+                "type": "history",
+                "icon": "views/zutai/components/topo/images/history.png",
+                "componentShow": ["组件颜色"],
+                "action": [],
+                "dataBind": {
+                    "queryParam": {}
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1000,
+                        "h": 110
+                    },
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "rowNum": 5,
+                    "foreColor": "#000",
+                    "headerBGC": "#00BAFF",
+                    "oddRowBGC": "#003B51",
+                    "evenRowBGC": "#0A2732",
+                    "waitTime": 2000,
+                    "headerHeight": 35,
+                    "columnWidth": "60,160,160",
+                    "align": ["center"],
+                    "index": true,
+                    "carousel": "single",
+                    "indexHeader": "序号"
+                }
+            }
+        },
+        {
+            "text": "3D模型",
+            "isHide": false,
+            "icon": "views/zutai/components/topo/images/3d.png",
+            "info": {
+                "type": "3D-loader",
+                "icon": "views/zutai/components/topo/images/3d.png",
+                "componentShow": ["3D模型"],
+                "modelUrl": "",
+                "imageUrl": "",
+                "action": [],
+                "dataBind": {
+                    "sn": "",
+                    "title": "",
+                    "biz": ""
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 500,
+                        "h": 500
+                    },
+                    "backColor": "#0000",
+                    "transform": 0,
+                    "transformType": "rotate(0deg)"
+                },
+                "loader": {
+                    "enablePan": true,
+                    "enableZoom": true,
+                    "enableRotate": true,
+                    "autoPlay": true,
+                    "showFps": true,
+                    "filePath": [],
+                    "position": [],
+                    "rotation": [],
+                    "scale": []
+                }
+            }
+        },
+        {
+            "text": "三维场景",
+            "icon": "views/zutai/components/topo/images/3w.png",
+            "info": {
+                "type": "3D-model",
+                "icon": "views/zutai/components/topo/images/3w.png",
+                "componentShow": ["三维"],
+                "modelUrl": "",
+                "imageUrl": "",
+                "action": [],
+                "dataBind": {
+                    "sn": "",
+                    "title": "",
+                    "biz": ""
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1920,
+                        "h": 1080
+                    },
+                    "backColor": "#0000",
+                    "zIndex": -9999,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)"
+                }
+            }
+        },
+        {
+            "text": "VR场景",
+            "icon": "views/zutai/components/topo/images/vr.png",
+            "info": {
+                "type": "VR",
+                "icon": "views/zutai/components/topo/images/vr.png",
+                "selectVRId": "",
+                "componentShow": ["VR"],
+                "modelUrl": "",
+                "imageUrl": "",
+                "action": [],
+                "dataBind": {
+                    "sn": "",
+                    "title": "",
+                    "biz": ""
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1920,
+                        "h": 1080
+                    },
+                    "backColor": "#0000",
+                    "zIndex": -9999,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "url": "",
+                    "markers": []
+                }
+            }
+        },
+        {
+            "text": "远程网页",
+            "icon": "views/zutai/components/topo/images/webpage.png",
+            "info": {
+                "type": "luck-draw",
+                "icon": "views/zutai/components/topo/images/webpage.png",
+                "componentShow": ["远程网页"],
+                "modelUrl": "",
+                "action": [],
+                "dataBind": {
+                    "sn": "",
+                    "title": "",
+                    "biz": ""
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 494,
+                        "h": 216
+                    },
+                    "backColor": "#0000",
+                    "zIndex": 0,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)"
+                }
+            }
+        },
+        {
+            "text": "SNMP协议响应数据",
+            "icon": "views/zutai/components/topo/images/snmp-argeement.png",
+            "info": {
+                "type": "snmp",
+                "icon": "views/zutai/components/topo/images/snmp-argeement.png",
+                "componentShow": ["SNMP协议响应数据"],
+                "action": [],
+                "dataBind": {
+                    "queryParam": {}
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 568,
+                        "h": 300
+                    },
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "rowNum": 5,
+                    "header": [],
+                    "foreColor": "#000",
+                    "backColor": "#fff",
+                    "headerBGC": "#00BAFF",
+                    "oddRowBGC": "#003B51",
+                    "evenRowBGC": "#0A2732",
+                    "waitTime": 2000,
+                    "headerHeight": 35,
+                    "columnWidth": "160,160,160",
+                    "align": ["center"],
+                    "index": true,
+                    "carousel": "single",
+                    "indexHeader": "序号"
+                }
+            }
+        },
+        {
+            "text": "Snmp协议Oid",
+            "icon": "views/zutai/components/topo/images/snmp-oid.png",
+            "info": {
+                "type": "snmpOid",
+                "icon": "views/zutai/components/topo/images/warn.png",
+                "componentShow": ["Snmp协议Oid"],
+                "action": [],
+                "dataBind": {
+                    "oid": null,
+                    "oidName": null,
+                    "total": 0,
+                    "SNMPList": [],
+                    "queryParam": {}
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 568,
+                        "h": 300
+                    },
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)",
+                    "rowNum": 5,
+                    "header": [],
+                    "foreColor": "#000",
+                    "backColor": "#fff",
+                    "headerBGC": "#00BAFF",
+                    "oddRowBGC": "#003B51",
+                    "evenRowBGC": "#0A2732",
+                    "waitTime": 2000,
+                    "headerHeight": 35,
+                    "columnWidth": "160,160,160",
+                    "align": ["center"],
+                    "index": true,
+                    "carousel": "single",
+                    "indexHeader": "序号"
+                }
+            }
+        }
+    ]
+}

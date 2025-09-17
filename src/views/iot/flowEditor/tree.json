@@ -1,0 +1,99 @@
+{
+    "code": 0,
+    "msg": "success",
+    "data": [
+        {
+            "id": 3,
+            "parentId": 0,
+            "ifLeaf": 1,
+            "taskId": null,
+            "taskType": null,
+            "parentPath": null,
+            "path": "场景联动",
+            "orderNo": null,
+            "label": "场景联动",
+            "metamodelId": null,
+            "name": "场景联动",
+            "icon": null,
+            "code": null,
+            "builtin": null,
+            "description": "测试\n",
+            "projectId": 10002,
+            "orgId": 1,
+            "creator": 10000,
+            "createTime": "2022-11-28 15:40:12",
+            "children": [
+                {
+                    "id": 2,
+                    "name": "触发",
+                    "type": "trigger",
+                    "children": [
+                        {
+                            "id": 3,
+                            "pid": 2,
+                            "name": "触发器",
+                            "type": "trigger-condition",
+                            "props": "condition",
+                            "taskType": 2
+                        }
+                    ],
+                    "disabled": false,
+                    "leaf": null,
+                    "attributes": null,
+                    "type": null,
+                    "value": null
+                },
+                {
+                    "id": 29,
+                    "parentId": 3,
+                    "ifLeaf": 0,
+                    "taskId": null,
+                    "taskType": null,
+                    "parentPath": "",
+                    "path": "测试目录/sql作业",
+                    "orderNo": null,
+                    "label": "执行动作",
+                    "metamodelId": null,
+                    "name": "执行",
+                    "icon": null,
+                    "code": null,
+                    "builtin": null,
+                    "description": "",
+                    "projectId": 10002,
+                    "orgId": 1,
+                    "creator": 10000,
+                    "createTime": "2023-01-20 16:40:23",
+                    "children": [
+                        {
+                            "id": 31,
+                            "name": "执行动作",
+                             "value": "请选择",
+                            "formValue": "1",
+                            "ifLeaf": 2,
+                            "props": "action",
+                            "formTime":"0",
+                            "mode":"1",
+                            "formDelayed":"0",
+                            "formEvent":"1",
+                            "formDevice":"",
+                            "formProduct":"",
+                            "formAlarm":"",
+                            "formPeople":"",
+                            "taskType": 5
+                        }
+                    ],
+                    "disabled": false,
+                    "leaf": null,
+                    "attributes": null,
+                    "type": null,
+                    "value": null
+                }
+            ],
+            "disabled": false,
+            "leaf": null,
+            "attributes": null,
+            "type": null,
+            "value": null
+        }
+    ]
+}

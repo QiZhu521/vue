@@ -1,0 +1,38 @@
+{
+    "code": 0,
+    "msg": "success",
+    "data": {
+        "id": 4,
+        "orgId": 1,
+        "recordId": null,
+        "ifCycle": 0,
+        "name": "sad",
+        "cron": "",
+        "note": "",
+        "status": 0,
+        "releaseTime": null,
+        "releaseUserId": null,
+        "nodes": [
+            {
+                "id": "501026f6-86d9-43df-a5f1-fe8da258ad7b",
+                "type": "UserTask",
+                "x": 290,
+                "y": 190,
+                "properties": {
+                    "id": 9,
+                    "nodeRecordId": null,
+                    "name": "增删查改-测试",
+                    "taskId": 37,
+                    "weight": 1,
+                    "taskType": 1,
+                    "taskTypeVal": "Sql",
+                    "note": "",
+                    "failGoOn": 0,
+                    "style": null,
+                    "runStatus": 1
+                }
+            }
+        ],
+        "edges": []
+    }
+}

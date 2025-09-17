@@ -1,0 +1,75 @@
+{
+    "title": "图表",
+    "icon": "insert_chart",
+    "opened": false,
+    "items": [
+        {
+            "text": "地图",
+            "icon": "local_library",
+            "isHide": false,
+            "isFontIcon": true,
+            "info": {
+                "type": "chart-map",
+                "componentShow": [
+                    "自定义echarts",
+                    "地图文件"
+                ],
+                "action": [],
+                "dataBind": {
+                    "echartOption": "",
+                    "echartRun": 0,
+                    "echartSecond": 60,
+                    "echartData": "",
+                    "mapAddress": "北京",
+                    "mapUrl": "https://www.isqqw.com/asset/get/areas_v3/country/china.json"
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 300,
+                        "h": 300
+                    },
+                    "backColor": "white",
+                    "foreColor": "#000",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)"
+                }
+            }
+        },
+        {
+            "text": "自定义",
+            "icon": "format_list_bulleted",
+            "isFontIcon": true,
+            "isHide": false,
+            "info": {
+                "type": "chart-wrapper",
+                "componentShow": [
+                    "自定义echarts"
+                ],
+                "action": [],
+                "dataBind": {
+                    "echartOption": "",
+                    "echartRun": 0,
+                    "echartSecond": 60
+                },
+                "style": {
+                    "position": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 300,
+                        "h": 300
+                    },
+                    "backColor": "rgba(0, 0, 0, 0)",
+                    "foreColor": "#000",
+                    "zIndex": 1,
+                    "transform": 0,
+                    "transformType": "rotate(0deg)"
+                }
+            }
+        }
+    ]
+}
+
+
