@@ -60,8 +60,10 @@
         <div class="security-box">
             <div class="box-title">设备总览</div>
             <div class="security-overview">
-                <div class="video-card" v-for="(item, index) in 32" :key="index">
-                    <img class="video-img" src="@/assets/images/largeScreen/security/video-img.png" alt="" />
+                <div class="video-card" v-for="(item, index) in sipList" :key="index">
+                    <!-- <img class="video-img" src="@/assets/images/largeScreen/security/video-img.png" alt="" /> -->
+                    <player width="210px" height="140px" :ref="`player_${index}`" :playerinfo="{ playtype: 'play', deviceId: item.deviceSipId, channelId: item.channelId }"></player>
+                    <i class="el-icon-caret-right btn" @click="handlePlay($event, item, index)"></i>
                 </div>
             </div>
         </div>
@@ -70,9 +72,13 @@
 
 <script>
 import * as echarts from 'echarts';
-
+import player from '@/views/components/player/player.vue';
+import { startPlay, closeStream } from '@/api/iot/channel';
 export default {
     name: 'Security',
+    components: {
+        player,
+    },
     data() {
         return {
             // 视频监控的设备数量
@@ -209,6 +215,16 @@ export default {
             lineChart: null,
             lineChartValue: null,
             barChart: null,
+            sipList: [
+                { playtype: 'play', deviceId: '42900400001180000001', channelId: '42900400001320000014' },
+                // { playtype: 'play', deviceId: '', channelId: '42900400001310000016' },
+            ],
+            tempSipList: [
+                { playtype: 'play', deviceId: '42900400001180000001', channelId: '42900400001320000014' },
+                // { playtype: 'play', deviceId: '', channelId: '42900400001310000016' },
+            ],
+            deviceId: '42900400001180000001',
+            channelId: '42900400001320000014',
         };
     },
     methods: {
@@ -497,6 +513,33 @@ export default {
             };
             this.barChart.setOption(option);
         },
+        // 播放
+        handlePlay(event, item, index) {
+            const _this = this;
+            startPlay(item.deviceId, item.channelId).then((res) => {
+                if (res.code === 200) {
+                    if (!_this.$refs[`player_${index}`][0].isInit) {
+                        _this.$refs[`player_${index}`][0].init();
+                    }
+                    _this.tempSipList[index].streamId = res.data.streamId;
+                    _this.tempSipList[index].playurl = res.data.playurl;
+                    _this.$refs[`player_${index}`][0].play(res.data.playurl);
+                    event.target.style.visibility = 'hidden';
+                }
+            });
+        },
+        // 关闭播放器
+        handleClose() {
+            if (this.sipList && this.sipList.length !== 0) {
+                const _this = this;
+                this.sipList.forEach((item, index) => {
+                    if (_this.tempSipList[index].streamId) {
+                        closeStream(item.deviceSipId, item.channelId, _this.tempSipList[index].streamId).then((res) => {});
+                    }
+                    _this.$refs[`player_${index}`][0] && _this.$refs[`player_${index}`][0].close();
+                });
+            }
+        },
     },
     mounted() {
         this.initLineChart();
@@ -722,11 +765,28 @@ export default {
                 &::-webkit-scrollbar {
                     display: none;
                 }
+                .jessibuca-container .jessibuca-controls .jessibuca-controls-item {
+                    padding: 0 5px;
+                    font-size: 8px;
+                }
                 .video-card {
                     display: inline-block;
                     width: calc((100% - 20px) / 2);
                     height: 141.5px;
                     margin: 0 20px 29px 0;
+                    position: relative;
+                    background: url('../../assets/images/largeScreen/security/video-img.png') no-repeat 100% 100% / 100% 100%;
+                    .el-icon-caret-right.btn {
+                        position: absolute;
+                        left: 5px;
+                        bottom: 5px;
+                        z-index: 99999;
+                        border-radius: 50%;
+                        background: #fff;
+                        padding: 5px;
+                        cursor: pointer;
+                        color: #606266;
+                    }
                     .video-img {
                         width: 100%;
                         height: 100%;

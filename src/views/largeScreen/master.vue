@@ -221,13 +221,13 @@ export default {
             underlineData: [
                 //离线设备数据
                 { product: '宝临摄像头', name: '1#AI摄像头', deviceId: '0001', type: '摄像头' },
-                { product: '宝临消防主机', name: '1#消防主机', deviceId: '0001', level: '消防主机' },
+                { product: '宝临消防主机', name: '1#消防主机', deviceId: '0001', type: '消防主机' },
                 { product: '宝临摄像头', name: '1#AI摄像头', deviceId: '0001', type: '摄像头' },
-                { product: '宝临消防主机', name: '1#消防主机', deviceId: '0001', level: '消防主机' },
+                { product: '宝临消防主机', name: '1#消防主机', deviceId: '0001', type: '消防主机' },
                 { product: '宝临摄像头', name: '1#AI摄像头', deviceId: '0001', type: '摄像头' },
-                { product: '宝临消防主机', name: '1#消防主机', deviceId: '0001', level: '消防主机' },
+                { product: '宝临消防主机', name: '1#消防主机', deviceId: '0001', type: '消防主机' },
                 { product: '宝临摄像头', name: '1#AI摄像头', deviceId: '0001', type: '摄像头' },
-                { product: '宝临消防主机', name: '1#消防主机', deviceId: '0001', level: '消防主机' },
+                { product: '宝临消防主机', name: '1#消防主机', deviceId: '0001', type: '消防主机' },
             ],
             centerData: {
                 //中间数据
@@ -799,6 +799,7 @@ export default {
             this.pieChart.resize();
         },
     },
+
     mounted() {
         this.initLineChart();
         this.initBarChart();

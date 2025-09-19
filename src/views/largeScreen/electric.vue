@@ -133,10 +133,10 @@
             <div class="box-title">
                 能耗排行
                 <div class="title-select flex-center">
-                    <div class="select-btn flex-center">
+                    <div class="select-btn flex-center" :class="dateType == 'month' ? 'active' : 'no-active'" @click="changeDateType('month')">
                         <div class="btn-text">近一月</div>
                     </div>
-                    <div class="select-btn no-active flex-center">
+                    <div class="select-btn flex-center" :class="dateType == 'year' ? 'active' : 'no-active'" @click="changeDateType('year')">
                         <div class="btn-text">近一年</div>
                     </div>
                 </div>
@@ -339,9 +339,13 @@ export default {
             xData: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
             offsetX: 10,
             offsetY: 5,
+            dateType: 'month',
         };
     },
     methods: {
+        changeDateType(type) {
+            this.dateType = type;
+        },
         valueBg(index) {
             let color = this.colorList[index];
             return `background: linear-gradient(to right, ${color.none} 0%, ${color.none} 50%, ${color.point} 100%);`;

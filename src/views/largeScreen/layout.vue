@@ -3,15 +3,7 @@
         <div class="layout-header">
             <div class="layout-top flex-between">
                 <img class="layout-logo" src="@/assets/images/largeScreen/header/layout-logo.png" alt="" />
-                <div class="layout-navbar flex-center">
-                    <div class="navbar-item flex-center" :class="{ active: active === 1 }" @click="changeLayout(1)">智慧照明</div>
-                    <div class="navbar-item flex-center" :class="{ active: active === 2 }" @click="changeLayout(2)">智慧安防</div>
-                </div>
-                <div class="layout-title flex-center">宝临防爆CIS云盾智能系统</div>
-                <div class="layout-navbar flex-center">
-                    <div class="navbar-item flex-center" :class="{ active: active === 3 }" @click="changeLayout(3)">智慧配电</div>
-                    <div class="navbar-item flex-center" :class="{ active: active === 4 }" @click="changeLayout(4)">智慧消防</div>
-                </div>
+                <div class="layout-title flex-center">{{ title }}</div>
                 <div class="layout-right flex-center">
                     <div class="layout-time">{{ layoutTime }}</div>
                     <div class="header-line"></div>
@@ -20,6 +12,12 @@
                     <img class="layout-temperature-icon" src="@/assets/images/largeScreen/header/header-temperature.png" alt="" />
                     <div class="layout-temperature">17℃</div> -->
                 </div>
+            </div>
+            <div class="layout-navbar flex-center">
+                <div class="navbar-item flex-center" :class="{ active: active == 1 }" @click="changeLayout(1)">智慧照明</div>
+                <div class="navbar-item flex-center" :class="{ active: active == 2 }" @click="changeLayout(2)">智慧安防</div>
+                <div class="navbar-item flex-center" :class="{ active: active == 3 }" @click="changeLayout(3)">智慧配电</div>
+                <div class="navbar-item flex-center" :class="{ active: active == 4 }" @click="changeLayout(4)">智慧消防</div>
             </div>
         </div>
         <div class="layout-main">
@@ -58,7 +56,23 @@ export default {
             active: null,
             layoutTime: '',
             setInter: null,
+            title: '宝临防爆CIS云盾智能系统',
         };
+    },
+    watch: {
+        active() {
+            if (this.active == 1) {
+                this.title = '智慧照明';
+            } else if (this.active == 2) {
+                this.title = '智慧安防';
+            } else if (this.active == 3) {
+                this.title = '智慧配电';
+            } else if (this.active == 4) {
+                this.title = '智慧消防';
+            } else {
+                this.title = '宝临防爆CIS云盾智能系统';
+            }
+        },
     },
     methods: {
         changeLayout(index) {
@@ -72,9 +86,16 @@ export default {
             this.$router.push('/index');
         },
     },
+    created() {
+        if (this.$route.query.active) {
+            this.active = this.$route.query.active;
+        }
+    },
     mounted() {
         this.layoutTime = moment(new Date()).format('YYYY-MM-DD HH:mm:ss');
-        this.setInter = setInterval(() => {}, 1000);
+        this.setInter = setInterval(() => {
+            this.layoutTime = moment(new Date()).format('YYYY-MM-DD HH:mm:ss');
+        }, 1000);
     },
     beforeDestroy() {
         clearInterval(this.setInter);
@@ -115,28 +136,6 @@ export default {
                 font-family: 'yanfan-xiehei';
                 font-weight: 900;
                 margin: 0 100px;
-            }
-            .layout-navbar {
-                box-sizing: border-box;
-
-                .navbar-item {
-                    width: 100px;
-                    height: 32px;
-                    font-size: 13.5px;
-                    color: #d4e5fb;
-                    cursor: pointer;
-                    font-weight: 400;
-                    letter-spacing: 2px;
-                    background: url('../../assets/images/largeScreen/header/navbar-bg.png') no-repeat 100% 100% / 100% 100%;
-                    font-family: 'Source Han Sans CN';
-                    &:first-child {
-                        margin-right: 20px;
-                    }
-                    &.active {
-                        background: rgba(0, 200, 255, 0.7);
-                        color: #fff;
-                    }
-                }
             }
 
             .layout-right {
@@ -182,6 +181,34 @@ export default {
                     color: #cdd6e3;
                     letter-spacing: 3px;
                     text-shadow: 0px 0px 1px #ace5ff;
+                }
+            }
+        }
+        .layout-navbar {
+            box-sizing: border-box;
+            justify-content: flex-start;
+            padding: 0 5px;
+            height: 47px;
+            .navbar-item {
+                width: 100px;
+                height: 32px;
+                font-size: 13.5px;
+                color: #d4e5fb;
+                cursor: pointer;
+                font-weight: 400;
+                letter-spacing: 2px;
+                background: url('../../assets/images/largeScreen/header/navbar-bg.png') no-repeat 100% 100% / 100% 100%;
+                font-family: 'Source Han Sans CN';
+                margin-left: 20px;
+                &:first-child {
+                    margin-left: 0px;
+                }
+                &:nth-child(6) {
+                    margin-left: auto;
+                }
+                &.active {
+                    background: url('../../assets/images/largeScreen/header/navbar-bg-active.png') no-repeat 100% 100% / 100% 100%;
+                    color: #fff;
                 }
             }
         }

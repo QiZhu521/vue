@@ -2,26 +2,26 @@
     <div class="large-screen preview">
         <img src="@/assets/images/largeScreen/preview/preview-top.png" alt="" class="preview-top" />
         <div class="preview-main flex-center">
-            <div class="preview-box left-top">
+            <div class="preview-box left-top" @click="goLayout(3)">
                 <div class="box-content">
                     <img src="@/assets/images/largeScreen/preview/preview-banner.png" alt="" class="box-banner" />
                     <img src="@/assets/images/largeScreen/preview/preview-img01.png" alt="" class="box-img" />
                 </div>
             </div>
-            <div class="preview-box right-top">
+            <div class="preview-box right-top" @click="goLayout(4)">
                 <div class="box-content">
                     <img src="@/assets/images/largeScreen/preview/preview-banner.png" alt="" class="box-banner" />
                     <img src="@/assets/images/largeScreen/preview/preview-img02.png" alt="" class="box-img" />
                 </div>
             </div>
-            <img src="@/assets/images/largeScreen/preview/preview-center.png" alt="" class="preview-center" />
-            <div class="preview-box left-bottom">
+            <img src="@/assets/images/largeScreen/preview/preview-center.png" alt="" class="preview-center" @click="goLayout(0)" />
+            <div class="preview-box left-bottom" @click="goLayout(1)">
                 <div class="box-content">
                     <img src="@/assets/images/largeScreen/preview/preview-banner.png" alt="" class="box-banner" />
                     <img src="@/assets/images/largeScreen/preview/preview-img03.png" alt="" class="box-img" />
                 </div>
             </div>
-            <div class="preview-box right-bottom">
+            <div class="preview-box right-bottom" @click="goLayout(2)">
                 <div class="box-content">
                     <img src="@/assets/images/largeScreen/preview/preview-banner.png" alt="" class="box-banner" />
                     <img src="@/assets/images/largeScreen/preview/preview-img04.png" alt="" class="box-img" />
@@ -35,6 +35,11 @@
 <script>
 export default {
     name: 'Preview',
+    methods: {
+        goLayout(type) {
+            this.$router.push('/largeScreen?active=' + type);
+        },
+    },
 };
 </script>
 
