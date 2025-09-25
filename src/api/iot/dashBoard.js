@@ -1,33 +1,39 @@
 import request from '@/utils/request'
 
-// 查询产品固件信息
-export function firmwareInfo() {
-    return request({
-        url: '/template/firmwareInfo',
-        method: 'get'
-    })
+// 智慧照明驾驶舱---设备数量
+export function getDeviceData(query) {
+  return request({
+    url: '/dashBoard/deviceCount',
+    method: 'get',
+  })
 }
 
-// 查询采集点模板信息
-export function varTempInfo() {
-    return request({
-        url: '/template/varTempInfo',
-        method: 'get'
-    })
+// 智慧照明驾驶舱---设备亮灯率
+export function getDeviceRate(query) {
+  return request({
+    url: '/dashBoard/deviceIlluminationRate',
+    method: 'get',
+  })
 }
 
-// 查询通知模板信息
-export function notifyTemplateInfo() {
-    return request({
-        url: '/template/notifyTemplateInfo',
-        method: 'get'
-    })
+// 智慧照明驾驶舱---区域设备
+export function getAreaData(query) {
+  return request({
+    url: '/dashBoard/deviceGroup',
+    method: 'get',
+  })
 }
-
-// 查询通知渠道信息
-export function notifyChannelInfo() {
-    return request({
-        url: '/template/notifyChannelInfo',
-        method: 'get'
-    })
+// 智慧照明驾驶舱---设备在线率
+export function getOnlineRate(query) {
+  return request({
+    url: '/dashBoard/onlineRate',
+    method: 'get',
+  })
+}
+// 智慧照明驾驶舱---照明异常预警
+export function getAlertLog(query) {
+  return request({
+    url: '/dashBoard/alertLog',
+    method: 'get',
+  })
 }

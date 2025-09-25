@@ -9,10 +9,10 @@
                         <div style="font-size: 42px; padding-top: 40px; width: 300px; margin: 0 auto">
                             <img :src="logo" alt="logo" style="width: 100px; height: 100px; float: left" />
                             <div style="float: left; margin-top: 13px; width: 200px; text-align: left">
-                              <div>Yanfan</div>
+                              <div>Baolin</div>
                                 <div
                                     style="letter-spacing: 1.5px; font-size: 20px; font-weight: 600; margin-top: -8px; margin-left: 3px">
-                                  延凡科技物联网平台
+                                    宝临防爆CIS云盾智能系统
                                 </div>
                             </div>
                         </div>
@@ -53,7 +53,8 @@
         <div class="el-login-footer">
             <span>
                 Copyright © 2023-2024
-                <a href="https://www.yanfankeji.com/" target="_blank">延凡科技</a>
+<!--                <a href="https://www.yanfankeji.com/" target="_blank">宝临防爆</a>-->
+                <a  target="_blank">宝临防爆</a>
                 All Rights Reserved.
             </span>
         </div>

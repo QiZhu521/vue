@@ -173,7 +173,8 @@
         <div class="el-login-footer">
             <span>
                 Copyright © 2023-2024
-                <a href="https://yanfankeji.com" target="_blank">延凡科技</a>
+<!--                <a href="https://yanfankeji.com" target="_blank">宝临防爆</a>-->
+                <a target="_blank">宝临防爆</a>
                 All Rights Reserved.
             </span>
         </div>
@@ -607,7 +608,7 @@ export default {
                         .then(() => {
                             this.$router
                                 .push({
-                                    path: this.redirect || '/',
+                                    path: '/preview',
                                 })
                                 .catch(() => {});
                         })
@@ -628,7 +629,7 @@ export default {
 .login {
     height: 100%;
     overflow: hidden;
-    background-image: url('../assets/images/bg-img.png');
+    background-image: url('../assets/images/bg-img2.png');
     background-repeat: no-repeat;
     background-size: cover;
     display: flex;

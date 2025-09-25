@@ -115,8 +115,8 @@
                                         <div class="bar-point" :style="ballBg(index2)"></div>
                                     </div>
                                     <div class="option-value" :style="valueBg(index2)">
-                                        {{ item.value }}
-                                        <div class="value-unit">{{ item.rate }}</div>
+                                        {{ item.value }}台
+                                        <div class="value-unit">{{ item.rate }}%</div>
                                     </div>
                                 </div>
                             </div>
@@ -134,7 +134,7 @@
                     </div>
                     <div class="online-label flex-between">
                         <div class="label-line"></div>
-                        <div class="label-content">智能防爆参考</div>
+                        <div class="label-content">智能防爆参灯</div>
                     </div>
                 </div>
                 <div class="online-card flex-center">
@@ -194,6 +194,7 @@
 
 <script>
 import * as echarts from 'echarts';
+import { getDeviceData,getDeviceRate,getAreaData,getOnlineRate,getAlertLog } from '@/api/iot/dashBoard';
 
 export default {
     name: 'Lighting',
@@ -498,7 +499,52 @@ export default {
             barChart: null,
         };
     },
+    created(){
+        //设备数量
+        this.getDeviceData();
+        //设备亮灯率
+        this.getDeviceRate();
+        //区域设备
+        this.getAreaData();
+        //设备在线率
+        this.getOnlineRate();
+        //照明异常预警
+        this.getAlertLog();
+
+    },
     methods: {
+        getDeviceData(){
+            getDeviceData().then((response) => {
+                this.deviceData = response.data;
+            });
+        },
+        getDeviceRate(){
+            // getDeviceRate().then((response) => {
+            //     this.deviceRate = response.data;
+            // });
+        },
+        getAreaData(){
+            getAreaData().then((response) => {
+                for (let i = 0; i < response.data.length; i++) {
+                    const item = response.data[i];
+                    item.areaIcon=require('@/assets/images/largeScreen/light/area-img02.png');
+                }
+                this.areaData = response.data;
+            });
+        },
+        getOnlineRate(){
+            // getOnlineRate().then((response) => {
+            //     this.pieChart01Value = response.data.pieChart01Value;
+            //     this.pieChart02Value = response.data.pieChart02Value;
+            //     this.pieChart03Value = response.data.pieChart03Value;
+            //     this.pieChart04Value = response.data.pieChart04Value;
+            // });
+        },
+        getAlertLog(){
+            getAlertLog().then((response) => {
+                this.warningData = response.data;
+            });
+        },
         valueBg(index) {
             let color = this.colorList[index];
             return `background: linear-gradient(to right, ${color.none} 0%, ${color.none} 50%, ${color.point} 100%);`;
@@ -1010,7 +1056,7 @@ export default {
             let option = {
                 color: ['#45CDFA'],
                 gird: {
-                    left: '10%',
+                    // left: '10%',
                     right: '10%',
                     bottom: '10%',
                     top: '10%',
@@ -1448,7 +1494,7 @@ export default {
                             font-size: 29.94px;
                             letter-spacing: 3px;
                             text-align: center;
-                            margin-bottom: 10px;
+                            //margin-bottom: 10px;
                             .value-unit {
                                 font-size: 20.92px;
                             }
@@ -1714,7 +1760,7 @@ export default {
                                         color: #ffffff;
                                         font-size: 12px;
                                         font-weight: 400;
-                                        margin-right: 5px;
+                                        //margin-right: 5px;
                                         white-space: nowrap;
                                     }
                                 }

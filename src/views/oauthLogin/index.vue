@@ -10,7 +10,7 @@
                           <div>Yanfan</div>
                             <div
                                 style="letter-spacing: 1.5px; font-size: 20px; font-weight: 600; margin-top: -8px; margin-left: 3px">
-                              延凡科技物联网平台
+                                宝临防爆CIS云盾智能系统
                             </div>
                         </div>
                     </div>
@@ -45,7 +45,8 @@
         <div class="el-login-footer">
             <span>
                 Copyright © 2023-2024
-                <a href="https://yanfankeji.com" target="_blank">延凡科技</a>
+<!--                <a href="https://yanfankeji.com" target="_blank">宝临防爆</a>-->
+                <a target="_blank">宝临防爆</a>
                 All Rights Reserved.
             </span>
         </div>
