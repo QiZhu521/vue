@@ -3,28 +3,44 @@
         <div class="electric-box">
             <div class="box-title">设备统计</div>
             <div class="electric-device flex-center">
-                <div class="device-card flex-center">
+                <div class="device-card flex-between">
                     <img src="../../assets/images/largeScreen/electric/device-icon01.png" alt="" class="device-icon" />
                     <div class="device-info">
                         <div class="device-title">智能断路器</div>
+                        <div class="device-value">
+                            {{ deviceOverview.duanluqi }}
+                            <span class="value-unit">台</span>
+                        </div>
                     </div>
                 </div>
-                <div class="device-card flex-center">
+                <div class="device-card flex-between">
                     <img src="../../assets/images/largeScreen/electric/device-icon02.png" alt="" class="device-icon" />
                     <div class="device-info">
                         <div class="device-title">防爆配电柜</div>
+                        <div class="device-value">
+                            {{ deviceOverview.fangbao }}
+                            <span class="value-unit">台</span>
+                        </div>
                     </div>
                 </div>
-                <div class="device-card flex-center">
+                <div class="device-card flex-between">
                     <img src="../../assets/images/largeScreen/electric/device-icon03.png" alt="" class="device-icon" />
                     <div class="device-info">
                         <div class="device-title">非防爆配电柜</div>
+                        <div class="device-value">
+                            {{ deviceOverview.feifangbao }}
+                            <span class="value-unit">台</span>
+                        </div>
                     </div>
                 </div>
-                <div class="device-card flex-center">
+                <div class="device-card flex-between">
                     <img src="../../assets/images/largeScreen/electric/device-icon04.png" alt="" class="device-icon" />
                     <div class="device-info">
                         <div class="device-title">变压器</div>
+                        <div class="device-value">
+                            {{ deviceOverview.bianyaqi }}
+                            <span class="value-unit">台</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -156,6 +172,13 @@ export default {
     name: 'Electric',
     data() {
         return {
+            // 设备统计
+            deviceOverview: {
+                duanluqi: '232', //智能断路器
+                fangbao: '232', //防爆配电柜
+                feifangbao: '232', //非防爆配电柜
+                bianyaqi: '232', //变压器
+            },
             //设备状态
             deviceData: [
                 {
@@ -813,26 +836,40 @@ export default {
                     width: 50%;
                     height: 50%;
                     position: relative;
-
+                    justify-content: flex-start;
                     .device-icon {
                         width: 105px;
                         height: 85px;
-                        margin-right: 25px;
+                        margin-right: 10px;
                     }
 
                     .device-info {
                         text-align: center;
 
                         .device-title {
-                            position: absolute;
-                            right: -5px;
-                            bottom: 10px;
-                            width: 80px;
-                            text-align: center;
+                            width: 100px;
                             font-size: 12px;
                             font-weight: 400;
                             color: #50e0ff;
+                            line-height: 20px;
+                            margin: 10px 0 5px;
                             background: url('../../assets/images/largeScreen/electric/device-title-bg.png') no-repeat 100% 100% / 100% 100%;
+                            white-space: nowrap;
+                        }
+                        .device-value {
+                            width: 100%;
+                            font-size: 18.81px;
+                            text-align: center;
+                            font-weight: 400;
+                            color: #00fcff;
+                            line-height: 21px;
+                            white-space: nowrap;
+                            .value-unit {
+                                display: inline-block;
+                                margin-left: 5px;
+                                color: #10e4e5;
+                                font-size: 10.58px;
+                            }
                         }
                     }
                 }
