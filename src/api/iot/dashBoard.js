@@ -37,3 +37,24 @@ export function getAlertLog(query) {
     method: 'get',
   })
 }
+// 智慧配电驾驶舱---设备状态
+export function getDeviceStatus(query) {
+  return request({
+    url: '/dashBoard/deviceStatus',
+    method: 'get',
+  })
+}
+// 智慧配电驾驶舱---告警记录
+export function getDlqAlertLog(query) {
+  return request({
+    url: '/dashBoard/dlqAlertLog',
+    method: 'get',
+  })
+}
+// 智慧配电驾驶舱---轻微问题
+export function getMinorIssues(query) {
+    return request({
+        url: '/dashBoard/minorIssues',
+        method: 'get',
+    })
+}

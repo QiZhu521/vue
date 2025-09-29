@@ -18,7 +18,7 @@
                     <div class="device-info">
                         <div class="device-title">防爆配电柜</div>
                         <div class="device-value">
-                            {{ deviceOverview.fangbao }}
+                            {{ deviceOverview.fangbaogui }}
                             <span class="value-unit">台</span>
                         </div>
                     </div>
@@ -28,7 +28,7 @@
                     <div class="device-info">
                         <div class="device-title">非防爆配电柜</div>
                         <div class="device-value">
-                            {{ deviceOverview.feifangbao }}
+                            {{ deviceOverview.feifangbaogui }}
                             <span class="value-unit">台</span>
                         </div>
                     </div>
@@ -100,7 +100,7 @@
                 告警记录
                 <div class="title-select">
                     <div class="select-btn flex-center">
-                        <div class="btn-text">更多</div>
+                        <div class="btn-text" @click="goLayout()"><a style="color: #01f0ff">更多</a></div>
                         <img src="@/assets/images/largeScreen/electric/title-point.png" alt="" class="btn-point" />
                     </div>
                 </div>
@@ -111,10 +111,10 @@
                         {{ index + 1 }}
                     </div>
                     <div class="warn-content">
-                        <div class="warn-title">{{ item.content }}</div>
+                        <div class="warn-title">{{ item.deviceName }}</div>
                         <div class="flex-between">
-                            <div class="warn-info">{{ item.device }}</div>
-                            <div class="warn-info">{{ item.time }}</div>
+                            <div class="warn-info">{{ item.content }}</div>
+                            <div class="warn-info">{{ item.date }}</div>
                         </div>
                     </div>
 
@@ -125,7 +125,7 @@
                 轻微问题
                 <div class="title-select">
                     <div class="select-btn flex-center">
-                        <div class="btn-text">更多</div>
+                        <div class="btn-text" @click="goLayout()"><a style="color: #01f0ff">更多</a></div>
                         <img src="@/assets/images/largeScreen/electric/title-point.png" alt="" class="btn-point" />
                     </div>
                 </div>
@@ -136,10 +136,10 @@
                         {{ index + 1 }}
                     </div>
                     <div class="warn-content">
-                        <div class="warn-title">{{ item.content }}</div>
+                        <div class="warn-title">{{ item.deviceName }}</div>
                         <div class="flex-between">
-                            <div class="warn-info">{{ item.device }}</div>
-                            <div class="warn-info">{{ item.time }}</div>
+                            <div class="warn-info">{{ item.content }}</div>
+                            <div class="warn-info">{{ item.date }}</div>
                         </div>
                     </div>
 
@@ -167,6 +167,7 @@
 
 <script>
 import * as echarts from 'echarts';
+import { getDeviceData,getDeviceStatus,getDlqAlertLog,getMinorIssues} from '@/api/iot/dashBoard';
 
 export default {
     name: 'Electric',
@@ -175,8 +176,8 @@ export default {
             // 设备统计
             deviceOverview: {
                 duanluqi: '232', //智能断路器
-                fangbao: '232', //防爆配电柜
-                feifangbao: '232', //非防爆配电柜
+                fangbaogui: '232', //防爆配电柜
+                feifangbaogui: '232', //非防爆配电柜
                 bianyaqi: '232', //变压器
             },
             //设备状态
@@ -227,53 +228,7 @@ export default {
                 danger: 10,
             },
             // 告警记录数据
-            warningData: [
-                {
-                    content: 'AI摄像头主动告警',
-                    device: '1#静止无功发生器',
-                    time: '2025-08-27 13:32:03',
-                },
-                {
-                    content: 'AI摄像头主动告警',
-                    device: '1#静止无功发生器',
-                    time: '2025-08-27 13:32:03',
-                },
-                {
-                    content: 'AI摄像头主动告警',
-                    device: '1#静止无功发生器',
-                    time: '2025-08-27 13:32:03',
-                },
-                {
-                    content: 'AI摄像头主动告警',
-                    device: '1#静止无功发生器',
-                    time: '2025-08-27 13:32:03',
-                },
-                {
-                    content: 'AI摄像头主动告警',
-                    device: '1#静止无功发生器',
-                    time: '2025-08-27 13:32:03',
-                },
-                {
-                    content: 'AI摄像头主动告警',
-                    device: '1#静止无功发生器',
-                    time: '2025-08-27 13:32:03',
-                },
-                {
-                    content: 'AI摄像头主动告警',
-                    device: '1#静止无功发生器',
-                    time: '2025-08-27 13:32:03',
-                },
-                {
-                    content: 'AI摄像头主动告警',
-                    device: '1#静止无功发生器',
-                    time: '2025-08-27 13:32:03',
-                },
-                {
-                    content: 'AI摄像头主动告警',
-                    device: '1#静止无功发生器',
-                    time: '2025-08-27 13:32:03',
-                },
-            ],
+            warningData: [ ],
             // 轻微问题
             slightData: [
                 {
@@ -365,7 +320,35 @@ export default {
             dateType: 'month',
         };
     },
+    created(){
+        //设备数量
+        this.getDeviceData();
+        this.getDeviceStatus();
+        this.getDlqAlertLog();
+        this.getMinorIssues();
+
+    },
     methods: {
+        getDeviceData(){
+            getDeviceData().then((response) => {
+                this.deviceOverview = response.data;
+            });
+        },
+        getDeviceStatus(){
+            // getDeviceStatus().then((response) => {
+            //     this.deviceData = response.data;
+            // });
+        },
+        getDlqAlertLog(){
+            getDlqAlertLog().then((response) => {
+                this.warningData = response.data;
+            });
+        },
+        getMinorIssues(){
+            getMinorIssues().then((response) => {
+                this.slightData = response.data;
+            });
+        },
         changeDateType(type) {
             this.dateType = type;
         },
@@ -702,6 +685,9 @@ export default {
             };
 
             this.barChart.setOption(option);
+        },
+        goLayout(type) {
+            this.$router.push('/iotdev/ruleengine/alertLog');
         },
     },
     mounted() {

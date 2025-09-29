@@ -137,7 +137,7 @@ export default {
         // 根据宽度计算设置显示栏数
         setVisibleNumber() {
             const width = document.body.getBoundingClientRect().width / 3;
-            this.visibleNumber = parseInt(width / 85);
+            this.visibleNumber = parseInt(width / 80);
         },
         // 菜单选择事件
         handleSelect(key, keyPath) {

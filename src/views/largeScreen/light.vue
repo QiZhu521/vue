@@ -286,10 +286,10 @@ export default {
             pieChart02: null,
             pieChart03: null,
             pieChart04: null,
-            pieChart01Value: 65.7, //智能防爆
-            pieChart02Value: 35.7, //智能疏散
-            pieChart03Value: 55.7, //智能应急
-            pieChart04Value: 53.2, //智能气象
+            pieChart01Value: null, //智能防爆
+            pieChart02Value: null, //智能疏散
+            pieChart03Value:null, //智能应急
+            pieChart04Value: null, //智能气象
             colorList: [
                 //用rgba颜色 设置色板，浅色为亮色
                 { point: '#0676f7', none: 'rgba(6, 121, 255, 0)', dark: 'rgba(6, 121, 255, 0.2)' }, //深蓝
@@ -519,9 +519,15 @@ export default {
             });
         },
         getDeviceRate(){
-            // getDeviceRate().then((response) => {
-            //     this.deviceRate = response.data;
-            // });
+            getDeviceRate().then((response) => {
+                this.deviceRate = response.data;
+                if (response.data.online== null){
+                    this.deviceRate.online=0
+                }
+                if (response.data.underline== null){
+                    this.deviceRate.underline=0
+                }
+            });
         },
         getAreaData(){
             getAreaData().then((response) => {
@@ -533,12 +539,39 @@ export default {
             });
         },
         getOnlineRate(){
-            // getOnlineRate().then((response) => {
-            //     this.pieChart01Value = response.data.pieChart01Value;
-            //     this.pieChart02Value = response.data.pieChart02Value;
-            //     this.pieChart03Value = response.data.pieChart03Value;
-            //     this.pieChart04Value = response.data.pieChart04Value;
-            // });
+            getOnlineRate().then((response) => {
+                this.pieChart01Value = response.data.pieChart01Value;
+                this.pieChart02Value = response.data.pieChart02Value;
+                this.pieChart03Value = response.data.pieChart03Value;
+                this.pieChart04Value = response.data.pieChart04Value;
+
+                this.updateTitles();
+            });
+        }   ,
+        updateTitles() {
+            const charts = {
+                pieChart01: { title: this.pieChart01Value },
+                pieChart02: { title: this.pieChart02Value },
+                pieChart03: { title: this.pieChart03Value },
+                pieChart04: { title: this.pieChart04Value }
+            };
+            for (const chart in charts) {
+                if (this[chart]) {
+                    console.log('this[chart]',this[chart]);
+                    this[chart].setOption({
+                        title: [{
+                            text: charts[chart].title,
+                            x: 'center',
+                            y: 'center',
+                            textStyle: {
+                                fontSize: 18.5,
+                                color: '#50E0FF',
+                                fontWeight: 'bold'
+                            }
+                        }]
+                    });
+                }
+            }
         },
         getAlertLog(){
             getAlertLog().then((response) => {
@@ -569,7 +602,7 @@ export default {
                 },
                 title: [
                     {
-                        text: this.pieChart01Value + '%',
+                        text: this.pieChart01Value,
                         x: 'center',
                         y: 'center',
                         textStyle: {
@@ -686,7 +719,7 @@ export default {
                 },
                 title: [
                     {
-                        text: this.pieChart02Value + '%',
+                        text: this.pieChart02Value,
                         x: 'center',
                         y: 'center',
                         textStyle: {
@@ -803,7 +836,7 @@ export default {
                 },
                 title: [
                     {
-                        text: this.pieChart03Value + '%',
+                        text: this.pieChart03Value,
                         x: 'center',
                         y: 'center',
                         textStyle: {
@@ -839,41 +872,7 @@ export default {
                     },
                 },
                 series: [
-                    // {
-                    //     // type: 'pie',
-                    //     // clockwise: false,
-                    //     // radius: ['65%', '80%'],
-                    //     // name: '智能防爆',
-                    //     // startAngle: 90,
-                    //     // endAngle: -270,
-                    //     // avoidLabelOverlap: false,
-                    //     // center: ['50%', '50%'],
-                    //     type: 'bar',
-                    //     silent: true,
-                    //     stack: 'online',
-                    //     barWidth: 15, //大的占比环
-                    //     coordinateSystem: 'polar',
-                    //     clockWise: true, //顺时加载
-                    //     max: 100,
-                    //     itemStyle: {
-                    //         color: '#507190',
-                    //     },
-                    //     data: [
-                    //         {
-                    //             name: '总设备',
-                    //             value: 100,
-                    //         },
-                    //     ],
-                    // },
                     {
-                        // type: 'pie',
-                        // clockwise: false,
-                        // radius: ['65%', '80%'],
-                        // name: '智能防爆',
-                        // startAngle: 90,
-                        // endAngle: -270,
-                        // avoidLabelOverlap: false,
-                        // center: ['50%', '50%'],
                         type: 'bar',
                         stack: 'online',
                         silent: true,
@@ -920,7 +919,7 @@ export default {
                 },
                 title: [
                     {
-                        text: this.pieChart04Value + '%',
+                        text: this.pieChart04Value,
                         x: 'center',
                         y: 'center',
                         textStyle: {
