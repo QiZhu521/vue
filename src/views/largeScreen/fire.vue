@@ -664,10 +664,17 @@ export default {
             });
             return series;
         },
+        resize() {
+            this.lineChartBj = this.$echarts.init(this.$refs['line-Chart-Bj']);
+            this.pieChart = this.$echarts.init(this.$refs['pie-chart']);
+            this.lineChartBj.resize();
+            this.pieChart.resize();
+        },
     },
     mounted() {
         this.drawStats();
         this.initLineChartBj();
+        this.resize();
         // this.initBarChartBj();
     },
 };
@@ -973,7 +980,7 @@ export default {
             }
 
             .fire-risk {
-                height: 152px;
+                height: 160px;
 
                 .risk-table {
                     height: 100%;
@@ -1077,7 +1084,7 @@ export default {
             }
 
             .fire-analysis {
-                height: 294px;
+                height: 307px;
 
                 .analysis-top {
                     height: 94px;
@@ -1129,7 +1136,7 @@ export default {
 
                 .analysis-chart {
                     width: 100%;
-                    height: 200px;
+                    height: 213px;
                 }
             }
 

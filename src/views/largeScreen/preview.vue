@@ -67,6 +67,7 @@ export default {
             width: 250px;
             height: 330px;
             position: absolute;
+            cursor: pointer;
             &.left-top {
                 left: 0;
                 top: 0;
@@ -116,6 +117,7 @@ export default {
         }
         .preview-center {
             width: 400px;
+            cursor: pointer;
         }
     }
     .preview-bg {

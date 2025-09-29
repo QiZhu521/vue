@@ -278,6 +278,10 @@ export default {
             this.lineChart = this.$echarts.init(this.$refs['analysis-chartLine']);
             let option = {
                 color: ['#45CDFA'],
+                tooltip: {
+                    show: true, // 是否显示提示框
+                    trigger: 'axis',
+                },
                 grid: {
                     left: '5%',
                     right: '5%',
@@ -793,10 +797,12 @@ export default {
             return series;
         },
         resize() {
-            // 图表自适应
+            this.pieChart = this.$echarts.init(this.$refs['pie-chart']);
+            this.lineChart = this.$echarts.init(this.$refs['analysis-chartLine']);
+            this.barChart = this.$echarts.init(this.$refs['analysis-chartBar']);
+            this.pieChart.resize();
             this.lineChart.resize();
             this.barChart.resize();
-            this.pieChart.resize();
         },
     },
 

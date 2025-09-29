@@ -7,10 +7,15 @@
                 <div class="layout-right flex-center">
                     <div class="layout-time">{{ layoutTime }}</div>
                     <div class="header-line"></div>
-                    <img class="layout-back" src="@/assets/images/largeScreen/header/header-icon01.png" alt="" @click="goIndex" />
-                    <!-- <img class="layout-weather" src="@/assets/images/largeScreen/header/header-weather.png" alt="" />
-                    <img class="layout-temperature-icon" src="@/assets/images/largeScreen/header/header-temperature.png" alt="" />
-                    <div class="layout-temperature">17℃</div> -->
+                    <el-tooltip class="item" effect="light" content="返回看板" placement="bottom-start">
+                        <img class="layout-back" src="@/assets/images/largeScreen/header/header-icon03.png" alt="" @click="goBoard" />
+                    </el-tooltip>
+                    <el-tooltip class="item" effect="light" content="返回预览" placement="bottom-start">
+                        <img class="layout-back" src="@/assets/images/largeScreen/header/header-icon02.png" alt="" @click="goPreview" />
+                    </el-tooltip>
+                    <el-tooltip class="item" effect="light" content="返回首页" placement="bottom-start">
+                        <img class="layout-back" src="@/assets/images/largeScreen/header/header-icon01.png" alt="" @click="goIndex" />
+                    </el-tooltip>
                 </div>
             </div>
             <div class="layout-navbar flex-center">
@@ -22,15 +27,15 @@
         </div>
         <div class="layout-main">
             <!-- 智慧照明 -->
-            <lightValue v-if="active == 1"></lightValue>
+            <lightValue v-if="active == 1" ref="light"></lightValue>
             <!-- 智慧安防 -->
-            <securityValue v-else-if="active == 2"></securityValue>
+            <securityValue v-else-if="active == 2" ref="security"></securityValue>
             <!-- 智慧配电-->
-            <electricValue v-else-if="active == 3"></electricValue>
+            <electricValue v-else-if="active == 3" ref="electric"></electricValue>
             <!-- 智慧消防 -->
-            <fireValue v-else-if="active == 4"></fireValue>
+            <fireValue v-else-if="active == 4" ref="fire"></fireValue>
             <!-- 主驾驶仓-->
-            <masterValue v-else></masterValue>
+            <masterValue v-else ref="master"></masterValue>
         </div>
     </div>
 </template>
@@ -85,6 +90,33 @@ export default {
         goIndex() {
             this.$router.push('/index');
         },
+        goPreview() {
+            this.$router.push('/preview');
+        },
+        goBoard() {
+            window.location.reload();
+        },
+        resize() {
+            const scrollView = document.querySelector('.large-screen.layout'); // app-main的宽高
+            var widthValue = document.body.clientWidth / 1920; // 缩放比例计算
+            var heightValue = document.body.clientHeight / 1080; // 缩放比例计算
+            // console.log('widthValue', widthValue, heightValue);
+            scrollView.style.transform = `scale(${widthValue},${heightValue})`;
+            scrollView.style.transformOrigin = `0 0`;
+            scrollView.style.width = '1920px';
+            scrollView.style.height = '1080px';
+            if (this.active == 1) {
+                this.$refs['light'].resize();
+            } else if (this.active == 2) {
+                this.$refs['security'].resize();
+            } else if (this.active == 3) {
+                this.$refs['electric'].resize();
+            } else if (this.active == 4) {
+                this.$refs['fire'].resize();
+            } else {
+                this.$refs['master'].resize();
+            }
+        },
     },
     created() {
         if (this.$route.query.active) {
@@ -93,8 +125,10 @@ export default {
     },
     mounted() {
         this.layoutTime = moment(new Date()).format('YYYY-MM-DD HH:mm:ss');
+        this.resize();
         this.setInter = setInterval(() => {
             this.layoutTime = moment(new Date()).format('YYYY-MM-DD HH:mm:ss');
+            this.resize();
         }, 1000);
     },
     beforeDestroy() {
@@ -123,7 +157,9 @@ export default {
             height: 60px;
             font-family: 'yanfan-huakang';
             .layout-logo {
+                width: 366px;
                 height: 24px;
+                margin-right: 100px;
             }
             .layout-title {
                 font-size: 24px;
@@ -140,7 +176,7 @@ export default {
 
             .layout-right {
                 font-family: 'yanfan-ysbth';
-                width: 360px;
+                width: 466px;
                 .layout-time {
                     font-size: 13.5px;
                     font-weight: 400;
@@ -167,6 +203,8 @@ export default {
                 .layout-back {
                     width: 36px;
                     height: 36px;
+                    margin: 0 10px;
+                    cursor: pointer;
                 }
                 .layout-temperature-icon {
                     width: 12px;

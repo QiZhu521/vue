@@ -235,12 +235,13 @@ export default {
                 gird: {
                     left: '10%',
                     right: '10%',
-                    bottom: '10%',
-                    top: '10%',
+                    bottom: '5%',
+                    top: '5%',
                     containLabel: true,
                 },
-                xAxis: {
-                    type: 'category',
+                tooltip: {
+                    show: true, // 是否显示提示框
+                    trigger: 'axis',
                 },
                 xAxis: {
                     type: 'category',
@@ -458,8 +459,8 @@ export default {
                         // 最外圆圈
                         type: 'pie',
                         zlevel: 1,
-                        silent: true, //取消高亮
-                        radius: ['70%', '94%'],
+
+                        radius: ['50%', '75%'],
                         center: ['25%', '50%'],
                         itemStyle: {
                             //  borderColor: '#0A1934',
@@ -475,8 +476,9 @@ export default {
                     },
                     {
                         type: 'pie',
-                        radius: ['95%', '97%'],
+                        radius: ['79%', '80%'],
                         center: ['25%', '50%'],
+
                         // radius: '90%',
                         emphasis: {
                             scaleSize: 20,
@@ -492,22 +494,6 @@ export default {
                             show: false,
                         },
                         data: [0],
-                    },
-                    {
-                        type: 'pie',
-                        radius: ['98%', '100%'],
-                        center: ['25%', '50%'],
-                        // radius: '90%',
-                        emphasis: {
-                            scaleSize: 20,
-                        },
-                        clockwise: false,
-                        color: ['#55c2e200', 'rgba(23,138,173,1)', '#ff5a6100', 'ff5a6100'],
-                        label: {
-                            show: false,
-                        },
-                        data: [140, 60, 240, 130],
-                        // data: [30,30,30,30,30,30],
                     },
                 ],
             };
@@ -540,10 +526,17 @@ export default {
                 });
             }
         },
+        resize() {
+            this.lineChart = this.$echarts.init(this.$refs['line-chart']);
+            this.barChart = this.$echarts.init(this.$refs['bar-chart']);
+            this.lineChart.resize();
+            this.barChart.resize();
+        },
     },
     mounted() {
         this.initLineChart();
         this.initBarChart();
+        this.resize();
     },
 };
 </script>
@@ -584,7 +577,7 @@ export default {
             }
 
             .security-device {
-                height: 220px;
+                height: 240px;
                 box-sizing: border-box;
                 padding-top: 6px;
                 .device-top {
@@ -659,10 +652,10 @@ export default {
                 }
             }
             .security-current {
-                height: 220px;
+                height: 260px;
             }
             .security-power {
-                height: 246px;
+                height: 274px;
             }
             .security-warning {
                 height: 246px;
