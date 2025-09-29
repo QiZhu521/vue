@@ -167,7 +167,7 @@
 
 <script>
 import * as echarts from 'echarts';
-import { getDeviceData,getDeviceStatus,getDlqAlertLog,getMinorIssues} from '@/api/iot/dashBoard';
+import { getDeviceData, getDeviceStatus, getDlqAlertLog, getMinorIssues } from '@/api/iot/dashBoard';
 
 export default {
     name: 'Electric',
@@ -228,7 +228,7 @@ export default {
                 danger: 10,
             },
             // 告警记录数据
-            warningData: [ ],
+            warningData: [],
             // 轻微问题
             slightData: [
                 {
@@ -320,31 +320,30 @@ export default {
             dateType: 'month',
         };
     },
-    created(){
+    created() {
         //设备数量
         this.getDeviceData();
         this.getDeviceStatus();
         this.getDlqAlertLog();
         this.getMinorIssues();
-
     },
     methods: {
-        getDeviceData(){
+        getDeviceData() {
             getDeviceData().then((response) => {
                 this.deviceOverview = response.data;
             });
         },
-        getDeviceStatus(){
+        getDeviceStatus() {
             // getDeviceStatus().then((response) => {
             //     this.deviceData = response.data;
             // });
         },
-        getDlqAlertLog(){
+        getDlqAlertLog() {
             getDlqAlertLog().then((response) => {
                 this.warningData = response.data;
             });
         },
-        getMinorIssues(){
+        getMinorIssues() {
             getMinorIssues().then((response) => {
                 this.slightData = response.data;
             });
@@ -441,6 +440,10 @@ export default {
         },
         getOption() {
             return {
+                tooltip: {
+                    show: true, // 是否显示提示框
+                    trigger: 'axis',
+                },
                 grid: {
                     left: '3%',
                     right: '4%',
@@ -689,10 +692,17 @@ export default {
         goLayout(type) {
             this.$router.push('/iotdev/ruleengine/alertLog');
         },
+        resize() {
+            this.myChart = this.$refs.echartsRef;
+            this.barChart = this.$echarts.init(this.$refs['bar-chart']);
+            this.lineChart.resize();
+            this.barChart.resize();
+        },
     },
     mounted() {
         this.initLineChart();
         this.initBarChart();
+        this.resize();
     },
 };
 </script>
@@ -785,7 +795,7 @@ export default {
                     &.online {
                         background: url('../../assets/images/largeScreen/electric/center-bg01.png') no-repeat 100% 100% / 100% 100%;
                         .center-value {
-                            background: -webkit-linear-gradient(#6a6a6a, #fafeff);
+                            background: -webkit-linear-gradient(#4aa92d, #fafeff);
                             background-clip: text;
                         }
                     }
@@ -815,7 +825,7 @@ export default {
 
             .electric-device {
                 width: 100%;
-                height: 254px;
+                height: 260px;
                 flex-wrap: wrap;
 
                 .device-card {
@@ -862,7 +872,7 @@ export default {
             }
 
             .electric-status {
-                height: 220px;
+                height: 240px;
                 box-sizing: border-box;
                 padding-top: 15px;
 
@@ -918,7 +928,7 @@ export default {
 
             .electric-warn {
                 width: 100%;
-                height: 254px;
+                height: 250px;
                 overflow-y: auto;
 
                 .warn-record {
@@ -974,7 +984,7 @@ export default {
 
             .electric-online {
                 width: 100%;
-                height: 254px;
+                height: 274px;
                 flex-wrap: wrap;
 
                 .online-card {
@@ -1156,248 +1166,11 @@ export default {
             }
 
             .electric-current {
-                height: 220px;
+                height: 274px;
             }
 
             .electric-power {
-                height: 246px;
-            }
-
-            .electric-warning {
-                height: 246px;
-
-                .warning-table {
-                    height: 100%;
-                    overflow: hidden;
-
-                    .warning-head {
-                        height: 36px;
-                        width: 100%;
-
-                        .warning-td {
-                            font-size: 10.73px;
-                            font-weight: 400;
-                            color: #00fcff;
-                            text-align: center;
-
-                            &:nth-child(1) {
-                                width: 80px;
-                            }
-
-                            &:nth-child(2) {
-                                width: calc(100% - 200px);
-                                text-align: left;
-                            }
-
-                            &:nth-child(3) {
-                                width: 100px;
-                            }
-                        }
-                    }
-
-                    .warning-body {
-                        width: 100%;
-                        height: calc(100% - 36px);
-                        overflow-y: auto;
-
-                        &::-webkit-scrollbar {
-                            width: 5px;
-                            border-radius: 2.2px;
-                            border: 0.5px solid #00e4ff;
-                        }
-
-                        &::-webkit-scrollbar-thumb {
-                            width: 2px;
-                            border-radius: 2.2px;
-                            background: #64e7ff;
-                        }
-                    }
-
-                    .warning-row {
-                        height: 36px;
-                        width: 100%;
-                        background-color: rgba(27, 130, 183, 0.12);
-
-                        &:nth-child(2n + 1) {
-                            background-color: rgba(27, 130, 183, 0.22);
-                        }
-
-                        .warning-td {
-                            font-size: 10.73px;
-                            font-weight: 400;
-                            color: #b9ccdf;
-                            text-align: center;
-
-                            .warning-tag {
-                                width: 46px;
-                                height: 20px;
-                                line-height: 18px;
-                                text-align: center;
-                                background: #05547e;
-                                border-radius: 3px;
-                                font-size: 10.5px;
-                                font-weight: 400;
-                                color: #b9ccdf;
-                                border: 1px solid #00b4ff;
-                                box-sizing: border-box;
-                            }
-
-                            &:nth-child(1) {
-                                width: 80px;
-                            }
-
-                            &:nth-child(2) {
-                                width: calc(100% - 200px);
-                                text-align: left;
-                            }
-
-                            &:nth-child(3) {
-                                width: 100px;
-                            }
-                        }
-                    }
-                }
-            }
-
-            .electric-area {
-                width: 100%;
-                height: 272px;
-                justify-content: flex-start;
-                overflow-x: auto;
-                overflow-y: hidden;
-
-                &::-webkit-scrollbar {
-                    position: absolute;
-                    top: 0;
-                    left: 0;
-                    height: 5px;
-                    border-radius: 2.2px;
-                    border: 0.5px solid #00e4ff;
-                }
-
-                &::-webkit-scrollbar-thumb {
-                    height: 2px;
-                    border-radius: 2.2px;
-                    background: #64e7ff;
-                }
-
-                .area-box {
-                    width: calc(100% / 3);
-                    height: 100%;
-                    flex-shrink: 0;
-
-                    .area-top {
-                        height: 39px;
-
-                        .area-name {
-                            width: 170px;
-                            height: 24px;
-                            background: linear-gradient(to right, rgba(54, 123, 201, 0) 0%, rgba(54, 123, 201, 0) 40%, rgba(54, 123, 201, 0.5) 50%, rgba(54, 123, 201, 0) 60%, rgba(54, 123, 201, 0) 100%);
-                            text-align: center;
-                            line-height: 24px;
-                            color: #ffffff;
-                            font-size: 13.5px;
-                            font-weight: 400;
-                        }
-                    }
-
-                    .area-main {
-                        width: 100%;
-                        height: 233px;
-                        position: relative;
-
-                        .area-bg {
-                            position: absolute;
-                            top: 45%;
-                            left: 90px;
-                            height: 200px;
-                            transform: translate(0, -50%);
-                        }
-
-                        .area-img {
-                            width: 74px;
-                            height: 70px;
-                            margin: 0 0 15px 15px;
-                        }
-
-                        .area-data {
-                            width: 230px;
-                            height: 140px;
-                            position: relative;
-                            overflow: hidden;
-
-                            .data-list {
-                                position: absolute;
-                                right: 0;
-                                top: 0;
-                                transition: all 0.3s linear;
-
-                                .data-option {
-                                    justify-content: flex-end;
-                                    margin-bottom: 23px;
-
-                                    .option-value {
-                                        width: 72px;
-                                        height: 25px;
-                                        background: linear-gradient(to right, rgba(0, 109, 237, 0) 0%, rgba(0, 109, 237, 0) 50%, rgba(0, 109, 237, 1) 100%);
-                                        text-align: center;
-                                        color: #ffffff;
-                                        line-height: 25px;
-                                        font-size: 14.45px;
-
-                                        .value-unit {
-                                            display: inline-block;
-                                            margin-left: 2px;
-                                            font-size: 10px;
-                                            font-weight: 400;
-                                            color: #d1d6df;
-                                        }
-                                    }
-
-                                    /* #0679ff */
-                                    .option-bar {
-                                        width: 64px;
-                                        height: 4px;
-                                        background: linear-gradient(to right, rgba(6, 121, 255, 0) 0%, rgba(6, 121, 255, 0) 20%, rgba(6, 121, 255, 1) 100%);
-
-                                        .bar-point {
-                                            width: 6px;
-                                            height: 6px;
-                                            border-radius: 50%;
-                                            background: #0679ff;
-                                            transform: translate(50%, 0);
-                                        }
-
-                                        .option-point {
-                                            width: 15px;
-                                            height: 15px;
-                                            border-radius: 50%;
-                                            background: rgba(6, 121, 255, 0.2);
-                                            display: flex;
-                                            align-items: center;
-                                            justify-content: center;
-
-                                            .point-inner {
-                                                width: 8px;
-                                                height: 8px;
-                                                border-radius: 50%;
-                                                background: #0679ff;
-                                            }
-                                        }
-                                    }
-
-                                    .option-label {
-                                        color: #ffffff;
-                                        font-size: 12px;
-                                        font-weight: 400;
-                                        margin-right: 5px;
-                                        white-space: nowrap;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                height: 274px;
             }
         }
     }

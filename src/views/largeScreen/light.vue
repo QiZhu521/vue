@@ -194,7 +194,7 @@
 
 <script>
 import * as echarts from 'echarts';
-import { getDeviceData,getDeviceRate,getAreaData,getOnlineRate,getAlertLog } from '@/api/iot/dashBoard';
+import { getDeviceData, getDeviceRate, getAreaData, getOnlineRate, getAlertLog } from '@/api/iot/dashBoard';
 
 export default {
     name: 'Lighting',
@@ -288,7 +288,7 @@ export default {
             pieChart04: null,
             pieChart01Value: null, //智能防爆
             pieChart02Value: null, //智能疏散
-            pieChart03Value:null, //智能应急
+            pieChart03Value: null, //智能应急
             pieChart04Value: null, //智能气象
             colorList: [
                 //用rgba颜色 设置色板，浅色为亮色
@@ -499,7 +499,7 @@ export default {
             barChart: null,
         };
     },
-    created(){
+    created() {
         //设备数量
         this.getDeviceData();
         //设备亮灯率
@@ -510,35 +510,34 @@ export default {
         this.getOnlineRate();
         //照明异常预警
         this.getAlertLog();
-
     },
     methods: {
-        getDeviceData(){
+        getDeviceData() {
             getDeviceData().then((response) => {
                 this.deviceData = response.data;
             });
         },
-        getDeviceRate(){
+        getDeviceRate() {
             getDeviceRate().then((response) => {
                 this.deviceRate = response.data;
-                if (response.data.online== null){
-                    this.deviceRate.online=0
+                if (response.data.online == null) {
+                    this.deviceRate.online = 0;
                 }
-                if (response.data.underline== null){
-                    this.deviceRate.underline=0
+                if (response.data.underline == null) {
+                    this.deviceRate.underline = 0;
                 }
             });
         },
-        getAreaData(){
+        getAreaData() {
             getAreaData().then((response) => {
                 for (let i = 0; i < response.data.length; i++) {
                     const item = response.data[i];
-                    item.areaIcon=require('@/assets/images/largeScreen/light/area-img02.png');
+                    item.areaIcon = require('@/assets/images/largeScreen/light/area-img02.png');
                 }
                 this.areaData = response.data;
             });
         },
-        getOnlineRate(){
+        getOnlineRate() {
             getOnlineRate().then((response) => {
                 this.pieChart01Value = response.data.pieChart01Value;
                 this.pieChart02Value = response.data.pieChart02Value;
@@ -547,33 +546,35 @@ export default {
 
                 this.updateTitles();
             });
-        }   ,
+        },
         updateTitles() {
             const charts = {
                 pieChart01: { title: this.pieChart01Value },
                 pieChart02: { title: this.pieChart02Value },
                 pieChart03: { title: this.pieChart03Value },
-                pieChart04: { title: this.pieChart04Value }
+                pieChart04: { title: this.pieChart04Value },
             };
             for (const chart in charts) {
                 if (this[chart]) {
-                    console.log('this[chart]',this[chart]);
+                    console.log('this[chart]', this[chart]);
                     this[chart].setOption({
-                        title: [{
-                            text: charts[chart].title,
-                            x: 'center',
-                            y: 'center',
-                            textStyle: {
-                                fontSize: 18.5,
-                                color: '#50E0FF',
-                                fontWeight: 'bold'
-                            }
-                        }]
+                        title: [
+                            {
+                                text: charts[chart].title,
+                                x: 'center',
+                                y: 'center',
+                                textStyle: {
+                                    fontSize: 18.5,
+                                    color: '#50E0FF',
+                                    fontWeight: 'bold',
+                                },
+                            },
+                        ],
                     });
                 }
             }
         },
-        getAlertLog(){
+        getAlertLog() {
             getAlertLog().then((response) => {
                 this.warningData = response.data;
             });
@@ -1054,10 +1055,14 @@ export default {
             this.lineChart = this.$echarts.init(this.$refs['line-chart']);
             let option = {
                 color: ['#45CDFA'],
+                tooltip: {
+                    show: true, // 是否显示提示框
+                    trigger: 'axis',
+                },
                 gird: {
                     // left: '10%',
                     right: '10%',
-                    bottom: '10%',
+                    bottom: '12%',
                     top: '10%',
                     containLabel: true,
                 },
@@ -1148,6 +1153,10 @@ export default {
             this.barChart = this.$echarts.init(this.$refs['bar-chart']);
             let option = {
                 color: ['rgba(32, 100, 175,0.5)', '#F19F09', '#F4DF58'],
+                tooltip: {
+                    show: true, // 是否显示提示框
+                    trigger: 'axis',
+                },
                 grid: {
                     left: '40',
                     right: '40',
@@ -1322,6 +1331,20 @@ export default {
 
             this.barChart.setOption(option);
         },
+        resize() {
+            this.pieChart01 = this.$echarts.init(this.$refs['pie-chart01']);
+            this.pieChart02 = this.$echarts.init(this.$refs['pie-chart02']);
+            this.pieChart03 = this.$echarts.init(this.$refs['pie-chart03']);
+            this.pieChart04 = this.$echarts.init(this.$refs['pie-chart04']);
+            this.lineChart = this.$echarts.init(this.$refs['line-chart']);
+            this.barChart = this.$echarts.init(this.$refs['bar-chart']);
+            this.pieChart01.resize();
+            this.pieChart02.resize();
+            this.pieChart03.resize();
+            this.pieChart04.resize();
+            this.lineChart.resize();
+            this.barChart.resize();
+        },
     },
     mounted() {
         this.initPieChart01();
@@ -1368,7 +1391,7 @@ export default {
 
             .light-device {
                 width: 100%;
-                height: 254px;
+                height: 260px;
                 flex-wrap: wrap;
                 .device-card {
                     width: 50%;
@@ -1408,7 +1431,7 @@ export default {
             }
             .light-online {
                 width: 100%;
-                height: 254px;
+                height: 260px;
                 flex-wrap: wrap;
                 .online-card {
                     width: 50%;
@@ -1445,7 +1468,7 @@ export default {
                 }
             }
             .light-rate {
-                height: 220px;
+                height: 240px;
                 box-sizing: border-box;
                 padding-top: 6px;
                 .rate-top {
@@ -1560,13 +1583,13 @@ export default {
                 }
             }
             .light-current {
-                height: 220px;
+                height: 240px;
             }
             .light-power {
-                height: 246px;
+                height: 274px;
             }
             .light-warning {
-                height: 246px;
+                height: 274px;
                 .warning-table {
                     height: 100%;
                     overflow: hidden;
@@ -1648,7 +1671,7 @@ export default {
             }
             .light-area {
                 width: 100%;
-                height: 272px;
+                height: 274px;
                 justify-content: flex-start;
                 overflow-x: auto;
                 overflow-y: hidden;
