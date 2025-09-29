@@ -51,11 +51,11 @@
                         <div class="status-name">{{ item.area }}</div>
                         <div class="status-td">
                             在线
-                            <span class="status-value">{{ item.online }}</span>
+                            <span class="status-value">{{ item.onlineNum }}</span>
                         </div>
                         <div class="status-td">
                             离线
-                            <span class="status-value">{{ item.underline }}</span>
+                            <span class="status-value">{{ item.underlineNum }}</span>
                         </div>
                         <div class="status-td">
                             故障
@@ -83,11 +83,11 @@
         </div>
         <div class="electric-box electric-center flex-center">
             <div class="center-card online">
-                <div class="center-value">{{ deviceStatus.online }}</div>
+                <div class="center-value">{{ deviceStatus.onlineNum }}</div>
                 <div class="center-title">在线</div>
             </div>
             <div class="center-card underline">
-                <div class="center-value">{{ deviceStatus.underline }}</div>
+                <div class="center-value">{{ deviceStatus.warning }}</div>
                 <div class="center-title">轻微问题</div>
             </div>
             <div class="center-card danger">
@@ -335,9 +335,11 @@ export default {
             });
         },
         getDeviceStatus(){
-            // getDeviceStatus().then((response) => {
-            //     this.deviceData = response.data;
-            // });
+            getDeviceStatus().then((response) => {
+                console.log("getDeviceStatus.response:  ",response)
+                this.deviceData = response.data.deviceStatusList;
+                this.deviceStatus = response.data.deviceStatus[0];
+            });
         },
         getDlqAlertLog(){
             getDlqAlertLog().then((response) => {
