@@ -99,7 +99,7 @@
             <div class="light-area flex-center">
                 <div class="area-box" v-for="(area, index) in areaData" :key="index">
                     <div class="area-top flex-center">
-                        <div class="area-name">{{ area.areaName }}</div>
+                        <div class="area-name">{{ area.groupName }}</div>
                     </div>
                     <div class="area-main flex-between">
                         <img :src="area.areaIcon" class="area-img" alt="" />
@@ -302,7 +302,7 @@ export default {
             // 区域设备的数据
             areaData: [
                 {
-                    areaName: '第一厂区',
+                    groupName: '第一厂区',
                     areaIcon: require('@/assets/images/largeScreen/light/area-img01.png'),
                     list: [
                         {
@@ -334,7 +334,7 @@ export default {
                     activeIndex: 1,
                 },
                 {
-                    areaName: '第二厂区',
+                    groupName: '第二厂区',
                     areaIcon: require('@/assets/images/largeScreen/light/area-img02.png'),
                     list: [
                         {
@@ -366,7 +366,7 @@ export default {
                     activeIndex: 1,
                 },
                 {
-                    areaName: '第三厂区',
+                    groupName: '第三厂区',
                     areaIcon: require('@/assets/images/largeScreen/light/area-img03.png'),
                     list: [
                         {
@@ -398,7 +398,7 @@ export default {
                     activeIndex: 1,
                 },
                 {
-                    areaName: '第四厂区',
+                    groupName: '第四厂区',
                     areaIcon: require('@/assets/images/largeScreen/light/area-img01.png'),
                     list: [
                         {
@@ -431,7 +431,7 @@ export default {
                 },
                 {
                     areaIcon: require('@/assets/images/largeScreen/light/area-img02.png'),
-                    areaName: '第五厂区',
+                    groupName: '第五厂区',
                     list: [
                         {
                             name: '照明设备',
@@ -462,7 +462,7 @@ export default {
                     activeIndex: 1,
                 },
                 {
-                    areaName: '第六厂区',
+                    groupName: '第六厂区',
                     areaIcon: require('@/assets/images/largeScreen/light/area-img03.png'),
                     list: [
                         {
