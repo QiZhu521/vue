@@ -184,6 +184,7 @@ export default {
                     letter-spacing: 3px;
                     white-space: nowrap;
                     text-shadow: 0px 0px 1px #ace5ff;
+                    width: 220px;
                 }
 
                 .header-line {

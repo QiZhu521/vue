@@ -1,6 +1,11 @@
 <template>
     <div class="large-screen preview">
-        <img src="@/assets/images/largeScreen/preview/preview-top.png" alt="" class="preview-top" />
+        <div class="preview-top">
+            <div class="preview-top-main">
+                <div class="preview-title">{{ title }}</div>
+                <img class="preview-top-bg" src="@/assets/images/largeScreen/preview/preview-top.png" alt="" />
+            </div>
+        </div>
         <div class="preview-main flex-center">
             <div class="preview-box left-top" @click="goLayout(3)">
                 <div class="box-content">
@@ -35,6 +40,11 @@
 <script>
 export default {
     name: 'Preview',
+    data() {
+        return {
+            title: '上海宝临防爆-CIS云盾系统中心',
+        };
+    },
     methods: {
         goLayout(type) {
             this.$router.push('/largeScreen?active=' + type);
@@ -57,6 +67,30 @@ export default {
         top: 0;
         left: 0;
         z-index: 3;
+        .preview-top-main {
+            position: relative;
+        }
+        .preview-top-bg {
+            width: 100%;
+            position: relative;
+        }
+        .preview-title {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: 3;
+            transform: translate(-50%, -70%);
+            font-size: 36px;
+            background: -webkit-linear-gradient(#ffffff, #91beff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text; // 背景仅作用于文字区域
+            color: transparent;
+            font-family: 'yanfan-ysbth';
+            text-shadow: 3px 3px 4px rgba(0, 0, 0, 0.2);
+            letter-spacing: 3px;
+            font-weight: 500;
+        }
     }
     .preview-main {
         width: 1200px;
