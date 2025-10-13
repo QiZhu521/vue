@@ -99,7 +99,7 @@
             <div class="light-area flex-center">
                 <div class="area-box" v-for="(area, index) in areaData" :key="index">
                     <div class="area-top flex-center">
-                        <div class="area-name">{{ area.areaName }}</div>
+                        <div class="area-name">{{ area.groupName }}</div>
                     </div>
                     <div class="area-main flex-between">
                         <img :src="area.areaIcon" class="area-img" alt="" />
@@ -115,8 +115,8 @@
                                         <div class="bar-point" :style="ballBg(index2)"></div>
                                     </div>
                                     <div class="option-value" :style="valueBg(index2)">
-                                        {{ item.value }}
-                                        <div class="value-unit">{{ item.rate }}</div>
+                                        {{ item.value }}台
+                                        <div class="value-unit">{{ item.rate }}%</div>
                                     </div>
                                 </div>
                             </div>
@@ -134,7 +134,7 @@
                     </div>
                     <div class="online-label flex-between">
                         <div class="label-line"></div>
-                        <div class="label-content">智能防爆参考</div>
+                        <div class="label-content">智能防爆参灯</div>
                     </div>
                 </div>
                 <div class="online-card flex-center">
@@ -194,6 +194,7 @@
 
 <script>
 import * as echarts from 'echarts';
+import { getDeviceData, getDeviceRate, getAreaData, getOnlineRate, getAlertLog } from '@/api/iot/dashBoard';
 
 export default {
     name: 'Lighting',
@@ -285,10 +286,10 @@ export default {
             pieChart02: null,
             pieChart03: null,
             pieChart04: null,
-            pieChart01Value: 65.7, //智能防爆
-            pieChart02Value: 35.7, //智能疏散
-            pieChart03Value: 55.7, //智能应急
-            pieChart04Value: 53.2, //智能气象
+            pieChart01Value: null, //智能防爆
+            pieChart02Value: null, //智能疏散
+            pieChart03Value: null, //智能应急
+            pieChart04Value: null, //智能气象
             colorList: [
                 //用rgba颜色 设置色板，浅色为亮色
                 { point: '#0676f7', none: 'rgba(6, 121, 255, 0)', dark: 'rgba(6, 121, 255, 0.2)' }, //深蓝
@@ -301,7 +302,7 @@ export default {
             // 区域设备的数据
             areaData: [
                 {
-                    areaName: '第一厂区',
+                    groupName: '第一厂区',
                     areaIcon: require('@/assets/images/largeScreen/light/area-img01.png'),
                     list: [
                         {
@@ -333,7 +334,7 @@ export default {
                     activeIndex: 1,
                 },
                 {
-                    areaName: '第二厂区',
+                    groupName: '第二厂区',
                     areaIcon: require('@/assets/images/largeScreen/light/area-img02.png'),
                     list: [
                         {
@@ -365,7 +366,7 @@ export default {
                     activeIndex: 1,
                 },
                 {
-                    areaName: '第三厂区',
+                    groupName: '第三厂区',
                     areaIcon: require('@/assets/images/largeScreen/light/area-img03.png'),
                     list: [
                         {
@@ -397,7 +398,7 @@ export default {
                     activeIndex: 1,
                 },
                 {
-                    areaName: '第四厂区',
+                    groupName: '第四厂区',
                     areaIcon: require('@/assets/images/largeScreen/light/area-img01.png'),
                     list: [
                         {
@@ -430,7 +431,7 @@ export default {
                 },
                 {
                     areaIcon: require('@/assets/images/largeScreen/light/area-img02.png'),
-                    areaName: '第五厂区',
+                    groupName: '第五厂区',
                     list: [
                         {
                             name: '照明设备',
@@ -461,7 +462,7 @@ export default {
                     activeIndex: 1,
                 },
                 {
-                    areaName: '第六厂区',
+                    groupName: '第六厂区',
                     areaIcon: require('@/assets/images/largeScreen/light/area-img03.png'),
                     list: [
                         {
@@ -498,7 +499,86 @@ export default {
             barChart: null,
         };
     },
+    created() {
+        //设备数量
+        this.getDeviceData();
+        //设备亮灯率
+        this.getDeviceRate();
+        //区域设备
+        this.getAreaData();
+        //设备在线率
+        this.getOnlineRate();
+        //照明异常预警
+        this.getAlertLog();
+    },
     methods: {
+        getDeviceData() {
+            getDeviceData().then((response) => {
+                this.deviceData = response.data;
+            });
+        },
+        getDeviceRate() {
+            getDeviceRate().then((response) => {
+                this.deviceRate = response.data;
+                if (response.data.online == null) {
+                    this.deviceRate.online = 0;
+                }
+                if (response.data.underline == null) {
+                    this.deviceRate.underline = 0;
+                }
+            });
+        },
+        getAreaData() {
+            getAreaData().then((response) => {
+                for (let i = 0; i < response.data.length; i++) {
+                    const item = response.data[i];
+                    item.areaIcon = require('@/assets/images/largeScreen/light/area-img02.png');
+                }
+                this.areaData = response.data;
+            });
+        },
+        getOnlineRate() {
+            getOnlineRate().then((response) => {
+                this.pieChart01Value = response.data.pieChart01Value;
+                this.pieChart02Value = response.data.pieChart02Value;
+                this.pieChart03Value = response.data.pieChart03Value;
+                this.pieChart04Value = response.data.pieChart04Value;
+
+                this.updateTitles();
+            });
+        },
+        updateTitles() {
+            const charts = {
+                pieChart01: { title: this.pieChart01Value },
+                pieChart02: { title: this.pieChart02Value },
+                pieChart03: { title: this.pieChart03Value },
+                pieChart04: { title: this.pieChart04Value },
+            };
+            for (const chart in charts) {
+                if (this[chart]) {
+                    console.log('this[chart]', this[chart]);
+                    this[chart].setOption({
+                        title: [
+                            {
+                                text: charts[chart].title,
+                                x: 'center',
+                                y: 'center',
+                                textStyle: {
+                                    fontSize: 18.5,
+                                    color: '#50E0FF',
+                                    fontWeight: 'bold',
+                                },
+                            },
+                        ],
+                    });
+                }
+            }
+        },
+        getAlertLog() {
+            getAlertLog().then((response) => {
+                this.warningData = response.data;
+            });
+        },
         valueBg(index) {
             let color = this.colorList[index];
             return `background: linear-gradient(to right, ${color.none} 0%, ${color.none} 50%, ${color.point} 100%);`;
@@ -523,7 +603,7 @@ export default {
                 },
                 title: [
                     {
-                        text: this.pieChart01Value + '%',
+                        text: this.pieChart01Value,
                         x: 'center',
                         y: 'center',
                         textStyle: {
@@ -640,7 +720,7 @@ export default {
                 },
                 title: [
                     {
-                        text: this.pieChart02Value + '%',
+                        text: this.pieChart02Value,
                         x: 'center',
                         y: 'center',
                         textStyle: {
@@ -757,7 +837,7 @@ export default {
                 },
                 title: [
                     {
-                        text: this.pieChart03Value + '%',
+                        text: this.pieChart03Value,
                         x: 'center',
                         y: 'center',
                         textStyle: {
@@ -793,41 +873,7 @@ export default {
                     },
                 },
                 series: [
-                    // {
-                    //     // type: 'pie',
-                    //     // clockwise: false,
-                    //     // radius: ['65%', '80%'],
-                    //     // name: '智能防爆',
-                    //     // startAngle: 90,
-                    //     // endAngle: -270,
-                    //     // avoidLabelOverlap: false,
-                    //     // center: ['50%', '50%'],
-                    //     type: 'bar',
-                    //     silent: true,
-                    //     stack: 'online',
-                    //     barWidth: 15, //大的占比环
-                    //     coordinateSystem: 'polar',
-                    //     clockWise: true, //顺时加载
-                    //     max: 100,
-                    //     itemStyle: {
-                    //         color: '#507190',
-                    //     },
-                    //     data: [
-                    //         {
-                    //             name: '总设备',
-                    //             value: 100,
-                    //         },
-                    //     ],
-                    // },
                     {
-                        // type: 'pie',
-                        // clockwise: false,
-                        // radius: ['65%', '80%'],
-                        // name: '智能防爆',
-                        // startAngle: 90,
-                        // endAngle: -270,
-                        // avoidLabelOverlap: false,
-                        // center: ['50%', '50%'],
                         type: 'bar',
                         stack: 'online',
                         silent: true,
@@ -874,7 +920,7 @@ export default {
                 },
                 title: [
                     {
-                        text: this.pieChart04Value + '%',
+                        text: this.pieChart04Value,
                         x: 'center',
                         y: 'center',
                         textStyle: {
@@ -1009,10 +1055,14 @@ export default {
             this.lineChart = this.$echarts.init(this.$refs['line-chart']);
             let option = {
                 color: ['#45CDFA'],
+                tooltip: {
+                    show: true, // 是否显示提示框
+                    trigger: 'axis',
+                },
                 gird: {
-                    left: '10%',
+                    // left: '10%',
                     right: '10%',
-                    bottom: '10%',
+                    bottom: '12%',
                     top: '10%',
                     containLabel: true,
                 },
@@ -1103,6 +1153,10 @@ export default {
             this.barChart = this.$echarts.init(this.$refs['bar-chart']);
             let option = {
                 color: ['rgba(32, 100, 175,0.5)', '#F19F09', '#F4DF58'],
+                tooltip: {
+                    show: true, // 是否显示提示框
+                    trigger: 'axis',
+                },
                 grid: {
                     left: '40',
                     right: '40',
@@ -1277,6 +1331,20 @@ export default {
 
             this.barChart.setOption(option);
         },
+        resize() {
+            this.pieChart01 = this.$echarts.init(this.$refs['pie-chart01']);
+            this.pieChart02 = this.$echarts.init(this.$refs['pie-chart02']);
+            this.pieChart03 = this.$echarts.init(this.$refs['pie-chart03']);
+            this.pieChart04 = this.$echarts.init(this.$refs['pie-chart04']);
+            this.lineChart = this.$echarts.init(this.$refs['line-chart']);
+            this.barChart = this.$echarts.init(this.$refs['bar-chart']);
+            this.pieChart01.resize();
+            this.pieChart02.resize();
+            this.pieChart03.resize();
+            this.pieChart04.resize();
+            this.lineChart.resize();
+            this.barChart.resize();
+        },
     },
     mounted() {
         this.initPieChart01();
@@ -1323,7 +1391,7 @@ export default {
 
             .light-device {
                 width: 100%;
-                height: 254px;
+                height: 260px;
                 flex-wrap: wrap;
                 .device-card {
                     width: 50%;
@@ -1363,7 +1431,7 @@ export default {
             }
             .light-online {
                 width: 100%;
-                height: 254px;
+                height: 260px;
                 flex-wrap: wrap;
                 .online-card {
                     width: 50%;
@@ -1400,7 +1468,7 @@ export default {
                 }
             }
             .light-rate {
-                height: 220px;
+                height: 240px;
                 box-sizing: border-box;
                 padding-top: 6px;
                 .rate-top {
@@ -1448,7 +1516,7 @@ export default {
                             font-size: 29.94px;
                             letter-spacing: 3px;
                             text-align: center;
-                            margin-bottom: 10px;
+                            //margin-bottom: 10px;
                             .value-unit {
                                 font-size: 20.92px;
                             }
@@ -1515,13 +1583,13 @@ export default {
                 }
             }
             .light-current {
-                height: 220px;
+                height: 240px;
             }
             .light-power {
-                height: 246px;
+                height: 274px;
             }
             .light-warning {
-                height: 246px;
+                height: 274px;
                 .warning-table {
                     height: 100%;
                     overflow: hidden;
@@ -1603,7 +1671,7 @@ export default {
             }
             .light-area {
                 width: 100%;
-                height: 272px;
+                height: 274px;
                 justify-content: flex-start;
                 overflow-x: auto;
                 overflow-y: hidden;
@@ -1714,7 +1782,7 @@ export default {
                                         color: #ffffff;
                                         font-size: 12px;
                                         font-weight: 400;
-                                        margin-right: 5px;
+                                        //margin-right: 5px;
                                         white-space: nowrap;
                                     }
                                 }

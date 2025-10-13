@@ -3,28 +3,44 @@
         <div class="electric-box">
             <div class="box-title">设备统计</div>
             <div class="electric-device flex-center">
-                <div class="device-card flex-center">
+                <div class="device-card flex-between">
                     <img src="../../assets/images/largeScreen/electric/device-icon01.png" alt="" class="device-icon" />
                     <div class="device-info">
                         <div class="device-title">智能断路器</div>
+                        <div class="device-value">
+                            {{ deviceOverview.duanluqi }}
+                            <span class="value-unit">台</span>
+                        </div>
                     </div>
                 </div>
-                <div class="device-card flex-center">
+                <div class="device-card flex-between">
                     <img src="../../assets/images/largeScreen/electric/device-icon02.png" alt="" class="device-icon" />
                     <div class="device-info">
                         <div class="device-title">防爆配电柜</div>
+                        <div class="device-value">
+                            {{ deviceOverview.fangbaogui }}
+                            <span class="value-unit">台</span>
+                        </div>
                     </div>
                 </div>
-                <div class="device-card flex-center">
+                <div class="device-card flex-between">
                     <img src="../../assets/images/largeScreen/electric/device-icon03.png" alt="" class="device-icon" />
                     <div class="device-info">
                         <div class="device-title">非防爆配电柜</div>
+                        <div class="device-value">
+                            {{ deviceOverview.feifangbaogui }}
+                            <span class="value-unit">台</span>
+                        </div>
                     </div>
                 </div>
-                <div class="device-card flex-center">
+                <div class="device-card flex-between">
                     <img src="../../assets/images/largeScreen/electric/device-icon04.png" alt="" class="device-icon" />
                     <div class="device-info">
                         <div class="device-title">变压器</div>
+                        <div class="device-value">
+                            {{ deviceOverview.bianyaqi }}
+                            <span class="value-unit">台</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -35,11 +51,11 @@
                         <div class="status-name">{{ item.area }}</div>
                         <div class="status-td">
                             在线
-                            <span class="status-value">{{ item.online }}</span>
+                            <span class="status-value">{{ item.onlineNum }}</span>
                         </div>
                         <div class="status-td">
                             离线
-                            <span class="status-value">{{ item.underline }}</span>
+                            <span class="status-value">{{ item.underlineNum }}</span>
                         </div>
                         <div class="status-td">
                             故障
@@ -67,11 +83,11 @@
         </div>
         <div class="electric-box electric-center flex-center">
             <div class="center-card online">
-                <div class="center-value">{{ deviceStatus.online }}</div>
+                <div class="center-value">{{ deviceStatus.onlineNum }}</div>
                 <div class="center-title">在线</div>
             </div>
             <div class="center-card underline">
-                <div class="center-value">{{ deviceStatus.underline }}</div>
+                <div class="center-value">{{ deviceStatus.warning }}</div>
                 <div class="center-title">轻微问题</div>
             </div>
             <div class="center-card danger">
@@ -84,7 +100,7 @@
                 告警记录
                 <div class="title-select">
                     <div class="select-btn flex-center">
-                        <div class="btn-text">更多</div>
+                        <div class="btn-text" @click="goLayout()"><a style="color: #01f0ff">更多</a></div>
                         <img src="@/assets/images/largeScreen/electric/title-point.png" alt="" class="btn-point" />
                     </div>
                 </div>
@@ -95,10 +111,10 @@
                         {{ index + 1 }}
                     </div>
                     <div class="warn-content">
-                        <div class="warn-title">{{ item.content }}</div>
+                        <div class="warn-title">{{ item.deviceName }}</div>
                         <div class="flex-between">
-                            <div class="warn-info">{{ item.device }}</div>
-                            <div class="warn-info">{{ item.time }}</div>
+                            <div class="warn-info">{{ item.content }}</div>
+                            <div class="warn-info">{{ item.date }}</div>
                         </div>
                     </div>
 
@@ -109,7 +125,7 @@
                 轻微问题
                 <div class="title-select">
                     <div class="select-btn flex-center">
-                        <div class="btn-text">更多</div>
+                        <div class="btn-text" @click="goLayout()"><a style="color: #01f0ff">更多</a></div>
                         <img src="@/assets/images/largeScreen/electric/title-point.png" alt="" class="btn-point" />
                     </div>
                 </div>
@@ -120,10 +136,10 @@
                         {{ index + 1 }}
                     </div>
                     <div class="warn-content">
-                        <div class="warn-title">{{ item.content }}</div>
+                        <div class="warn-title">{{ item.deviceName }}</div>
                         <div class="flex-between">
-                            <div class="warn-info">{{ item.device }}</div>
-                            <div class="warn-info">{{ item.time }}</div>
+                            <div class="warn-info">{{ item.content }}</div>
+                            <div class="warn-info">{{ item.date }}</div>
                         </div>
                     </div>
 
@@ -133,10 +149,10 @@
             <div class="box-title">
                 能耗排行
                 <div class="title-select flex-center">
-                    <div class="select-btn flex-center">
+                    <div class="select-btn flex-center" :class="dateType == 'month' ? 'active' : 'no-active'" @click="changeDateType('month')">
                         <div class="btn-text">近一月</div>
                     </div>
-                    <div class="select-btn no-active flex-center">
+                    <div class="select-btn flex-center" :class="dateType == 'year' ? 'active' : 'no-active'" @click="changeDateType('year')">
                         <div class="btn-text">近一年</div>
                     </div>
                 </div>
@@ -151,11 +167,19 @@
 
 <script>
 import * as echarts from 'echarts';
+import { getDeviceData, getDeviceStatus, getDlqAlertLog, getMinorIssues } from '@/api/iot/dashBoard';
 
 export default {
     name: 'Electric',
     data() {
         return {
+            // 设备统计
+            deviceOverview: {
+                duanluqi: '232', //智能断路器
+                fangbaogui: '232', //防爆配电柜
+                feifangbaogui: '232', //非防爆配电柜
+                bianyaqi: '232', //变压器
+            },
             //设备状态
             deviceData: [
                 {
@@ -204,53 +228,7 @@ export default {
                 danger: 10,
             },
             // 告警记录数据
-            warningData: [
-                {
-                    content: 'AI摄像头主动告警',
-                    device: '1#静止无功发生器',
-                    time: '2025-08-27 13:32:03',
-                },
-                {
-                    content: 'AI摄像头主动告警',
-                    device: '1#静止无功发生器',
-                    time: '2025-08-27 13:32:03',
-                },
-                {
-                    content: 'AI摄像头主动告警',
-                    device: '1#静止无功发生器',
-                    time: '2025-08-27 13:32:03',
-                },
-                {
-                    content: 'AI摄像头主动告警',
-                    device: '1#静止无功发生器',
-                    time: '2025-08-27 13:32:03',
-                },
-                {
-                    content: 'AI摄像头主动告警',
-                    device: '1#静止无功发生器',
-                    time: '2025-08-27 13:32:03',
-                },
-                {
-                    content: 'AI摄像头主动告警',
-                    device: '1#静止无功发生器',
-                    time: '2025-08-27 13:32:03',
-                },
-                {
-                    content: 'AI摄像头主动告警',
-                    device: '1#静止无功发生器',
-                    time: '2025-08-27 13:32:03',
-                },
-                {
-                    content: 'AI摄像头主动告警',
-                    device: '1#静止无功发生器',
-                    time: '2025-08-27 13:32:03',
-                },
-                {
-                    content: 'AI摄像头主动告警',
-                    device: '1#静止无功发生器',
-                    time: '2025-08-27 13:32:03',
-                },
-            ],
+            warningData: [],
             // 轻微问题
             slightData: [
                 {
@@ -339,9 +317,42 @@ export default {
             xData: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
             offsetX: 10,
             offsetY: 5,
+            dateType: 'month',
         };
     },
+    created() {
+        //设备数量
+        this.getDeviceData();
+        this.getDeviceStatus();
+        this.getDlqAlertLog();
+        this.getMinorIssues();
+    },
     methods: {
+        getDeviceData() {
+            getDeviceData().then((response) => {
+                this.deviceOverview = response.data;
+            });
+        },
+        getDeviceStatus(){
+            getDeviceStatus().then((response) => {
+                console.log("getDeviceStatus.response:  ",response)
+                this.deviceData = response.data.deviceStatusList;
+                this.deviceStatus = response.data.deviceStatus[0];
+            });
+        },
+        getDlqAlertLog() {
+            getDlqAlertLog().then((response) => {
+                this.warningData = response.data;
+            });
+        },
+        getMinorIssues() {
+            getMinorIssues().then((response) => {
+                this.slightData = response.data;
+            });
+        },
+        changeDateType(type) {
+            this.dateType = type;
+        },
         valueBg(index) {
             let color = this.colorList[index];
             return `background: linear-gradient(to right, ${color.none} 0%, ${color.none} 50%, ${color.point} 100%);`;
@@ -431,6 +442,10 @@ export default {
         },
         getOption() {
             return {
+                tooltip: {
+                    show: true, // 是否显示提示框
+                    trigger: 'axis',
+                },
                 grid: {
                     left: '3%',
                     right: '4%',
@@ -676,10 +691,20 @@ export default {
 
             this.barChart.setOption(option);
         },
+        goLayout(type) {
+            this.$router.push('/iotdev/ruleengine/alertLog');
+        },
+        resize() {
+            this.myChart = this.$refs.echartsRef;
+            this.barChart = this.$echarts.init(this.$refs['bar-chart']);
+            this.lineChart.resize();
+            this.barChart.resize();
+        },
     },
     mounted() {
         this.initLineChart();
         this.initBarChart();
+        this.resize();
     },
 };
 </script>
@@ -772,7 +797,7 @@ export default {
                     &.online {
                         background: url('../../assets/images/largeScreen/electric/center-bg01.png') no-repeat 100% 100% / 100% 100%;
                         .center-value {
-                            background: -webkit-linear-gradient(#6a6a6a, #fafeff);
+                            background: -webkit-linear-gradient(#4aa92d, #fafeff);
                             background-clip: text;
                         }
                     }
@@ -802,40 +827,54 @@ export default {
 
             .electric-device {
                 width: 100%;
-                height: 254px;
+                height: 260px;
                 flex-wrap: wrap;
 
                 .device-card {
                     width: 50%;
                     height: 50%;
                     position: relative;
-
+                    justify-content: flex-start;
                     .device-icon {
                         width: 105px;
                         height: 85px;
-                        margin-right: 25px;
+                        margin-right: 10px;
                     }
 
                     .device-info {
                         text-align: center;
 
                         .device-title {
-                            position: absolute;
-                            right: -5px;
-                            bottom: 10px;
-                            width: 80px;
-                            text-align: center;
+                            width: 100px;
                             font-size: 12px;
                             font-weight: 400;
                             color: #50e0ff;
+                            line-height: 20px;
+                            margin: 10px 0 5px;
                             background: url('../../assets/images/largeScreen/electric/device-title-bg.png') no-repeat 100% 100% / 100% 100%;
+                            white-space: nowrap;
+                        }
+                        .device-value {
+                            width: 100%;
+                            font-size: 18.81px;
+                            text-align: center;
+                            font-weight: 400;
+                            color: #00fcff;
+                            line-height: 21px;
+                            white-space: nowrap;
+                            .value-unit {
+                                display: inline-block;
+                                margin-left: 5px;
+                                color: #10e4e5;
+                                font-size: 10.58px;
+                            }
                         }
                     }
                 }
             }
 
             .electric-status {
-                height: 220px;
+                height: 240px;
                 box-sizing: border-box;
                 padding-top: 15px;
 
@@ -891,7 +930,7 @@ export default {
 
             .electric-warn {
                 width: 100%;
-                height: 254px;
+                height: 250px;
                 overflow-y: auto;
 
                 .warn-record {
@@ -947,7 +986,7 @@ export default {
 
             .electric-online {
                 width: 100%;
-                height: 254px;
+                height: 274px;
                 flex-wrap: wrap;
 
                 .online-card {
@@ -1129,248 +1168,11 @@ export default {
             }
 
             .electric-current {
-                height: 220px;
+                height: 274px;
             }
 
             .electric-power {
-                height: 246px;
-            }
-
-            .electric-warning {
-                height: 246px;
-
-                .warning-table {
-                    height: 100%;
-                    overflow: hidden;
-
-                    .warning-head {
-                        height: 36px;
-                        width: 100%;
-
-                        .warning-td {
-                            font-size: 10.73px;
-                            font-weight: 400;
-                            color: #00fcff;
-                            text-align: center;
-
-                            &:nth-child(1) {
-                                width: 80px;
-                            }
-
-                            &:nth-child(2) {
-                                width: calc(100% - 200px);
-                                text-align: left;
-                            }
-
-                            &:nth-child(3) {
-                                width: 100px;
-                            }
-                        }
-                    }
-
-                    .warning-body {
-                        width: 100%;
-                        height: calc(100% - 36px);
-                        overflow-y: auto;
-
-                        &::-webkit-scrollbar {
-                            width: 5px;
-                            border-radius: 2.2px;
-                            border: 0.5px solid #00e4ff;
-                        }
-
-                        &::-webkit-scrollbar-thumb {
-                            width: 2px;
-                            border-radius: 2.2px;
-                            background: #64e7ff;
-                        }
-                    }
-
-                    .warning-row {
-                        height: 36px;
-                        width: 100%;
-                        background-color: rgba(27, 130, 183, 0.12);
-
-                        &:nth-child(2n + 1) {
-                            background-color: rgba(27, 130, 183, 0.22);
-                        }
-
-                        .warning-td {
-                            font-size: 10.73px;
-                            font-weight: 400;
-                            color: #b9ccdf;
-                            text-align: center;
-
-                            .warning-tag {
-                                width: 46px;
-                                height: 20px;
-                                line-height: 18px;
-                                text-align: center;
-                                background: #05547e;
-                                border-radius: 3px;
-                                font-size: 10.5px;
-                                font-weight: 400;
-                                color: #b9ccdf;
-                                border: 1px solid #00b4ff;
-                                box-sizing: border-box;
-                            }
-
-                            &:nth-child(1) {
-                                width: 80px;
-                            }
-
-                            &:nth-child(2) {
-                                width: calc(100% - 200px);
-                                text-align: left;
-                            }
-
-                            &:nth-child(3) {
-                                width: 100px;
-                            }
-                        }
-                    }
-                }
-            }
-
-            .electric-area {
-                width: 100%;
-                height: 272px;
-                justify-content: flex-start;
-                overflow-x: auto;
-                overflow-y: hidden;
-
-                &::-webkit-scrollbar {
-                    position: absolute;
-                    top: 0;
-                    left: 0;
-                    height: 5px;
-                    border-radius: 2.2px;
-                    border: 0.5px solid #00e4ff;
-                }
-
-                &::-webkit-scrollbar-thumb {
-                    height: 2px;
-                    border-radius: 2.2px;
-                    background: #64e7ff;
-                }
-
-                .area-box {
-                    width: calc(100% / 3);
-                    height: 100%;
-                    flex-shrink: 0;
-
-                    .area-top {
-                        height: 39px;
-
-                        .area-name {
-                            width: 170px;
-                            height: 24px;
-                            background: linear-gradient(to right, rgba(54, 123, 201, 0) 0%, rgba(54, 123, 201, 0) 40%, rgba(54, 123, 201, 0.5) 50%, rgba(54, 123, 201, 0) 60%, rgba(54, 123, 201, 0) 100%);
-                            text-align: center;
-                            line-height: 24px;
-                            color: #ffffff;
-                            font-size: 13.5px;
-                            font-weight: 400;
-                        }
-                    }
-
-                    .area-main {
-                        width: 100%;
-                        height: 233px;
-                        position: relative;
-
-                        .area-bg {
-                            position: absolute;
-                            top: 45%;
-                            left: 90px;
-                            height: 200px;
-                            transform: translate(0, -50%);
-                        }
-
-                        .area-img {
-                            width: 74px;
-                            height: 70px;
-                            margin: 0 0 15px 15px;
-                        }
-
-                        .area-data {
-                            width: 230px;
-                            height: 140px;
-                            position: relative;
-                            overflow: hidden;
-
-                            .data-list {
-                                position: absolute;
-                                right: 0;
-                                top: 0;
-                                transition: all 0.3s linear;
-
-                                .data-option {
-                                    justify-content: flex-end;
-                                    margin-bottom: 23px;
-
-                                    .option-value {
-                                        width: 72px;
-                                        height: 25px;
-                                        background: linear-gradient(to right, rgba(0, 109, 237, 0) 0%, rgba(0, 109, 237, 0) 50%, rgba(0, 109, 237, 1) 100%);
-                                        text-align: center;
-                                        color: #ffffff;
-                                        line-height: 25px;
-                                        font-size: 14.45px;
-
-                                        .value-unit {
-                                            display: inline-block;
-                                            margin-left: 2px;
-                                            font-size: 10px;
-                                            font-weight: 400;
-                                            color: #d1d6df;
-                                        }
-                                    }
-
-                                    /* #0679ff */
-                                    .option-bar {
-                                        width: 64px;
-                                        height: 4px;
-                                        background: linear-gradient(to right, rgba(6, 121, 255, 0) 0%, rgba(6, 121, 255, 0) 20%, rgba(6, 121, 255, 1) 100%);
-
-                                        .bar-point {
-                                            width: 6px;
-                                            height: 6px;
-                                            border-radius: 50%;
-                                            background: #0679ff;
-                                            transform: translate(50%, 0);
-                                        }
-
-                                        .option-point {
-                                            width: 15px;
-                                            height: 15px;
-                                            border-radius: 50%;
-                                            background: rgba(6, 121, 255, 0.2);
-                                            display: flex;
-                                            align-items: center;
-                                            justify-content: center;
-
-                                            .point-inner {
-                                                width: 8px;
-                                                height: 8px;
-                                                border-radius: 50%;
-                                                background: #0679ff;
-                                            }
-                                        }
-                                    }
-
-                                    .option-label {
-                                        color: #ffffff;
-                                        font-size: 12px;
-                                        font-weight: 400;
-                                        margin-right: 5px;
-                                        white-space: nowrap;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                height: 274px;
             }
         }
     }

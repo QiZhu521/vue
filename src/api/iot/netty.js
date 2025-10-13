@@ -20,7 +20,7 @@ export function clientOut(query) {
 
 export function getNettyMqttStats() {
   return request({
-    url: '/bashBoard/stats',
+    url: '/dashBoard/stats',
     method: 'get',
   })
 }
@@ -28,7 +28,7 @@ export function getNettyMqttStats() {
 
 export function statisticNettyMqtt(query) {
   return request({
-    url: '/bashBoard/metrics',
+    url: '/dashBoard/metrics',
     method: 'get',
     params: query
   })

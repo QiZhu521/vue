@@ -221,13 +221,13 @@ export default {
             underlineData: [
                 //离线设备数据
                 { product: '宝临摄像头', name: '1#AI摄像头', deviceId: '0001', type: '摄像头' },
-                { product: '宝临消防主机', name: '1#消防主机', deviceId: '0001', level: '消防主机' },
+                { product: '宝临消防主机', name: '1#消防主机', deviceId: '0001', type: '消防主机' },
                 { product: '宝临摄像头', name: '1#AI摄像头', deviceId: '0001', type: '摄像头' },
-                { product: '宝临消防主机', name: '1#消防主机', deviceId: '0001', level: '消防主机' },
+                { product: '宝临消防主机', name: '1#消防主机', deviceId: '0001', type: '消防主机' },
                 { product: '宝临摄像头', name: '1#AI摄像头', deviceId: '0001', type: '摄像头' },
-                { product: '宝临消防主机', name: '1#消防主机', deviceId: '0001', level: '消防主机' },
+                { product: '宝临消防主机', name: '1#消防主机', deviceId: '0001', type: '消防主机' },
                 { product: '宝临摄像头', name: '1#AI摄像头', deviceId: '0001', type: '摄像头' },
-                { product: '宝临消防主机', name: '1#消防主机', deviceId: '0001', level: '消防主机' },
+                { product: '宝临消防主机', name: '1#消防主机', deviceId: '0001', type: '消防主机' },
             ],
             centerData: {
                 //中间数据
@@ -278,6 +278,10 @@ export default {
             this.lineChart = this.$echarts.init(this.$refs['analysis-chartLine']);
             let option = {
                 color: ['#45CDFA'],
+                tooltip: {
+                    show: true, // 是否显示提示框
+                    trigger: 'axis',
+                },
                 grid: {
                     left: '5%',
                     right: '5%',
@@ -793,12 +797,15 @@ export default {
             return series;
         },
         resize() {
-            // 图表自适应
+            this.pieChart = this.$echarts.init(this.$refs['pie-chart']);
+            this.lineChart = this.$echarts.init(this.$refs['analysis-chartLine']);
+            this.barChart = this.$echarts.init(this.$refs['analysis-chartBar']);
+            this.pieChart.resize();
             this.lineChart.resize();
             this.barChart.resize();
-            this.pieChart.resize();
         },
     },
+
     mounted() {
         this.initLineChart();
         this.initBarChart();

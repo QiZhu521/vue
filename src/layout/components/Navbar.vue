@@ -25,7 +25,7 @@
                     <router-link to="/user/profile">
                         <el-dropdown-item>{{ $t('navbar.personalCenter') }}</el-dropdown-item>
                     </router-link>
-                    <router-link to="/largeScreen">
+                    <router-link to="/preview">
                         <el-dropdown-item>智慧驾驶舱</el-dropdown-item>
                     </router-link>
                     <el-dropdown-item @click.native="setting = true">

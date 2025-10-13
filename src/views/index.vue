@@ -141,16 +141,18 @@
         <div style="width: 100%; text-align: center; font-size: 14px; color: #666; line-height: 32px; margin-top: 50px">
             <span>
                 Copyright © 2024
-                <a href="https://iot.yanfankeji.com/" target="_blank">Yanfan</a>
+<!--                <a href="https://iot.yanfankeji.com/" target="_blank">Yanfan</a>-->
+                <a target="_blank">Baolin</a>
                 |
-                <a href="https://iot.yanfankeji.com/" target="_blank">延凡物联</a>
+<!--                <a href="https://iot.yanfankeji.com/" target="_blank">宝临防爆</a>-->
+                <a target="_blank">宝临防爆</a>
                 | Apache License
             </span>
             <br />
-            <span>
-                项目文档
-                <a href="https://doc.yanfankeji.com/" target="_blank">https://doc.yanfankeji.com/</a>
-            </span>
+<!--            <span>-->
+<!--                项目文档-->
+<!--                <a href="https://doc.yanfankeji.com/" target="_blank">https://doc.yanfankeji.com/</a>-->
+<!--            </span>-->
         </div>
     </div>
     <div v-else style="overflow: hidden; width: 100%; height: calc(100vh - 50px)">
@@ -185,7 +187,7 @@ export default {
         };
     },
     created() {
-        
+
         let height = document.body.clientHeight;
         this.iframeHeight = `${height - 50}px`;
 

@@ -3,7 +3,7 @@
     <el-row :gutter="40">
       <el-col :lg="10" :md="10" :sm="24" :xl="10" :xs="24" style="padding:40px;">
         <div style="padding:30px;margin:20px 0;font-size:14px;">
-          <div style="font-size:28px;font-weight:bold;margin-bottom:20px;">延凡科技物联网平台</div>
+          <div style="font-size:28px;font-weight:bold;margin-bottom:20px;">宝临防爆CIS云盾智能系统</div>
         </div>
         <div style="padding:30px;font-size:14px;">
           <div style="float:left;">
@@ -17,7 +17,7 @@
             <div style="display:table;margin-bottom:10px;">
               <div style="width:70px;font-weight: bold;display:table-cell;">联系公司</div>
               <div style="display:table-cell;">
-                <span>上海延凡能智能科技有限公司</span>
+                <span>上海宝临防爆电器有限公司</span>
               </div>
             </div>
           </div>

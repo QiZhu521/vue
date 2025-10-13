@@ -149,16 +149,18 @@
         <div style="width: 100%; text-align: center; font-size: 14px; color: #666; line-height: 32px; margin-top: 50px">
       <span>
         Copyright © 2021-2022
-        <a href="https://www.yanfankeji.com/" target="_blank">Yanfan</a>
+<!--        <a href="https://www.yanfankeji.com/" target="_blank">Yanfan</a>-->
+        <a target="_blank">Baolin</a>
         |
-        <a href="https://www.yanfankeji.com/" target="_blank">延凡物联</a>
+<!--        <a href="https://www.yanfankeji.com/" target="_blank">宝临防爆</a>-->
+        <a target="_blank">宝临防爆</a>
         | Apache License
       </span>
             <br />
-            <span>
-        项目文档
-        <a href="https://www.yanfankeji.com:8090/" target="_blank">https://www.yanfankeji.com:8090/</a>
-      </span>
+<!--            <span>-->
+<!--        项目文档-->
+<!--        <a href="https://www.yanfankeji.com:8090/" target="_blank">https://www.yanfankeji.com:8090/</a>-->
+<!--      </span>-->
         </div>
     </div>
 

@@ -60,8 +60,10 @@
         <div class="security-box">
             <div class="box-title">设备总览</div>
             <div class="security-overview">
-                <div class="video-card" v-for="(item, index) in 32" :key="index">
-                    <img class="video-img" src="@/assets/images/largeScreen/security/video-img.png" alt="" />
+                <div class="video-card" v-for="(item, index) in sipList" :key="index">
+                    <!-- <img class="video-img" src="@/assets/images/largeScreen/security/video-img.png" alt="" /> -->
+                    <player width="210px" height="140px" :ref="`player_${index}`" :playerinfo="{ playtype: 'play', deviceId: item.deviceSipId, channelId: item.channelId }"></player>
+                    <i class="el-icon-caret-right btn" @click="handlePlay($event, item, index)"></i>
                 </div>
             </div>
         </div>
@@ -70,9 +72,13 @@
 
 <script>
 import * as echarts from 'echarts';
-
+import player from '@/views/components/player/player.vue';
+import { startPlay, closeStream } from '@/api/iot/channel';
 export default {
     name: 'Security',
+    components: {
+        player,
+    },
     data() {
         return {
             // 视频监控的设备数量
@@ -209,6 +215,16 @@ export default {
             lineChart: null,
             lineChartValue: null,
             barChart: null,
+            sipList: [
+                { playtype: 'play', deviceId: '42900400001180000001', channelId: '42900400001320000014' },
+                // { playtype: 'play', deviceId: '', channelId: '42900400001310000016' },
+            ],
+            tempSipList: [
+                { playtype: 'play', deviceId: '42900400001180000001', channelId: '42900400001320000014' },
+                // { playtype: 'play', deviceId: '', channelId: '42900400001310000016' },
+            ],
+            deviceId: '42900400001180000001',
+            channelId: '42900400001320000014',
         };
     },
     methods: {
@@ -219,12 +235,13 @@ export default {
                 gird: {
                     left: '10%',
                     right: '10%',
-                    bottom: '10%',
-                    top: '10%',
+                    bottom: '5%',
+                    top: '5%',
                     containLabel: true,
                 },
-                xAxis: {
-                    type: 'category',
+                tooltip: {
+                    show: true, // 是否显示提示框
+                    trigger: 'axis',
                 },
                 xAxis: {
                     type: 'category',
@@ -442,8 +459,8 @@ export default {
                         // 最外圆圈
                         type: 'pie',
                         zlevel: 1,
-                        silent: true, //取消高亮
-                        radius: ['70%', '94%'],
+
+                        radius: ['50%', '75%'],
                         center: ['25%', '50%'],
                         itemStyle: {
                             //  borderColor: '#0A1934',
@@ -459,8 +476,9 @@ export default {
                     },
                     {
                         type: 'pie',
-                        radius: ['95%', '97%'],
+                        radius: ['79%', '80%'],
                         center: ['25%', '50%'],
+
                         // radius: '90%',
                         emphasis: {
                             scaleSize: 20,
@@ -477,30 +495,48 @@ export default {
                         },
                         data: [0],
                     },
-                    {
-                        type: 'pie',
-                        radius: ['98%', '100%'],
-                        center: ['25%', '50%'],
-                        // radius: '90%',
-                        emphasis: {
-                            scaleSize: 20,
-                        },
-                        clockwise: false,
-                        color: ['#55c2e200', 'rgba(23,138,173,1)', '#ff5a6100', 'ff5a6100'],
-                        label: {
-                            show: false,
-                        },
-                        data: [140, 60, 240, 130],
-                        // data: [30,30,30,30,30,30],
-                    },
                 ],
             };
             this.barChart.setOption(option);
+        },
+        // 播放
+        handlePlay(event, item, index) {
+            const _this = this;
+            startPlay(item.deviceId, item.channelId).then((res) => {
+                if (res.code === 200) {
+                    if (!_this.$refs[`player_${index}`][0].isInit) {
+                        _this.$refs[`player_${index}`][0].init();
+                    }
+                    _this.tempSipList[index].streamId = res.data.streamId;
+                    _this.tempSipList[index].playurl = res.data.playurl;
+                    _this.$refs[`player_${index}`][0].play(res.data.playurl);
+                    event.target.style.visibility = 'hidden';
+                }
+            });
+        },
+        // 关闭播放器
+        handleClose() {
+            if (this.sipList && this.sipList.length !== 0) {
+                const _this = this;
+                this.sipList.forEach((item, index) => {
+                    if (_this.tempSipList[index].streamId) {
+                        closeStream(item.deviceSipId, item.channelId, _this.tempSipList[index].streamId).then((res) => {});
+                    }
+                    _this.$refs[`player_${index}`][0] && _this.$refs[`player_${index}`][0].close();
+                });
+            }
+        },
+        resize() {
+            this.lineChart = this.$echarts.init(this.$refs['line-chart']);
+            this.barChart = this.$echarts.init(this.$refs['bar-chart']);
+            this.lineChart.resize();
+            this.barChart.resize();
         },
     },
     mounted() {
         this.initLineChart();
         this.initBarChart();
+        this.resize();
     },
 };
 </script>
@@ -541,7 +577,7 @@ export default {
             }
 
             .security-device {
-                height: 220px;
+                height: 240px;
                 box-sizing: border-box;
                 padding-top: 6px;
                 .device-top {
@@ -616,10 +652,10 @@ export default {
                 }
             }
             .security-current {
-                height: 220px;
+                height: 260px;
             }
             .security-power {
-                height: 246px;
+                height: 274px;
             }
             .security-warning {
                 height: 246px;
@@ -722,11 +758,28 @@ export default {
                 &::-webkit-scrollbar {
                     display: none;
                 }
+                .jessibuca-container .jessibuca-controls .jessibuca-controls-item {
+                    padding: 0 5px;
+                    font-size: 8px;
+                }
                 .video-card {
                     display: inline-block;
                     width: calc((100% - 20px) / 2);
                     height: 141.5px;
                     margin: 0 20px 29px 0;
+                    position: relative;
+                    background: url('../../assets/images/largeScreen/security/video-img.png') no-repeat 100% 100% / 100% 100%;
+                    .el-icon-caret-right.btn {
+                        position: absolute;
+                        left: 5px;
+                        bottom: 5px;
+                        z-index: 99999;
+                        border-radius: 50%;
+                        background: #fff;
+                        padding: 5px;
+                        cursor: pointer;
+                        color: #606266;
+                    }
                     .video-img {
                         width: 100%;
                         height: 100%;

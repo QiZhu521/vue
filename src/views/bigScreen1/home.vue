@@ -10,7 +10,7 @@
           <div class="guang"></div>
           <div class="d-flex jc-center">
             <div class="title">
-              <span class="title-text">延凡科技物联网平台</span>
+              <span class="title-text">宝临防爆CIS云盾智能系统</span>
             </div>
           </div>
           <div class="timers ">
