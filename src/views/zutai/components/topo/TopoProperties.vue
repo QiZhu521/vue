@@ -223,13 +223,13 @@
                                     <el-form-item :label="$t('index.editor.20250324-43')">
                                         <el-select v-model="configObject.style.type" :placeholder="$t('index.editor.20250324-12')" style="align: center" size="small">
                                             <el-option :label="$t('index.editor.20250324-44')" value="" />
-                                            <el-option :label="$t('index.editor.20250324-45')" value="card" />
+                                            <el-option :label="$('index.editor.20250324-45')" value="card" />
                                         </el-select>
                                     </el-form-item>
                                     <el-form-item :label="$t('index.editor.20250324-46')" v-if="configObject.style.carouselNum > 0">
                                         <div style="display: inline-block" class="avatar" v-for="(item, index) in configObject.style.carouselImageList" :key="index">
-                                            <img style="width: 100%; height: 100%" v-if="item.indexOf('http') != -1" :src="item" @click="handleClick('轮播图片-' + index)" />
-                                            <img style="width: 100%; height: 100%" v-else :src="require('@/' + item)" @click="handleClick('轮播图片-' + index)" crossorigin="anonymous" />
+                                            <img v-if="item.indexOf('http') != -1" :src="item" @click="handleClick('轮播图片-' + index)" />
+                                            <img v-else :src="require('@/' + item)" @click="handleClick('轮播图片-' + index)" crossorigin="anonymous" />
                                         </div>
                                     </el-form-item>
                                 </template>
@@ -437,7 +437,6 @@
                                 </template>
                             </el-form>
                         </el-collapse-item>
-                        <!-- 3D模型 -->
                         <el-collapse-item :title="$t('index.editor.20250324-72')" name="3" v-if="configObject.componentShow && configObject.componentShow.indexOf('3D模型') > -1">
                             <!-- 3d模型样式开始 -->
                             <template>
@@ -493,7 +492,7 @@
                             </template>
                         </el-collapse-item>
                         <!-- 滚动表格开始 -->
-                        <el-collapse-item :title="$t('topo.components.topoProperties.038495-169')" name="4" v-if="configObject.componentShow && configObject.componentShow.indexOf('表格') > -1">
+                        <el-collapse-item :title="$t('topo.components.topoProperties.038495-169')" name="4" v-if="configObject.componentShow && configObject.componentShow.indexOf('轮播表') > -1">
                             <el-form class="topo-form">
                                 <el-form-item :label="$t('topo.components.topoProperties.038495-170')">
                                     <el-input-number v-model="configObject.style.rowNum" controls-position="right" size="small" />
@@ -548,17 +547,8 @@
                             <el-tab-pane label="运算选择" name="运算选择"></el-tab-pane>
                         </el-tabs>
                         <span style="line-height: 50px; font-weight: 700; padding-left: 20px" v-else>变量选择</span>
-                        <el-select
-                            v-model="configObject.dataBind.imei"
-                            filterable
-                            :placeholder="$t('topo.components.topoProperties.038495-194')"
-                            style="width: 280px; margin-left: 20px; margin-top: 10px"
-                            v-if="configObject.dataBind.activeName == '设备状态'"
-                            @visible-change="deviceChange"
-                        >
-                            <el-option :label="item.deviceName" :value="item.deviceMac" v-for="item in bDeviceZtBindList" :key="item.id"></el-option>
-                        </el-select>
-                        <el-select v-model="configObject.operateBind" filterable placeholder="请选择运算" v-else-if="configObject.dataBind.activeName == '运算选择'">
+
+                        <el-select v-model="configObject.operateBind" filterable placeholder="请选择运算" v-if="configObject.dataBind.activeName == '运算选择'">
                             <el-option :label="item.name" :value="item.identifier" v-for="item in configObject.operateList" :key="item.identifier"></el-option>
                         </el-select>
                         <el-input :placeholder="$t('topo.components.topoProperties.038495-195')" v-model="configObject.dataBind.paramName" readonly size="small" v-else>
@@ -573,12 +563,7 @@
                     </div>
                     <!-- 参数绑定结束 -->
                     <!-- echarts图表地址开始 -->
-                    <div
-                        v-if="
-                            configObject.componentShow &&
-                            (configObject.componentShow.indexOf('自定义echarts') > -1 || configObject.componentShow.indexOf('地图文件') > -1 || configObject.componentShow.indexOf('文字绑定') > -1)
-                        "
-                    >
+                    <div v-if="configObject.componentShow && (configObject.componentShow.indexOf('自定义echarts') > -1 || configObject.componentShow.indexOf('地图文件') > -1)">
                         <div style="margin-bottom: 10px; line-height: 20px; font-weight: 700; margin-top: 5px">
                             <span>{{ $t('index.editor.20250324-96') }}</span>
                         </div>
@@ -953,15 +938,15 @@
                     <el-input :placeholder="$t('topo.components.topoProperties.038495-250')" v-model="topoData.name" size="small"></el-input>
                 </el-form-item>
                 <el-form-item :label="$t('scada.center.indeieScada.373453-6')">
-                    <el-select v-model="layerWH" :placeholder="$t('index.editor.20250324-12')" size="small" style="width: 100%" @change="layerChange">
+                    <el-select v-model="layerWH" :placeholder="$t('index.editor.20250324-12')" size="small" style="width: 100%">
                         <el-option v-for="item in fblOptions" :key="item.value" :label="item.label" :value="item.value"></el-option>
                     </el-select>
                 </el-form-item>
                 <el-form-item :label="$t('topo.components.topoProperties.038495-251')" v-if="layerWH == 'custom'">
-                    <el-input-number :placeholder="$t('topo.components.topoProperties.038495-252')" v-model="topoData.layer.width" @change="layerChange" size="small" :controls="false" :min="100" style="width: 180px" />
+                    <el-input-number :placeholder="$t('topo.components.topoProperties.038495-252')" v-model="topoData.layer.width" size="small" :controls="false" :min="100" style="width: 180px" />
                 </el-form-item>
                 <el-form-item :label="$t('topo.components.topoProperties.038495-253')" v-if="layerWH == 'custom'">
-                    <el-input-number :placeholder="$t('topo.components.topoProperties.038495-254')" v-model="topoData.layer.height" @change="layerChange" size="small" :controls="false" :min="100" style="width: 180px" />
+                    <el-input-number :placeholder="$t('topo.components.topoProperties.038495-254')" v-model="topoData.layer.height" size="small" :controls="false" :min="100" style="width: 180px" />
                 </el-form-item>
                 <el-form-item :label="$t('topo.components.topoProperties.038495-255')">
                     <el-color-picker v-model="topoData.layer.backColor" show-alpha :predefine="predefineColors" color-format="hex" size="small" />
@@ -993,32 +978,41 @@
         <!--图片动画设置  -->
         <el-dialog :title="animationTitle" :visible.sync="animationDialog" width="550px" :close-on-click-modal="false" append-to-body v-dialogDrag v-if="configObject && configObject.componentShow.indexOf('动画') > -1">
             <el-form class="topo-form">
-                <el-tabs v-model="configObject.dataBind.activeName">
+                <el-tabs v-model="configObject.dataAction.activeName">
                     <el-tab-pane label="变量选择" name="变量显隐"></el-tab-pane>
                     <el-tab-pane label="运算选择" name="运算显隐"></el-tab-pane>
+                    <el-tab-pane label="设备状态" name="设备状态"></el-tab-pane>
                 </el-tabs>
-                <el-select
-                    v-model="configObject.dataBind.imei"
-                    filterable
-                    :placeholder="$t('topo.components.topoProperties.038495-194')"
-                    style="width: 280px; margin-left: 20px; margin-top: 10px"
-                    v-if="configObject.dataBind.activeName == '设备状态'"
-                    @visible-change="deviceChange"
-                >
-                    <el-option :label="item.deviceName" :value="item.deviceMac" v-for="item in bDeviceZtBindList" :key="item.id"></el-option>
-                </el-select>
-
-                <el-form-item :label="$t('topo.components.topoProperties.038495-261')" v-if="configObject.dataBind.activeName == '变量显隐'">
+                <el-form-item label="设备绑定" v-if="configObject.dataAction.activeName == '设备状态'">
+                    <el-select
+                        v-model="configObject.dataAction.imei"
+                        filterable
+                        :placeholder="$t('topo.components.topoProperties.038495-194')"
+                        style="width: 280px; margin-left: 20px; margin-top: 10px"
+                        @visible-change="deviceChange"
+                    >
+                        <el-option :label="item.deviceName" :value="item.deviceMac" v-for="item in bDeviceZtBindList" :key="item.id"></el-option>
+                    </el-select>
+                </el-form-item>
+                <el-form-item :label="$t('topo.components.topoProperties.038495-261')" v-if="configObject.dataAction.activeName == '变量显隐'">
                     <el-input :placeholder="$t('topo.components.topoProperties.038495-195')" v-model="configObject.dataAction.paramName" readonly style="width: 380px">
                         <el-button slot="append" @click="selectVariable">{{ $t('select') }}</el-button>
                     </el-input>
                 </el-form-item>
-                <el-form-item :label="$t('topo.components.topoProperties.038495-261')" v-else>
-                    <el-select v-model="configObject.operateBind" filterable placeholder="请选择运算">
+                <el-form-item :label="$t('topo.components.topoProperties.038495-261')" v-else-if="configObject.dataAction.activeName == '运算显隐'">
+                    <el-select v-model="configObject.dataAction.operateBind" filterable placeholder="请选择运算">
                         <el-option :label="item.name" :value="item.identifier" v-for="item in configObject.operateList" :key="item.identifier"></el-option>
                     </el-select>
                 </el-form-item>
-                <el-form-item :label="$t('topo.components.topoProperties.038495-262')" prop="paramJudge">
+                <el-form-item label="显隐状态" v-if="configObject.dataAction.paramName || configObject.dataAction.operateBind || configObject.dataAction.imei">
+                    <!-- <el-switch v-model="configObject.deviceStatus" active-text="" inactive-text="设备离线" active-value="3" inactive-value="4"></el-switch> -->
+                    <el-checkbox-group v-model="configObject.dataAction.deviceStatus" :min="0" :max="1" @change="changedeviceStatus">
+                        <el-checkbox :label="3">设备在线</el-checkbox>
+                        <el-checkbox :label="4">设备离线</el-checkbox>
+                    </el-checkbox-group>
+                </el-form-item>
+
+                <el-form-item :label="$t('topo.components.topoProperties.038495-262')" prop="paramJudge" v-if="configObject.dataAction.activeName != '设备状态'">
                     <el-row>
                         <el-col :span="10" style="margin-right: 20px">
                             <el-select v-model="configObject.dataAction.paramJudge" clearable :placeholder="$t('index.editor.20250324-12')">
@@ -1031,7 +1025,7 @@
                             </el-select>
                         </el-col>
                         <el-col :span="10">
-                            <el-input-number v-model="configObject.dataAction.paramJudgeData" clearable :placeholder="$t('scada.topoMain.320129 - 3')" :controls="false"></el-input-number>
+                            <el-input v-model="configObject.dataAction.paramJudgeData" clearable :placeholder="$t('scada.topoMain.320129 - 3')" :controls="false"></el-input>
                         </el-col>
                     </el-row>
                 </el-form-item>
@@ -1144,8 +1138,11 @@
                     </el-select>
                 </el-form-item>
                 <el-form-item label="主动事件" v-if="configObject.dataBind.action == '主动触发'">
-                    <el-select v-model="configObject.dataBind.activeTrigger" clearable placeholder="请选择" style="width: 100%">
-                        <el-option v-for="item in optionsEvent" :key="item.sceneValue" :label="item.sceneName" :value="item.sceneValue"></el-option>
+                    <el-select v-model="configObject.dataBind.activeTrigger" clearable placeholder="请选择"
+                               style="width: 100%">
+                        <el-option v-for="item in optionsEvent" :key="item.value" :label="item.name"
+                                   :value="item.value">
+                        </el-option>
                     </el-select>
                 </el-form-item>
             </el-form>
@@ -1379,7 +1376,7 @@ import QIcon from '../QIcon/index.vue';
 import { startPlay } from '@/api/iot/channel';
 import { getSceneActivelyApi } from '@/api/iot/scene';
 import { evaluate } from 'mathjs';
-import MonacoEditor from '@/views/zutai/components/monacoEditor'
+import MonacoEditor from '@/views/zutai/components/monacoEditor';
 
 export default {
     name: 'TopoProperties',
@@ -1667,11 +1664,15 @@ export default {
         },
         configObject: {
             handler(newVal, oldVal) {
-                if ((this.configObject.componentShow && this.configObject.componentShow.indexOf('运算绑定') > -1) || this.configObject.type == 'image') {
+                if ((this.configObject.componentShow && this.configObject.componentShow.indexOf('运算绑定') > -1) || this.configObject.type == 'image' || this.configObject.dataAction) {
                     let operateList = [];
                     this.topoData.components.forEach((item) => {
                         if (item.componentShow.indexOf('点位计算') > -1) {
-                            operateList.push(item);
+                            operateList.push({
+                                name: item.name,
+                                identifier: item.identifier,
+                                dataBind: item.dataBind,
+                            });
                         }
                     });
                     let str = '';
@@ -1679,9 +1680,13 @@ export default {
                         str += item.name + item.identifier + ',';
                     });
                     let str2 = '';
+                    if (!this.configObject.operateList) {
+                        this.configObject.operateList = [];
+                    }
                     this.configObject.operateList.forEach((item) => {
                         str2 += item.name + item.identifier + ',';
                     });
+
                     if (operateList.length > 0 && str != str2) {
                         this.configObject.operateList = operateList;
                     }
@@ -2254,7 +2259,11 @@ export default {
                 this.configObject.dataBind.imei = selectRowData.deviceImei;
                 this.configObject.dataBind.driveName = selectRowData.driveName;
                 this.configObject.dataBind.dataType = selectRowData.dataType;
-                // console.log('参数绑定', selectRowData);
+                this.configObject.dataBind.modelDatatype = selectRowData.modelDatatype;
+                if (selectRowData.specs) {
+                    this.configObject.dataBind.specs = JSON.parse(selectRowData.specs);
+                }
+                console.log('参数绑定', selectRowData, this.configObject.dataBind);
             } else if (this.clickText == '单击') {
                 // console.log('单击选择', selectRowData);
                 this.configObject.dataBind.paramField = selectRowData.paramField;
