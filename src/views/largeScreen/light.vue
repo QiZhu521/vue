@@ -16,7 +16,7 @@
                 <div class="device-card flex-center">
                     <img src="../../assets/images/largeScreen/light/device-icon02.png" alt="" class="device-icon" />
                     <div class="device-info">
-                        <div class="device-title">智能疏散灯</div>
+                        <div class="device-title">智能路灯</div>
                         <div class="device-value">
                             {{ deviceData.shusan }}
                             <span class="value-unit">台</span>
@@ -26,7 +26,7 @@
                 <div class="device-card flex-center">
                     <img src="../../assets/images/largeScreen/light/device-icon03.png" alt="" class="device-icon" />
                     <div class="device-info">
-                        <div class="device-title">智能应急灯</div>
+                        <div class="device-title">智能非防爆灯</div>
                         <div class="device-value">
                             {{ deviceData.yingji }}
                             <span class="value-unit">台</span>
@@ -89,7 +89,7 @@
                     </div>
                 </div>
             </div>
-            <div class="box-title">月度用电统计</div>
+            <div class="box-title">当月用电统计</div>
             <div class="light-power">
                 <div ref="line-chart" style="width: 100%; height: 100%"></div>
             </div>
@@ -134,7 +134,7 @@
                     </div>
                     <div class="online-label flex-between">
                         <div class="label-line"></div>
-                        <div class="label-content">智能防爆参灯</div>
+                        <div class="label-content">智能防爆灯</div>
                     </div>
                 </div>
                 <div class="online-card flex-center">
@@ -143,7 +143,7 @@
                     </div>
                     <div class="online-label flex-between">
                         <div class="label-line"></div>
-                        <div class="label-content">智能疏散灯</div>
+                        <div class="label-content">智能路灯</div>
                     </div>
                 </div>
                 <div class="online-card flex-center">
@@ -152,7 +152,7 @@
                     </div>
                     <div class="online-label flex-between">
                         <div class="label-line"></div>
-                        <div class="label-content">智能应急灯</div>
+                        <div class="label-content">智能非防爆灯</div>
                     </div>
                 </div>
                 <div class="online-card flex-center">
@@ -165,7 +165,7 @@
                     </div>
                 </div>
             </div>
-            <div class="box-title">实时电流</div>
+            <div class="box-title">本年能耗</div>
             <div class="light-current">
                 <div ref="bar-chart" style="width: 100%; height: 100%"></div>
             </div>
@@ -194,12 +194,16 @@
 
 <script>
 import * as echarts from 'echarts';
-import { getDeviceData, getDeviceRate, getAreaData, getOnlineRate, getAlertLog } from '@/api/iot/dashBoard';
+import { getDeviceData, getDeviceRate, getAreaData, getOnlineRate, getAlertLog,getCurrentMonthElectricityStatistics,getAllLight } from '@/api/iot/dashBoard';
 
+import {
+    energyCostStatisticsTimeWindowsByType,
+} from '@/views/energy/api/energy/energyStatistics';
 export default {
     name: 'Lighting',
     data() {
         return {
+            allLights:'',
             // 设备数据
             deviceData: {
                 fangbao: '232', //防爆灯
@@ -214,15 +218,17 @@ export default {
                 underline: 30,
                 rate: '70%',
             },
-            // 月度用电统计
+            // 当月用电统计
             powerAxisData: ['1月', '3月', '5月', '7月', '9月', '11月', '12月'], //X轴
             powerSeriesData: [820, 932, 901, 934, 1290, 1330, 1320], //数据
-            // 实时电流
+            lineChart: null,
+            // 本年用电量
             realAxisData: ['2019年', '2020年', '2021年', '2022年', '2023年'], //X轴
-            realSeriesData: [
-                [319, 998, 512, 198, 766],
-                [20, 12, 52, 40, 25],
-            ], //数据
+            realSeriesData:[319, 998, 512, 198, 766],
+            jianData:[],
+            fengData:[],
+            pingData:[],
+            guData:[],
             // 照明异常告警
             warningData: [
                 {
@@ -510,8 +516,200 @@ export default {
         this.getOnlineRate();
         //照明异常预警
         this.getAlertLog();
+        //当月用电统计
+        this.getCurrentMonthElectricityStatistics();
+        //本年能耗
+        this.getPowerSeries();
     },
     methods: {
+        getCurrentMonthElectricityStatistics() {
+            // 1. 获取灯光数据
+            getAllLight().then(lightResponse => {
+                this.allLights = lightResponse.data.join(",");
+
+                // 2. 发起统计请求并处理返回数据
+                return getCurrentMonthElectricityStatistics("month", "电", this.allLights);
+            }).then(statsResponse => {
+                // 3. 解析并存储统计结果
+                if (statsResponse && statsResponse.data) {
+                    this.powerAxisData = statsResponse.data.xAxis || [];
+                    this.powerSeriesData = statsResponse.data.data || [];
+                    // 4. 强制更新图表（Vue响应式可能不会立即更新）
+                    this.$nextTick(() => {
+                        if (this.lineChart) {
+                            this.lineChart.setOption({
+                                xAxis: {
+                                    data: this.powerAxisData
+                                },
+                                series: [{
+                                    data: this.powerSeriesData
+                                }]
+                            });
+                        }
+                    });
+                }
+                console.log("Statistics response:", statsResponse);
+            }).catch(error => {
+                console.error("API Error:", error);
+                // 4. 错误时重置数据
+                this.powerAxisData = [];
+                this.powerSeriesData = [];
+            });
+        },
+        getPowerSeries() {
+            // 1. 获取灯光数据
+            getAllLight().then(lightResponse => {
+                this.allLights = lightResponse.data.join(",");
+
+                // 2. 发起统计请求并处理返回数据
+                return getCurrentMonthElectricityStatistics("year", "电", this.allLights);
+            }).then(statsResponse => {
+                // 3. 解析并存储统计结果
+                if (statsResponse && statsResponse.data) {
+                    this.realAxisData = statsResponse.data.xAxis || [];
+                    this.realSeriesData = statsResponse.data.data || [];
+
+                    const year = new Date().getFullYear();
+                    const param = {
+                        dateType: "month",
+                        begin: year+'-01-01',
+                        end: year+'-12-31',
+                        energyType: 7,
+                        energyTypeList: null,
+                        typeList: [1, 2, 3, 4],
+                    };
+                    return energyCostStatisticsTimeWindowsByType(param);
+                }
+            }).then(powerResponse =>{
+
+                const keys = Object.keys(powerResponse.data);
+                console.log("powerResponse keys :", keys);
+
+                keys.forEach((key, index) => {
+                    const data = powerResponse.data[key];
+                    const value = this.energyData(data, 'month')
+                   if (index === 0 ){
+                       // 折线图y轴数据
+                       this.pingData = value;
+                   }else if (index === 1 ){
+                       // 折线图y轴数据
+                       this.guData = value;
+                   }else if (index === 2 ){
+                       // 折线图y轴数据
+                       this.fengData = value;
+                   }else if (index === 3 ){
+                       // 折线图y轴数据
+                       this.jianData = value;
+                   }
+                });
+
+                console.log("this.realAxisData : ",this.realAxisData)
+                console.log("this.realSeriesData : ",this.realSeriesData)
+                console.log("this.jianData : ",this.jianData)
+                console.log("this.fengData : ",this.fengData)
+                console.log("this.pingData : ",this.pingData)
+                console.log("this.guData : ",this.guData)
+                // 4. 强制更新图表（Vue响应式可能不会立即更新）
+                this.$nextTick(() => {
+                    if (this.barChart) {
+                        this.barChart.setOption({
+                            xAxis: {
+                                data: this.realAxisData
+                            },
+                            series: [{
+                                data: this.realSeriesData
+                            },{
+                                data: this.realSeriesData
+                            },{
+                                data: this.realSeriesData
+                            },{
+                                data: this.jianData
+                            },{
+                                data: this.fengData
+                            },{
+                                data: this.pingData
+                            },{
+                                data: this.guData
+                            }
+
+                            ]
+                        });
+                    }
+                });
+            }).catch(error => {
+                console.error("API Error:", error);
+                // 4. 错误时重置数据
+                this.realAxisData = [];
+                this.realSeriesData = [];
+            });
+        },
+        energyData(data, timeType) {
+            let completeData = [];
+
+            if (timeType === 'hour') {
+                // 确保有24小时的数据
+                for (let i = 0; i < 24; i++) {
+                    const hourData = data.find(item => {
+                        const date = new Date(item.time);
+                        return date.getHours() === i;
+                    });
+
+                    if (hourData === undefined) {
+                        completeData.push(0);
+                    } else {
+                        console.log(hourData, 'hourData');
+                        // 处理不同的数据结构
+                        const amount = hourData.totalAmount;
+                        console.log(amount, 'amount');
+                        if (typeof amount === 'object' && amount !== null && 'parsedValue' in amount) {
+                            completeData.push(amount.parsedValue || 0);
+                        } else {
+                            completeData.push(amount || 0);
+                        }
+                    }
+                }
+            } else if (timeType === 'day') {
+                // 确保有31天的数据
+                for (let i = 1; i <= 31; i++) {
+                    const dayData = data.find(item => {
+                        const date = new Date(item.time);
+                        return date.getDate() === i;
+                    });
+
+                    if (dayData === undefined) {
+                        completeData.push(0);
+                    } else {
+                        // 处理不同的数据结构
+                        const amount = dayData.totalAmount;
+                        if (typeof amount === 'object' && amount !== null && 'parsedValue' in amount) {
+                            completeData.push(amount.parsedValue || 0);
+                        } else {
+                            completeData.push(amount || 0);
+                        }
+                    }
+                }
+            } else if (timeType === 'month') {
+                // 创建一个月份到数据的映射
+                const monthMap = {};
+                data.forEach(item => {
+                    const month = new Date(item.time).getMonth();
+                    const amount = item.totalAmount;
+
+                    if (typeof amount === 'object' && amount !== null && 'parsedValue' in amount) {
+                        monthMap[month] = amount.parsedValue || 0;
+                    } else {
+                        monthMap[month] = amount || 0;
+                    }
+                });
+
+                // 确保有12个月的数据
+                for (let i = 0; i < 12; i++) {
+                    completeData.push(monthMap[i] || 0);
+                }
+            }
+
+            return completeData;
+        },
         getDeviceData() {
             getDeviceData().then((response) => {
                 this.deviceData = response.data;
@@ -1053,7 +1251,10 @@ export default {
         },
         initLineChart() {
             this.lineChart = this.$echarts.init(this.$refs['line-chart']);
-            let option = {
+            this.updateChart();
+        },
+        updateChart() {
+            this.lineChart.setOption({
                 color: ['#45CDFA'],
                 tooltip: {
                     show: true, // 是否显示提示框
@@ -1146,12 +1347,13 @@ export default {
                         },
                     },
                 ],
-            };
-            this.lineChart.setOption(option);
+            });
         },
         initBarChart() {
             this.barChart = this.$echarts.init(this.$refs['bar-chart']);
-            let option = {
+            this.updateBarChart();},
+        updateBarChart() {
+            this.barChart.setOption({
                 color: ['rgba(32, 100, 175,0.5)', '#F19F09', '#F4DF58'],
                 tooltip: {
                     show: true, // 是否显示提示框
@@ -1181,11 +1383,11 @@ export default {
                     backgroundColor: 'rgba(0, 0, 0, 0.50)',
                     formatter(params) {
                         // 根据条件修改
-                        let unit = '个';
-                        let relVal = params[0].name;
+                        let unit = 'KWH';
+                        let relVal = params[0].name+'月';
                         for (let i = 0; i < params.length; i++) {
-                            if (i === 1) {
-                                unit = '%';
+                            if (i > 1) {
+                                unit = '元';
                             }
                             if (params[i].seriesName) {
                                 if (typeof params[i].color === 'string') {
@@ -1256,7 +1458,7 @@ export default {
                             show: false,
                         },
                         axisLabel: {
-                            formatter: '{value}%', // 右侧Y轴文字显示
+                            formatter: '{value}', // 右侧Y轴文字显示
                             color: '#fff',
                             fontSize: 12,
                         },
@@ -1276,10 +1478,10 @@ export default {
                         itemStyle: {
                             color: 'rgba(32, 100, 175,0.5)',
                         },
-                        data: this.realSeriesData[0],
+                        data: this.realSeriesData,
                     },
                     {
-                        name: '税收收入',
+                        name: '月度用电',
                         type: 'bar',
                         z: 2,
                         barWidth: 16,
@@ -1290,7 +1492,7 @@ export default {
                                 { offset: 1, color: 'rgba(32, 100, 175,0.5)' },
                             ]),
                         },
-                        data: this.realSeriesData[0],
+                        data: this.realSeriesData,
                     },
                     {
                         // 柱顶圆片
@@ -1303,18 +1505,18 @@ export default {
                         itemStyle: {
                             color: 'rgba(32, 100, 175,0.5)',
                         },
-                        data: this.realSeriesData[0],
+                        data: this.realSeriesData,
                     },
                     {
-                        name: '同比增长',
+                        name: '尖值金额',
                         type: 'line',
                         yAxisIndex: 1, // 使用的 y 轴的 index，在单个图表实例中存在多个 y轴的时候有用quanmei
                         z: 4,
                         smooth: false, // 平滑曲线显示
                         symbol: 'circle', // 标记的图形为实心圆
                         symbolSize: 8, // 标记的大小
-                        data: this.realSeriesData[1],
-                        itemStyle: { color: '#F19F09' },
+                        data: this.jianData,
+                        itemStyle: { color: '#FF7F50FF' },
                         label: {
                             show: true,
                             position: 'top',
@@ -1326,10 +1528,69 @@ export default {
                             textShadowOffsetY: 0,
                         },
                     },
+                    {
+                        name: '峰值金额',
+                        type: 'line',
+                        yAxisIndex: 1, // 使用的 y 轴的 index，在单个图表实例中存在多个 y轴的时候有用quanmei
+                        z: 4,
+                        smooth: false, // 平滑曲线显示
+                        symbol: 'circle', // 标记的图形为实心圆
+                        symbolSize: 8, // 标记的大小
+                        data: this.fengData,
+                        itemStyle: { color: '#87CEFAFF' },
+                        label: {
+                            show: true,
+                            position: 'top',
+                            fontSize: 14,
+                            color: '#fff',
+                            textShadowColor: '#fff',
+                            textShadowBlur: 1,
+                            textShadowOffsetX: 0,
+                            textShadowOffsetY: 0,
+                        },
+                    },{
+                        name: '平值金额',
+                        type: 'line',
+                        yAxisIndex: 1, // 使用的 y 轴的 index，在单个图表实例中存在多个 y轴的时候有用quanmei
+                        z: 4,
+                        smooth: false, // 平滑曲线显示
+                        symbol: 'circle', // 标记的图形为实心圆
+                        symbolSize: 8, // 标记的大小
+                        data: this.pingData,
+                        itemStyle: { color: '#87CEFAFF' },
+                        label: {
+                            show: true,
+                            position: 'top',
+                            fontSize: 14,
+                            color: '#fff',
+                            textShadowColor: '#fff',
+                            textShadowBlur: 1,
+                            textShadowOffsetX: 0,
+                            textShadowOffsetY: 0,
+                        },
+                    },{
+                        name: '谷值金额',
+                        type: 'line',
+                        yAxisIndex: 1, // 使用的 y 轴的 index，在单个图表实例中存在多个 y轴的时候有用quanmei
+                        z: 4,
+                        smooth: false, // 平滑曲线显示
+                        symbol: 'circle', // 标记的图形为实心圆
+                        symbolSize: 8, // 标记的大小
+                        data: this.guData,
+                        itemStyle: { color: '#87CEFAFF' },
+                        label: {
+                            show: true,
+                            position: 'top',
+                            fontSize: 14,
+                            color: '#fff',
+                            textShadowColor: '#fff',
+                            textShadowBlur: 1,
+                            textShadowOffsetX: 0,
+                            textShadowOffsetY: 0,
+                        },
+                    }
                 ],
-            };
-
-            this.barChart.setOption(option);
+            })
         },
         resize() {
             this.pieChart01 = this.$echarts.init(this.$refs['pie-chart01']);

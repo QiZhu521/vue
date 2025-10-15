@@ -142,7 +142,8 @@ export default {
     width: 100vw;
     height: 100vh;
     position: relative;
-    background: url('../../assets/images/largeScreen/layout-bg.png') no-repeat 100% 100% / 100% 100%;
+    //background: url('../../assets/images/largeScreen/layout-bg.png') no-repeat 100% 100% / 100% 100%;
+    background: url('../../assets/images/largeScreen/lay.png') no-repeat 100% 100% / 100% 100%;
 
     .layout-header {
         width: 100%;

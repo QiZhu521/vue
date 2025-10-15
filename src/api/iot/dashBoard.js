@@ -58,3 +58,20 @@ export function getMinorIssues(query) {
         method: 'get',
     })
 }
+
+
+// 查询所有灯具设备
+export function getAllLight(query) {
+    return request({
+        url: '/dashBoard/getAllLight',
+        method: 'get',
+    })
+}
+
+export function getCurrentMonthElectricityStatistics(timeType,energyType, allLights) {
+    return request({
+        url: "/energyIndex/currentMonthElectricityStatistics/"+timeType+"/"+energyType+"/"+allLights,
+        method: "get"
+    });
+}
+
