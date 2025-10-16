@@ -131,6 +131,7 @@
                             <div class="risk-td">{{ item.address }}</div>
                             <div class="risk-td">{{ item.count }}</div>
                         </div>
+                        <el-empty :image="nullIcon" :image-size="100" v-if="riskData.length == 0"></el-empty>
                     </div>
                 </div>
             </div>

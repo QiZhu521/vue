@@ -2,7 +2,11 @@
     <div class="large-screen layout">
         <div class="layout-header">
             <div class="layout-top flex-between">
-                <img class="layout-logo" src="@/assets/images/largeScreen/header/layout-logo.png" alt="" />
+                <div class="layout-left flex-center">
+                    <img class="layout-logo" src="@/assets/images/largeScreen/header/layout-logo.png" alt="" />
+                    <div class="layout-logo-title">{{ companyName }}</div>
+                </div>
+
                 <div class="layout-title flex-center">{{ title }}</div>
                 <div class="layout-right flex-center">
                     <div class="layout-time">{{ layoutTime }}</div>
@@ -61,6 +65,7 @@ export default {
             active: null,
             layoutTime: '',
             setInter: null,
+            companyName: '宝临防爆C15云盾智能系统',
             title: '宝临防爆CIS云盾智能系统',
         };
     },
@@ -142,9 +147,11 @@ export default {
     width: 100vw;
     height: 100vh;
     position: relative;
-    //background: url('../../assets/images/largeScreen/layout-bg.png') no-repeat 100% 100% / 100% 100%;
-    background: url('../../assets/images/largeScreen/lay.png') no-repeat 100% 100% / 100% 100%;
-
+    background: url('../../assets/images/largeScreen/layout-bg.png') no-repeat 100% 100% / 100% 100%;
+    /* background: url('../../assets/images/largeScreen/lay.png') no-repeat 100% 100% / 100% 100%; */
+    .box-title {
+        font-family: 'yanfan-xiehei';
+    }
     .layout-header {
         width: 100%;
         height: 107px;
@@ -157,11 +164,23 @@ export default {
             width: 100%;
             height: 60px;
             font-family: 'yanfan-huakang';
-            .layout-logo {
-                width: 366px;
-                height: 24px;
-                margin-right: 100px;
+            .layout-left {
+                width: 466px;
+                justify-content: flex-start;
+                .layout-logo {
+                    height: 24px;
+                    margin-right: 5px;
+                }
+                .layout-logo-title {
+                    height: 24px;
+                    line-height: 24px;
+                    font-size: 28px;
+                    color: #f6f9fe;
+                    text-shadow: 2px 3px 1px rgba(22, 22, 19, 0.27);
+                    font-family: 'yanfan-ysbth';
+                }
             }
+
             .layout-title {
                 font-size: 24px;
                 background: -webkit-linear-gradient(#acddff, #ffffff);

@@ -53,6 +53,7 @@
                             <div class="warning-td">{{ item.time }}</div>
                             <div class="warning-td">{{ item.reason }}</div>
                         </div>
+                        <el-empty :image="nullIcon" :image-size="100" v-if="areaList.length == 0"></el-empty>
                     </div>
                 </div>
             </div>
@@ -65,6 +66,7 @@
                     <player width="210px" height="140px" :ref="`player_${index}`" :playerinfo="{ playtype: 'play', deviceId: item.deviceSipId, channelId: item.channelId }"></player>
                     <i class="el-icon-caret-right btn" @click="handlePlay($event, item, index)"></i>
                 </div>
+                <el-empty :image="nullIcon" :image-size="100" v-if="sipList.length == 0"></el-empty>
             </div>
         </div>
     </div>

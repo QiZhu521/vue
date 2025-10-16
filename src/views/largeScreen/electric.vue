@@ -66,6 +66,7 @@
                             <span class="status-value">{{ item.warning }}</span>
                         </div>
                     </div>
+                    <el-empty :image="nullIcon" :image-size="100" v-if="deviceData.length == 0"></el-empty>
                 </div>
             </div>
             <div class="box-title">
@@ -120,6 +121,7 @@
 
                     <div class="warn-line"></div>
                 </div>
+                <el-empty :image="nullIcon" :image-size="100" v-if="warningData.length == 0"></el-empty>
             </div>
             <div class="box-title">
                 轻微问题
@@ -145,6 +147,7 @@
 
                     <div class="warn-line"></div>
                 </div>
+                <el-empty :image="nullIcon" :image-size="100" v-if="slightData.length == 0"></el-empty>
             </div>
             <div class="box-title">
                 能耗排行
@@ -168,7 +171,7 @@
 <script>
 import * as echarts from 'echarts';
 import { getDeviceData, getDeviceStatus, getDlqAlertLog, getMinorIssues } from '@/api/iot/dashBoard';
-
+import nullIcon from '@/assets/icon/null.png';
 export default {
     name: 'Electric',
     data() {
@@ -318,6 +321,7 @@ export default {
             offsetX: 10,
             offsetY: 5,
             dateType: 'month',
+            nullIcon,
         };
     },
     created() {
@@ -333,9 +337,9 @@ export default {
                 this.deviceOverview = response.data;
             });
         },
-        getDeviceStatus(){
+        getDeviceStatus() {
             getDeviceStatus().then((response) => {
-                console.log("getDeviceStatus.response:  ",response)
+                console.log('getDeviceStatus.response:  ', response);
                 this.deviceData = response.data.deviceStatusList;
                 this.deviceStatus = response.data.deviceStatus[0];
             });
@@ -695,9 +699,8 @@ export default {
             this.$router.push('/iotdev/ruleengine/alertLog');
         },
         resize() {
-            this.myChart = this.$refs.echartsRef;
-            this.barChart = this.$echarts.init(this.$refs['bar-chart']);
-            this.lineChart.resize();
+            // this.barChart = this.$echarts.init(this.$refs['bar-chart']);
+            this.myChart.resize();
             this.barChart.resize();
         },
     },
@@ -922,7 +925,7 @@ export default {
                             font-weight: 400;
                             color: #ffffff;
                             margin: 0 auto;
-                            background: url('../../assets/images/largeScreen/electric/status-name-bg.png') no-repeat;
+                            background: url('../../assets/images/largeScreen/electric/status-name-bg.png') no-repeat 100% 100% / 100% 100%;
                         }
                     }
                 }

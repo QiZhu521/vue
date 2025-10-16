@@ -100,6 +100,7 @@
                             <div class="warning-td">{{ item.name }}</div>
                             <div class="warning-td warning">{{ item.level }}</div>
                         </div>
+                        <el-empty :image="nullIcon" :image-size="100" v-if="warningData.length == 0"></el-empty>
                     </div>
                 </div>
             </div>
@@ -119,6 +120,7 @@
                             <div class="risk-td">{{ item.type }}</div>
                             <div class="risk-td">{{ item.product }}</div>
                         </div>
+                        <el-empty :image="nullIcon" :image-size="100" v-if="underlineData.length == 0"></el-empty>
                     </div>
                 </div>
             </div>

@@ -185,6 +185,7 @@
                             <div class="warning-td">{{ item.content }}</div>
                             <div class="warning-td">{{ item.date }}</div>
                         </div>
+                        <el-empty :image="nullIcon" :image-size="100" v-if="warningData.length == 0"></el-empty>
                     </div>
                 </div>
             </div>
@@ -194,16 +195,15 @@
 
 <script>
 import * as echarts from 'echarts';
-import { getDeviceData, getDeviceRate, getAreaData, getOnlineRate, getAlertLog,getCurrentMonthElectricityStatistics,getAllLight } from '@/api/iot/dashBoard';
+import { getDeviceData, getDeviceRate, getAreaData, getOnlineRate, getAlertLog, getCurrentMonthElectricityStatistics, getAllLight } from '@/api/iot/dashBoard';
 
-import {
-    energyCostStatisticsTimeWindowsByType,
-} from '@/views/energy/api/energy/energyStatistics';
+import { energyCostStatisticsTimeWindowsByType } from '@/views/energy/api/energy/energyStatistics';
+import nullIcon from '@/assets/icon/null.png';
 export default {
     name: 'Lighting',
     data() {
         return {
-            allLights:'',
+            allLights: '',
             // 设备数据
             deviceData: {
                 fangbao: '232', //防爆灯
@@ -224,11 +224,11 @@ export default {
             lineChart: null,
             // 本年用电量
             realAxisData: ['2019年', '2020年', '2021年', '2022年', '2023年'], //X轴
-            realSeriesData:[319, 998, 512, 198, 766],
-            jianData:[],
-            fengData:[],
-            pingData:[],
-            guData:[],
+            realSeriesData: [319, 998, 512, 198, 766],
+            jianData: [],
+            fengData: [],
+            pingData: [],
+            guData: [],
             // 照明异常告警
             warningData: [
                 {
@@ -503,6 +503,7 @@ export default {
             lineChart: null,
             lineChartValue: null,
             barChart: null,
+            nullIcon,
         };
     },
     created() {
@@ -524,124 +525,138 @@ export default {
     methods: {
         getCurrentMonthElectricityStatistics() {
             // 1. 获取灯光数据
-            getAllLight().then(lightResponse => {
-                this.allLights = lightResponse.data.join(",");
+            getAllLight()
+                .then((lightResponse) => {
+                    this.allLights = lightResponse.data.join(',');
 
-                // 2. 发起统计请求并处理返回数据
-                return getCurrentMonthElectricityStatistics("month", "电", this.allLights);
-            }).then(statsResponse => {
-                // 3. 解析并存储统计结果
-                if (statsResponse && statsResponse.data) {
-                    this.powerAxisData = statsResponse.data.xAxis || [];
-                    this.powerSeriesData = statsResponse.data.data || [];
-                    // 4. 强制更新图表（Vue响应式可能不会立即更新）
-                    this.$nextTick(() => {
-                        if (this.lineChart) {
-                            this.lineChart.setOption({
-                                xAxis: {
-                                    data: this.powerAxisData
-                                },
-                                series: [{
-                                    data: this.powerSeriesData
-                                }]
-                            });
-                        }
-                    });
-                }
-                console.log("Statistics response:", statsResponse);
-            }).catch(error => {
-                console.error("API Error:", error);
-                // 4. 错误时重置数据
-                this.powerAxisData = [];
-                this.powerSeriesData = [];
-            });
+                    // 2. 发起统计请求并处理返回数据
+                    return getCurrentMonthElectricityStatistics('month', '电', this.allLights);
+                })
+                .then((statsResponse) => {
+                    // 3. 解析并存储统计结果
+                    if (statsResponse && statsResponse.data) {
+                        this.powerAxisData = statsResponse.data.xAxis || [];
+                        this.powerSeriesData = statsResponse.data.data || [];
+                        // 4. 强制更新图表（Vue响应式可能不会立即更新）
+                        this.$nextTick(() => {
+                            if (this.lineChart) {
+                                this.lineChart.setOption({
+                                    xAxis: {
+                                        data: this.powerAxisData,
+                                    },
+                                    series: [
+                                        {
+                                            data: this.powerSeriesData,
+                                        },
+                                    ],
+                                });
+                            }
+                        });
+                    }
+                    console.log('Statistics response:', statsResponse);
+                })
+                .catch((error) => {
+                    console.error('API Error:', error);
+                    // 4. 错误时重置数据
+                    this.powerAxisData = [];
+                    this.powerSeriesData = [];
+                });
         },
         getPowerSeries() {
             // 1. 获取灯光数据
-            getAllLight().then(lightResponse => {
-                this.allLights = lightResponse.data.join(",");
+            getAllLight()
+                .then((lightResponse) => {
+                    this.allLights = lightResponse.data.join(',');
 
-                // 2. 发起统计请求并处理返回数据
-                return getCurrentMonthElectricityStatistics("year", "电", this.allLights);
-            }).then(statsResponse => {
-                // 3. 解析并存储统计结果
-                if (statsResponse && statsResponse.data) {
-                    this.realAxisData = statsResponse.data.xAxis || [];
-                    this.realSeriesData = statsResponse.data.data || [];
+                    // 2. 发起统计请求并处理返回数据
+                    return getCurrentMonthElectricityStatistics('year', '电', this.allLights);
+                })
+                .then((statsResponse) => {
+                    // 3. 解析并存储统计结果
+                    if (statsResponse && statsResponse.data) {
+                        this.realAxisData = statsResponse.data.xAxis || [];
+                        this.realSeriesData = statsResponse.data.data || [];
 
-                    const year = new Date().getFullYear();
-                    const param = {
-                        dateType: "month",
-                        begin: year+'-01-01',
-                        end: year+'-12-31',
-                        energyType: 7,
-                        energyTypeList: null,
-                        typeList: [1, 2, 3, 4],
-                    };
-                    return energyCostStatisticsTimeWindowsByType(param);
-                }
-            }).then(powerResponse =>{
-
-                const keys = Object.keys(powerResponse.data);
-                console.log("powerResponse keys :", keys);
-
-                keys.forEach((key, index) => {
-                    const data = powerResponse.data[key];
-                    const value = this.energyData(data, 'month')
-                   if (index === 0 ){
-                       // 折线图y轴数据
-                       this.pingData = value;
-                   }else if (index === 1 ){
-                       // 折线图y轴数据
-                       this.guData = value;
-                   }else if (index === 2 ){
-                       // 折线图y轴数据
-                       this.fengData = value;
-                   }else if (index === 3 ){
-                       // 折线图y轴数据
-                       this.jianData = value;
-                   }
-                });
-
-                console.log("this.realAxisData : ",this.realAxisData)
-                console.log("this.realSeriesData : ",this.realSeriesData)
-                console.log("this.jianData : ",this.jianData)
-                console.log("this.fengData : ",this.fengData)
-                console.log("this.pingData : ",this.pingData)
-                console.log("this.guData : ",this.guData)
-                // 4. 强制更新图表（Vue响应式可能不会立即更新）
-                this.$nextTick(() => {
-                    if (this.barChart) {
-                        this.barChart.setOption({
-                            xAxis: {
-                                data: this.realAxisData
-                            },
-                            series: [{
-                                data: this.realSeriesData
-                            },{
-                                data: this.realSeriesData
-                            },{
-                                data: this.realSeriesData
-                            },{
-                                data: this.jianData
-                            },{
-                                data: this.fengData
-                            },{
-                                data: this.pingData
-                            },{
-                                data: this.guData
-                            }
-
-                            ]
-                        });
+                        const year = new Date().getFullYear();
+                        const param = {
+                            dateType: 'month',
+                            begin: year + '-01-01',
+                            end: year + '-12-31',
+                            energyType: 7,
+                            energyTypeList: null,
+                            typeList: [1, 2, 3, 4],
+                        };
+                        return energyCostStatisticsTimeWindowsByType(param);
                     }
+                })
+                .then((powerResponse) => {
+                    const keys = Object.keys(powerResponse.data);
+                    console.log('powerResponse keys :', keys);
+
+                    keys.forEach((key, index) => {
+                        const data = powerResponse.data[key];
+                        const value = this.energyData(data, 'month');
+                        if (index === 0) {
+                            // 折线图y轴数据
+                            this.pingData = value;
+                        } else if (index === 1) {
+                            // 折线图y轴数据
+                            this.guData = value;
+                        } else if (index === 2) {
+                            // 折线图y轴数据
+                            this.fengData = value;
+                        } else if (index === 3) {
+                            // 折线图y轴数据
+                            this.jianData = value;
+                        }
+                    });
+
+                    console.log('this.realAxisData : ', this.realAxisData);
+                    console.log('this.realSeriesData : ', this.realSeriesData);
+                    console.log('this.jianData : ', this.jianData);
+                    console.log('this.fengData : ', this.fengData);
+                    console.log('this.pingData : ', this.pingData);
+                    console.log('this.guData : ', this.guData);
+                    // 4. 强制更新图表（Vue响应式可能不会立即更新）
+                    this.$nextTick(() => {
+                        if (this.barChart) {
+                            this.barChart.setOption({
+                                xAxis: {
+                                    data: this.realAxisData,
+                                },
+                                series: [
+                                    {
+                                        data: this.realSeriesData,
+                                    },
+                                    {
+                                        data: this.realSeriesData,
+                                    },
+                                    {
+                                        data: this.realSeriesData,
+                                    },
+                                    {
+                                        data: this.jianData,
+                                    },
+                                    {
+                                        data: this.fengData,
+                                    },
+                                    {
+                                        data: this.pingData,
+                                    },
+                                    {
+                                        data: this.guData,
+                                    },
+                                ],
+                            });
+                        }
+                    });
+                })
+                .catch((error) => {
+                    console.error('API Error:', error);
+                    // 4. 错误时重置数据
+                    this.realAxisData = [];
+                    this.realSeriesData = [];
                 });
-            }).catch(error => {
-                console.error("API Error:", error);
-                // 4. 错误时重置数据
-                this.realAxisData = [];
-                this.realSeriesData = [];
-            });
         },
         energyData(data, timeType) {
             let completeData = [];
@@ -649,7 +664,7 @@ export default {
             if (timeType === 'hour') {
                 // 确保有24小时的数据
                 for (let i = 0; i < 24; i++) {
-                    const hourData = data.find(item => {
+                    const hourData = data.find((item) => {
                         const date = new Date(item.time);
                         return date.getHours() === i;
                     });
@@ -671,7 +686,7 @@ export default {
             } else if (timeType === 'day') {
                 // 确保有31天的数据
                 for (let i = 1; i <= 31; i++) {
-                    const dayData = data.find(item => {
+                    const dayData = data.find((item) => {
                         const date = new Date(item.time);
                         return date.getDate() === i;
                     });
@@ -691,7 +706,7 @@ export default {
             } else if (timeType === 'month') {
                 // 创建一个月份到数据的映射
                 const monthMap = {};
-                data.forEach(item => {
+                data.forEach((item) => {
                     const month = new Date(item.time).getMonth();
                     const amount = item.totalAmount;
 
@@ -1351,7 +1366,8 @@ export default {
         },
         initBarChart() {
             this.barChart = this.$echarts.init(this.$refs['bar-chart']);
-            this.updateBarChart();},
+            this.updateBarChart();
+        },
         updateBarChart() {
             this.barChart.setOption({
                 color: ['rgba(32, 100, 175,0.5)', '#F19F09', '#F4DF58'],
@@ -1384,7 +1400,7 @@ export default {
                     formatter(params) {
                         // 根据条件修改
                         let unit = 'KWH';
-                        let relVal = params[0].name+'月';
+                        let relVal = params[0].name + '月';
                         for (let i = 0; i < params.length; i++) {
                             if (i > 1) {
                                 unit = '元';
@@ -1548,7 +1564,8 @@ export default {
                             textShadowOffsetX: 0,
                             textShadowOffsetY: 0,
                         },
-                    },{
+                    },
+                    {
                         name: '平值金额',
                         type: 'line',
                         yAxisIndex: 1, // 使用的 y 轴的 index，在单个图表实例中存在多个 y轴的时候有用quanmei
@@ -1568,7 +1585,8 @@ export default {
                             textShadowOffsetX: 0,
                             textShadowOffsetY: 0,
                         },
-                    },{
+                    },
+                    {
                         name: '谷值金额',
                         type: 'line',
                         yAxisIndex: 1, // 使用的 y 轴的 index，在单个图表实例中存在多个 y轴的时候有用quanmei
@@ -1588,9 +1606,9 @@ export default {
                             textShadowOffsetX: 0,
                             textShadowOffsetY: 0,
                         },
-                    }
+                    },
                 ],
-            })
+            });
         },
         resize() {
             this.pieChart01 = this.$echarts.init(this.$refs['pie-chart01']);

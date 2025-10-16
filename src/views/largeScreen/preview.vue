@@ -8,26 +8,52 @@
         </div>
         <div class="preview-main flex-center">
             <div class="preview-box left-top" @click="goLayout(3)">
+                <!-- 智慧配电 -->
                 <div class="box-content">
+                    <div class="preview-box-title">
+                        <div>智慧</div>
+                        <div class="highlight">{{ previewList[0] }}</div>
+                    </div>
                     <img src="@/assets/images/largeScreen/preview/preview-banner.png" alt="" class="box-banner" />
                     <img src="@/assets/images/largeScreen/preview/preview-img01.png" alt="" class="box-img" />
                 </div>
             </div>
             <div class="preview-box right-top" @click="goLayout(4)">
+                <!-- 智慧消防 -->
                 <div class="box-content">
+                    <div class="preview-box-title">
+                        <div>智慧</div>
+                        <div class="highlight">{{ previewList[1] }}</div>
+                    </div>
                     <img src="@/assets/images/largeScreen/preview/preview-banner.png" alt="" class="box-banner" />
                     <img src="@/assets/images/largeScreen/preview/preview-img02.png" alt="" class="box-img" />
                 </div>
             </div>
-            <img src="@/assets/images/largeScreen/preview/preview-center.png" alt="" class="preview-center" @click="goLayout(0)" />
+            <div class="preview-center" @click="goLayout(0)">
+                <div class="preview-box-title">
+                    <div>{{ previewCenter }}</div>
+                </div>
+                <img src="@/assets/images/largeScreen/preview/preview-center.png" alt="" class="preview-center" />
+            </div>
+
             <div class="preview-box left-bottom" @click="goLayout(1)">
+                <!-- 智慧照明 -->
                 <div class="box-content">
+                    <div class="preview-box-title">
+                        <div>智慧</div>
+                        <div class="highlight">{{ previewList[2] }}</div>
+                    </div>
                     <img src="@/assets/images/largeScreen/preview/preview-banner.png" alt="" class="box-banner" />
                     <img src="@/assets/images/largeScreen/preview/preview-img03.png" alt="" class="box-img" />
                 </div>
             </div>
             <div class="preview-box right-bottom" @click="goLayout(2)">
+                <!-- 智慧安防 -->
                 <div class="box-content">
+                    <div class="preview-box-title">
+                        <div>智慧</div>
+                        <div class="highlight">{{ previewList[3] }}</div>
+                    </div>
                     <img src="@/assets/images/largeScreen/preview/preview-banner.png" alt="" class="box-banner" />
                     <img src="@/assets/images/largeScreen/preview/preview-img04.png" alt="" class="box-img" />
                 </div>
@@ -43,6 +69,10 @@ export default {
     data() {
         return {
             title: '上海宝临防爆-CIS云盾系统中心',
+            // 中心文字
+            previewCenter: '数据中心',
+            // 预览列表
+            previewList: ['配电', '消防', '照明', '安防'],
         };
     },
     methods: {
@@ -125,6 +155,29 @@ export default {
                 display: flex;
                 align-items: center;
                 justify-content: center;
+
+                .preview-box-title {
+                    width: 100%;
+                    height: 100%;
+                    position: absolute;
+                    top: 5px;
+                    left: 0;
+                    z-index: 6;
+                    width: 100%;
+                    height: 45px;
+                    font-family: 'yanfan-ysbth';
+                    font-size: 31.27px;
+                    font-weight: 400;
+                    letter-spacing: 4px;
+                    color: #fff;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    line-height: 45px;
+                    .highlight {
+                        color: #2bffda;
+                    }
+                }
                 &:hover {
                     .box-banner {
                         transform: translate(0, -5px);
@@ -150,8 +203,35 @@ export default {
             }
         }
         .preview-center {
+            position: relative;
             width: 400px;
             cursor: pointer;
+            .preview-box-title {
+                width: 100%;
+                height: 100%;
+                position: absolute;
+                top: 8px;
+                left: 0;
+                z-index: 6;
+                width: 100%;
+                height: 45px;
+                font-family: 'yanfan-ysbth';
+                font-size: 31.27px;
+                font-weight: 400;
+                letter-spacing: 4px;
+
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                line-height: 45px;
+                div {
+                    background: -webkit-linear-gradient(#ffffff, #91beff);
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    background-clip: text; // 背景仅作用于文字区域
+                    color: transparent;
+                }
+            }
         }
     }
     .preview-bg {
