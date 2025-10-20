@@ -147,8 +147,8 @@ export default {
     width: 100vw;
     height: 100vh;
     position: relative;
-    background: url('../../assets/images/largeScreen/layout-bg.png') no-repeat 100% 100% / 100% 100%;
-    /* background: url('../../assets/images/largeScreen/lay.png') no-repeat 100% 100% / 100% 100%; */
+    /*background: url('../../assets/images/largeScreen/layout-bg.png') no-repeat 100% 100% / 100% 100%; */
+    background: url('../../assets/images/largeScreen/lay.png') no-repeat 100% 100% / 100% 100%;
     .box-title {
         font-family: 'yanfan-xiehei';
     }
@@ -276,7 +276,7 @@ export default {
     .layout-main {
         height: calc(100% - 107px);
         box-sizing: border-box;
-        padding: 0 25px 25px;
+        padding: 0 15px 25px;
     }
 
     .layout-bg {

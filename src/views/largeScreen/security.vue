@@ -7,15 +7,15 @@
                     <img class="device-icon" src="@/assets/images/largeScreen/security/device-icon.png" alt="" />
                     <div class="device-value flex-center">
                         <div class="value-label">总数</div>
-                        <div class="value-num sum">{{ deviceData.sum }}</div>
+                        <div class="value-num sum">{{ deviceData.deviceNum }}</div>
                     </div>
                     <div class="device-value flex-center">
                         <div class="value-label">在线</div>
-                        <div class="value-num on">{{ deviceData.online }}</div>
+                        <div class="value-num on">{{ deviceData.onlineNum }}</div>
                     </div>
                     <div class="device-value flex-center">
                         <div class="value-label">离线</div>
-                        <div class="value-num off">{{ deviceData.underline }}</div>
+                        <div class="value-num off">{{ deviceData.underlineNum }}</div>
                     </div>
                 </div>
                 <div class="device-main flex-between">
@@ -29,7 +29,7 @@
             <div class="security-power">
                 <div ref="line-chart" style="width: 100%; height: 100%"></div>
             </div>
-            <div class="box-title">实时电流</div>
+            <div class="box-title">设备分布占比</div>
             <div class="security-current">
                 <div ref="bar-chart" style="width: 100%; height: 100%"></div>
             </div>
@@ -63,7 +63,7 @@
             <div class="security-overview">
                 <div class="video-card" v-for="(item, index) in sipList" :key="index">
                     <!-- <img class="video-img" src="@/assets/images/largeScreen/security/video-img.png" alt="" /> -->
-                    <player width="210px" height="140px" :ref="`player_${index}`" :playerinfo="{ playtype: 'play', deviceId: item.deviceSipId, channelId: item.channelId }"></player>
+                    <player width="210px" height="140px" :ref="`player_${index}`" :playerinfo="{ playtype: 'play', deviceId: item.deviceSipId, channelId: item.channelSipId }"></player>
                     <i class="el-icon-caret-right btn" @click="handlePlay($event, item, index)"></i>
                 </div>
                 <el-empty :image="nullIcon" :image-size="100" v-if="sipList.length == 0"></el-empty>
@@ -75,7 +75,9 @@
 <script>
 import * as echarts from 'echarts';
 import player from '@/views/components/player/player.vue';
-import { startPlay, closeStream } from '@/api/iot/channel';
+import { startPlay, closeStream,listChannel } from '@/api/iot/channel';
+import { getMonitorDeviceGroup ,getMonitorOnlineNum,getMonitorDistributionProportion} from '@/api/iot/dashBoard';
+
 export default {
     name: 'Security',
     components: {
@@ -85,9 +87,9 @@ export default {
         return {
             // 视频监控的设备数量
             deviceData: {
-                sum: 100,
-                online: 70,
-                underline: 30,
+                deviceNum: 100,
+                onlineNum: 70,
+                underlineNum: 30,
                 rate: '70%',
             },
             //视频监控-区域数量
@@ -218,18 +220,147 @@ export default {
             lineChartValue: null,
             barChart: null,
             sipList: [
-                { playtype: 'play', deviceId: '42900400001180000001', channelId: '42900400001320000014' },
-                // { playtype: 'play', deviceId: '', channelId: '42900400001310000016' },
+                { playtype: 'play', deviceSipId: '11010100001320000005', channelSipId: '11010100001320000005' },
             ],
             tempSipList: [
-                { playtype: 'play', deviceId: '42900400001180000001', channelId: '42900400001320000014' },
-                // { playtype: 'play', deviceId: '', channelId: '42900400001310000016' },
+                { playtype: 'play', deviceId: '31011300001320000019', channelId: '31011300001320000019' },
             ],
-            deviceId: '42900400001180000001',
-            channelId: '42900400001320000014',
+            deviceSipId: '11010100001320000005',
+            channelSipId: '11010100001320000005',
         };
     },
+    created() {
+        //获取视频列表
+        this.listChannel();
+        //获取监控分组数量
+        this.getMonitorDeviceGroup();
+        //获取监控在线数量
+        this.getMonitorOnlineNum();
+        //获取设备分布占比
+        this.getMonitorDistributionProportion();
+    },
     methods: {
+        getMonitorDeviceGroup(){
+            getMonitorDeviceGroup().then((response) => {
+                this.areaData = response.data;
+            });
+        },
+        getMonitorOnlineNum(){
+            getMonitorOnlineNum().then((response) => {
+                this.deviceData = response.data;
+            });
+        },
+        getMonitorDistributionProportion(){
+            getMonitorDistributionProportion().then((response) => {
+                var colorList = ['#17f99e', '#2adfd4', '#09a7ff', '#FFFFFF', '#03ffff', '#46FFE9', '#A3F9FE', '#0084FF', '#0578B9'];
+                // 颜色值配置一个空，用于显示间距
+                const colorList1 = ['#17f99e', '', '#2adfd4', '', '#09a7ff', '', '#FFFFFF', '', '#03ffff', '', '#46FFE9', '', '#A3F9FE', '', '#0084FF', '', '#0578B9', ''];
+                const colorList2 = [
+                    'rgba(255, 208, 118, 0.4)',
+                    '',
+                    'rgba(69, 244, 245, 0.4)',
+                    '',
+                    'rgba(7, 166, 255, 0.4)',
+                    '',
+                    'rgba(255, 255, 255, 0.4)',
+                    '',
+                    'rgba(0, 194, 255, 0.4)',
+                    '',
+                    'rgba(163, 249, 254, 0.4)',
+                    '',
+                    'rgba(0, 132, 255, 0.4)',
+                    '',
+                    'rgba(5, 120, 185, 0.4)',
+                    '',
+                ];
+                let sum = 0;
+                this.distributeData = response.data;
+                let optionData = [];
+                this.distributeData.forEach((item) => {
+                    sum += Number(item.value);
+                });
+                this.distributeData.forEach((item) => {
+                    optionData.push({ value: item.value, name: item.name });
+                    // 配置一个空值
+                    optionData.push({ name: '', value: sum / 100, itemStyle: { color: 'transparent' } });
+                });
+                // 4. 强制更新图表（Vue响应式可能不会立即更新）
+                this.$nextTick(() => {
+                    if (this.barChart) {
+                        this.barChart.setOption({
+                            title: {
+                                text: `{name|${sum}}{unit|台}`,
+                                left: '24%',
+                                top: 'center', // '48%',
+                                // itemGap: 10,
+                                itemGap: 0,
+                                textStyle: {
+                                    color: '#fff',
+                                    fontSize: 38,
+                                    fontWeight: 500,
+                                    rich: {
+                                        name: {
+                                            fontSize: 20,
+                                            color: '#00FFFF',
+                                        },
+                                        unit: {
+                                            fontSize: 16,
+                                            padding: [0, 0, 0, 5],
+                                        },
+                                    },
+                                },
+                                textAlign: 'center',
+                            },
+                            legend:{
+                                data: this.distributeData.map((dItem, dIndex) => {
+                                    let maxLen = 0;
+                                    this.distributeData.forEach((item) => {
+                                        if (maxLen < item.name.length) {
+                                            maxLen = item.name.length;
+                                        }
+                                    });
+                                    return {
+                                        ...dItem,
+                                        textStyle: {
+                                            rich: {
+                                                iconName: {
+                                                    width: 8,
+                                                    height: 8,
+                                                    borderRadius: 2,
+                                                    backgroundColor:  colorList[dIndex],
+                                                },
+                                                // 定义特殊颜色
+                                                percent: {
+                                                    color: colorList[dIndex],
+                                                },
+                                                value: {
+                                                    color: colorList[dIndex],
+                                                },
+                                                offsetBlock: {
+                                                    width: 8,
+                                                    padding: [0, -((maxLen - dItem.name.length) * 10), 0, 0],
+                                                    height: 8,
+                                                },
+                                                name: {
+                                                    width: 50,
+                                                    padding: [0, 40 + (maxLen - dItem.name.length) * 10, 0, 0],
+                                                    // padding:  [0, 40 +  (maxLen - dItem.name.length)* 10, 0, 0]
+                                                },
+                                            },
+                                        },
+                                    };
+                                }),
+                            },
+                            series: [
+                                {
+                                    data: optionData
+                                }
+                            ],
+                        });
+                    }
+                });
+            });
+        },
         initLineChart() {
             this.lineChart = this.$echarts.init(this.$refs['line-chart']);
             let option = {
@@ -309,6 +440,9 @@ export default {
         },
         initBarChart() {
             this.barChart = this.$echarts.init(this.$refs['bar-chart']);
+            this.updateBarChart();
+        },
+        updateBarChart() {
             var colorList = ['#17f99e', '#2adfd4', '#09a7ff', '#FFFFFF', '#03ffff', '#46FFE9', '#A3F9FE', '#0084FF', '#0578B9'];
             // 颜色值配置一个空，用于显示间距
             const colorList1 = ['#17f99e', '', '#2adfd4', '', '#09a7ff', '', '#FFFFFF', '', '#03ffff', '', '#46FFE9', '', '#A3F9FE', '', '#0084FF', '', '#0578B9', ''];
@@ -347,7 +481,7 @@ export default {
                     trigger: 'item',
                 },
                 title: {
-                    text: `{name|${sum}}{unit|个}`,
+                    text: `{name|${sum}}{unit|台}`,
                     left: '24%',
                     top: 'center', // '48%',
                     // itemGap: 10,
@@ -368,12 +502,6 @@ export default {
                         },
                     },
                     textAlign: 'center',
-                    // subtext: '',
-                    // subtextStyle: {
-                    //   color: 'rgba(255,255,255,0.5)',
-                    //   fontSize: 28,
-                    //   fontWeight: 600
-                    // },
                 },
                 legend: {
                     icon: 'none',
@@ -431,7 +559,7 @@ export default {
                                         width: 8,
                                         height: 8,
                                         borderRadius: 2,
-                                        backgroundColor: colorList[dIndex],
+                                        backgroundColor:  colorList[dIndex],
                                     },
                                     // 定义特殊颜色
                                     percent: {
@@ -501,10 +629,20 @@ export default {
             };
             this.barChart.setOption(option);
         },
+        listChannel() {
+            listChannel().then((res) => {
+                console.log("视频列表res结果：",res);
+                if (res.code === 200) {
+                    this.sipList = res.rows;
+                    this.tempSipList = res.rows;
+                }
+            });
+        },
         // 播放
         handlePlay(event, item, index) {
             const _this = this;
-            startPlay(item.deviceId, item.channelId).then((res) => {
+            console.log(item);
+            startPlay(item.deviceSipId, item.channelSipId).then((res) => {
                 if (res.code === 200) {
                     if (!_this.$refs[`player_${index}`][0].isInit) {
                         _this.$refs[`player_${index}`][0].init();
@@ -522,7 +660,7 @@ export default {
                 const _this = this;
                 this.sipList.forEach((item, index) => {
                     if (_this.tempSipList[index].streamId) {
-                        closeStream(item.deviceSipId, item.channelId, _this.tempSipList[index].streamId).then((res) => {});
+                        closeStream(item.deviceSipId, item.channelSipId, _this.tempSipList[index].streamId).then((res) => {});
                     }
                     _this.$refs[`player_${index}`][0] && _this.$refs[`player_${index}`][0].close();
                 });

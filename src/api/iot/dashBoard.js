@@ -59,7 +59,6 @@ export function getMinorIssues(query) {
     })
 }
 
-
 // 查询所有灯具设备
 export function getAllLight(query) {
     return request({
@@ -73,5 +72,28 @@ export function getCurrentMonthElectricityStatistics(timeType,energyType, allLig
         url: "/energyIndex/currentMonthElectricityStatistics/"+timeType+"/"+energyType+"/"+allLights,
         method: "get"
     });
+}
+
+// 获取监控分组数量
+export function getMonitorDeviceGroup(query) {
+    return request({
+        url: '/dashBoard/monitorDeviceGroup',
+        method: 'get',
+    })
+}
+
+// 获取监控在线数量
+export function getMonitorOnlineNum(query) {
+    return request({
+        url: '/dashBoard/monitorOnlineNum',
+        method: 'get',
+    })
+}
+// 获取设备分布占比
+export function getMonitorDistributionProportion(query) {
+    return request({
+        url: '/dashBoard/monitorDistributionProportion',
+        method: 'get',
+    })
 }
 
