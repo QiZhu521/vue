@@ -96,8 +96,8 @@
                     <div class="warning-body">
                         <div class="warning-row flex-between" v-for="(item, index) in warningData" :key="index" :class="`${index % 4 == 0 ? 'danger' : index % 4 == 1 ? 'warning' : index % 4 == 2 ? 'info' : 'success'}`">
                             <div class="warning-td">{{ item.content }}</div>
-                            <div class="warning-td">{{ item.deviceId }}</div>
-                            <div class="warning-td">{{ item.name }}</div>
+                            <div class="warning-td">{{ item.serialNumber }}</div>
+                            <div class="warning-td">{{ item.deviceName }}</div>
                             <div class="warning-td warning">{{ item.level }}</div>
                         </div>
                         <el-empty :image="nullIcon" :image-size="100" v-if="warningData.length == 0"></el-empty>
@@ -173,6 +173,7 @@
 
 <script>
 import * as echarts from 'echarts';
+import { getCenterData,getOverviewData,getWarningData} from '@/api/iot/dashBoard';
 import 'echarts-gl';
 export default {
     name: 'Master',
@@ -207,18 +208,18 @@ export default {
             },
             warningData: [
                 //告警数据
-                { content: 'AI摄像头离线', name: 'AI摄像头', deviceId: '0001', level: '一级' },
-                { content: '消防主机离线', name: '消防主机', deviceId: '0001', level: '一级' },
-                { content: 'AI摄像头离线', name: 'AI摄像头', deviceId: '0001', level: '一级' },
-                { content: '消防主机离线', name: '消防主机', deviceId: '0001', level: '一级' },
-                { content: 'AI摄像头离线', name: 'AI摄像头', deviceId: '0001', level: '一级' },
-                { content: '消防主机离线', name: '消防主机', deviceId: '0001', level: '一级' },
-                { content: 'AI摄像头离线', name: 'AI摄像头', deviceId: '0001', level: '一级' },
-                { content: '消防主机离线', name: '消防主机', deviceId: '0001', level: '一级' },
-                { content: 'AI摄像头离线', name: 'AI摄像头', deviceId: '0001', level: '一级' },
-                { content: '消防主机离线', name: '消防主机', deviceId: '0001', level: '一级' },
-                { content: 'AI摄像头离线', name: 'AI摄像头', deviceId: '0001', level: '一级' },
-                { content: '消防主机离线', name: '消防主机', deviceId: '0001', level: '一级' },
+                { content: 'AI摄像头离线', deviceName: 'AI摄像头', serialNumber: '0001', level: '一级' },
+                { content: '消防主机离线', deviceName: '消防主机', serialNumber: '0001', level: '一级' },
+                { content: 'AI摄像头离线', deviceName: 'AI摄像头', serialNumber: '0001', level: '一级' },
+                { content: '消防主机离线', deviceName: '消防主机', serialNumber: '0001', level: '一级' },
+                { content: 'AI摄像头离线', deviceName: 'AI摄像头', serialNumber: '0001', level: '一级' },
+                { content: '消防主机离线', deviceName: '消防主机', serialNumber: '0001', level: '一级' },
+                { content: 'AI摄像头离线', deviceName: 'AI摄像头', serialNumber: '0001', level: '一级' },
+                { content: '消防主机离线', deviceName: '消防主机', serialNumber: '0001', level: '一级' },
+                { content: 'AI摄像头离线', deviceName: 'AI摄像头', serialNumber: '0001', level: '一级' },
+                { content: '消防主机离线', deviceName: '消防主机', serialNumber: '0001', level: '一级' },
+                { content: 'AI摄像头离线', deviceName: 'AI摄像头', serialNumber: '0001', level: '一级' },
+                { content: '消防主机离线', deviceName: '消防主机', serialNumber: '0001', level: '一级' },
             ],
             underlineData: [
                 //离线设备数据
@@ -275,7 +276,30 @@ export default {
             yDatas: [10, 10, 26, 20],
         };
     },
+    created() {
+        //中心数据
+        this.getCenterData();
+        //设备总览
+        this.getOverviewData();
+        //告警信息
+        this.getWarningData();
+    },
     methods: {
+        getWarningData(){
+            getWarningData().then((response) => {
+                this.warningData = response.data;
+            });
+        },
+        getCenterData(){
+            getCenterData().then((response) => {
+                this.centerData = response.data;
+            });
+        },
+        getOverviewData(){
+            getOverviewData().then((response) => {
+                this.overviewData = response.data;
+            });
+        },
         initLineChart() {
             this.lineChart = this.$echarts.init(this.$refs['analysis-chartLine']);
             let option = {

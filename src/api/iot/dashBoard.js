@@ -96,4 +96,25 @@ export function getMonitorDistributionProportion(query) {
         method: 'get',
     })
 }
+// 主驾驶舱中心数据
+export function getCenterData(query) {
+    return request({
+        url: '/dashBoard/getCenterData',
+        method: 'get',
+    })
+}
+// 主驾驶舱中心数据
+export function getOverviewData(query) {
+    return request({
+        url: '/dashBoard/deviceOverview',
+        method: 'get',
+    })
+}
+// 主驾驶舱告警信息
+export function getWarningData(query) {
+    return request({
+        url: '/dashBoard/getWarningData',
+        method: 'get',
+    })
+}
 
