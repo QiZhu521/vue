@@ -27,6 +27,10 @@
                 <div class="navbar-item flex-center" :class="{ active: active == 2 }" @click="changeLayout(2)">智慧安防</div>
                 <div class="navbar-item flex-center" :class="{ active: active == 3 }" @click="changeLayout(3)">智慧配电</div>
                 <div class="navbar-item flex-center" :class="{ active: active == 4 }" @click="changeLayout(4)">智慧消防</div>
+                <div></div>
+                <div class="navbar-item flex-center" :class="{ active: active == 5 }" @click="changeLayout(5)">照明看板</div>
+                <div class="navbar-item flex-center" :class="{ active: active == 6 }" @click="changeLayout(6)">配电看板</div>
+                <div class="navbar-item flex-center" :class="{ active: active == 7 }" @click="changeLayout(7)">消防看板</div>
             </div>
         </div>
         <div class="layout-main">
@@ -38,6 +42,12 @@
             <electricValue v-else-if="active == 3" ref="electric"></electricValue>
             <!-- 智慧消防 -->
             <fireValue v-else-if="active == 4" ref="fire"></fireValue>
+            <!-- 智慧照明看板 -->
+            <lightBoardVue v-else-if="active == 5" ref="lightBoard"></lightBoardVue>
+            <!-- 智慧配电看板 -->
+            <electricBoardVue v-else-if="active == 6" ref="electricBoard"></electricBoardVue>
+            <!-- 智慧消防看板 -->
+            <fireBoardVue v-else-if="active == 7" ref="fireBoard"></fireBoardVue>
             <!-- 主驾驶仓-->
             <masterValue v-else ref="master"></masterValue>
         </div>
@@ -51,6 +61,9 @@ import securityValue from './security.vue';
 import electricValue from './electric.vue';
 import fireValue from './fire.vue';
 import moment from 'moment';
+import lightBoardVue from './lightBoard.vue';
+import electricBoardVue from './electricBoard.vue';
+import fireBoardVue from './fireBoard.vue';
 export default {
     name: 'largeScreenLayout',
     components: {
@@ -59,6 +72,9 @@ export default {
         securityValue,
         electricValue,
         fireValue,
+        lightBoardVue,
+        electricBoardVue,
+        fireBoardVue,
     },
     data() {
         return {
@@ -79,6 +95,12 @@ export default {
                 this.title = '智慧配电';
             } else if (this.active == 4) {
                 this.title = '智慧消防';
+            } else if (this.active == 5) {
+                this.title = '智慧照明看板';
+            } else if (this.active == 6) {
+                this.title = '智慧配电看板';
+            } else if (this.active == 7) {
+                this.title = '智慧消防看板';
             } else {
                 this.title = '宝临防爆CIS云盾智能系统';
             }
@@ -118,6 +140,12 @@ export default {
                 this.$refs['electric'].resize();
             } else if (this.active == 4) {
                 this.$refs['fire'].resize();
+            } else if (this.active == 5) {
+                this.$refs['lightBoard'].resize();
+            } else if (this.active == 6) {
+                this.$refs['electricBoard'].resize();
+            } else if (this.active == 7) {
+                this.$refs['fireBoard'].resize();
             } else {
                 this.$refs['master'].resize();
             }
@@ -147,8 +175,11 @@ export default {
     width: 100vw;
     height: 100vh;
     position: relative;
-    /*background: url('../../assets/images/largeScreen/layout-bg.png') no-repeat 100% 100% / 100% 100%; */
-    background: url('../../assets/images/largeScreen/lay.png') no-repeat 100% 100% / 100% 100%;
+    background: url('../../assets/images/largeScreen/layout-bg.png') no-repeat 100% 100% / 100% 100%;
+    /* background: url('../../assets/images/largeScreen/lay.png') no-repeat 100% 100% / 100% 100%; */
+    &:has(.layout-board) {
+        background: #152950;
+    }
     .box-title {
         font-family: 'yanfan-xiehei';
     }
