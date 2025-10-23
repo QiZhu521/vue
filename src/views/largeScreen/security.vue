@@ -42,16 +42,18 @@
                         <div class="warning-td">序号</div>
                         <div class="warning-td">设备名称</div>
                         <div class="warning-td">区域</div>
-                        <div class="warning-td">离线时间</div>
-                        <div class="warning-td">原因</div>
+                        <div class="warning-td">设备编号</div>
+                        <div class="warning-td">状态</div>
                     </div>
                     <div class="warning-body">
                         <div class="warning-row flex-between" v-for="(item, index) in areaList" :key="index">
-                            <div class="warning-td">{{ item.order }}</div>
+                            <div class="warning-td">
+                                {{ index + 1 }}
+                            </div>
                             <div class="warning-td">{{ item.name }}</div>
                             <div class="warning-td">{{ item.area }}</div>
-                            <div class="warning-td">{{ item.time }}</div>
-                            <div class="warning-td">{{ item.reason }}</div>
+                            <div class="warning-td">{{ item.serialNumber }}</div>
+                            <div class="warning-td">{{ item.status }}</div>
                         </div>
                         <el-empty :image="nullIcon" :image-size="100" v-if="areaList.length == 0"></el-empty>
                     </div>
@@ -76,7 +78,7 @@
 import * as echarts from 'echarts';
 import player from '@/views/components/player/player.vue';
 import { startPlay, closeStream,listChannel } from '@/api/iot/channel';
-import { getMonitorDeviceGroup ,getMonitorOnlineNum,getMonitorDistributionProportion} from '@/api/iot/dashBoard';
+import { getMonitorDeviceGroup ,getMonitorOnlineNum,getMonitorDistributionProportion , getAreaList} from '@/api/iot/dashBoard';
 
 export default {
     name: 'Security',
@@ -160,50 +162,50 @@ export default {
                     order: '01',
                     name: 'AI摄像头',
                     area: '二楼拐角',
-                    time: '2025年9月15日08：56：44',
-                    reason: '网络故障',
+                    serialNumber: '31011300001320000021',
+                    status: '网络故障',
                 },
                 {
                     order: '02',
                     name: 'AI摄像头',
                     area: '二楼拐角',
-                    time: '2025年9月15日08：56：44',
-                    reason: '网络故障',
+                    serialNumber: '31011300001320000021',
+                    status: '网络故障',
                 },
                 {
                     order: '03',
                     name: 'AI摄像头',
                     area: '二楼拐角',
-                    time: '2025年9月15日08：56：44',
-                    reason: '网络故障',
+                    serialNumber: '31011300001320000021',
+                    status: '网络故障',
                 },
                 {
                     order: '04',
                     name: 'AI摄像头',
                     area: '二楼拐角',
-                    time: '2025年9月15日08：56：44',
-                    reason: '网络故障',
+                    serialNumber: '31011300001320000021',
+                    status: '网络故障',
                 },
                 {
                     order: '05',
                     name: 'AI摄像头',
                     area: '二楼拐角',
-                    time: '2025年9月15日08：56：44',
-                    reason: '网络故障',
+                    serialNumber: '31011300001320000021',
+                    status: '网络故障',
                 },
                 {
                     order: '06',
                     name: 'AI摄像头',
                     area: '二楼拐角',
-                    time: '2025年9月15日08：56：44',
-                    reason: '网络故障',
+                    serialNumber: '31011300001320000021',
+                    status: '网络故障',
                 },
                 {
                     order: '07',
                     name: 'AI摄像头',
                     area: '二楼拐角',
-                    time: '2025年9月15日08：56：44',
-                    reason: '网络故障',
+                    serialNumber: '31011300001320000021',
+                    status: '网络故障',
                 },
             ],
             // 色板
@@ -238,8 +240,16 @@ export default {
         this.getMonitorOnlineNum();
         //获取设备分布占比
         this.getMonitorDistributionProportion();
+        //区域设备
+        this.getAreaList();
     },
     methods: {
+        getAreaList(){
+            getAreaList().then((response) => {
+                console.log("getAreaList.response : ",response)
+                this.areaList = response.data;
+            });
+        },
         getMonitorDeviceGroup(){
             getMonitorDeviceGroup().then((response) => {
                 this.areaData = response.data;

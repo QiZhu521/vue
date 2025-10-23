@@ -173,7 +173,7 @@
 
 <script>
 import * as echarts from 'echarts';
-import { getCenterData,getOverviewData,getWarningData} from '@/api/iot/dashBoard';
+import { getCenterData,getOverviewData,getWarningData,getUnderlineData} from '@/api/iot/dashBoard';
 import 'echarts-gl';
 export default {
     name: 'Master',
@@ -283,8 +283,15 @@ export default {
         this.getOverviewData();
         //告警信息
         this.getWarningData();
+        //获取离线设备列表
+        this.getUnderlineData();
     },
     methods: {
+        getUnderlineData(){
+            getUnderlineData().then((response) => {
+                this.underlineData = response.data;
+            });
+        },
         getWarningData(){
             getWarningData().then((response) => {
                 this.warningData = response.data;
@@ -320,12 +327,12 @@ export default {
                     boundaryGap: false,
                     data: ['1月', '3月', '5月', '7月', '9月', '11月', '12月'],
                     axisLabel: {
-                        color: '#B5C5D4',
+                        color: '#fff',
                         fontSize: 12,
                     },
                     axisLine: {
                         lineStyle: {
-                            color: '#445668',
+                            color: '#fff',
                         },
                     },
                 },
@@ -334,11 +341,11 @@ export default {
                     name: '用电量/kWH',
                     nameLocation: 'end',
                     nameTextStyle: {
-                        color: '#B5C5D4',
+                        color: '#fff',
                         fontSize: 14,
                     },
                     axisLabel: {
-                        color: '#B5C5D4',
+                        color: '#fff',
                         fontSize: 12,
                     },
                     axisLine: {
@@ -431,7 +438,7 @@ export default {
                     type: 'category',
                     data: myData5,
                     axisLabel: {
-                        color: '#A4A7AA',
+                        color: '#fff',
                         interval: 0,
                         fontSize: 12,
                     },

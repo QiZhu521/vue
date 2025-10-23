@@ -82,17 +82,24 @@ export function getMonitorDeviceGroup(query) {
     })
 }
 
-// 获取监控在线数量
+// 智慧安防 ---获取监控在线数量
 export function getMonitorOnlineNum(query) {
     return request({
         url: '/dashBoard/monitorOnlineNum',
         method: 'get',
     })
 }
-// 获取设备分布占比
+// 智慧安防 ----获取设备分布占比
 export function getMonitorDistributionProportion(query) {
     return request({
         url: '/dashBoard/monitorDistributionProportion',
+        method: 'get',
+    })
+}
+// 智慧安防----区域设备
+export function getAreaList(query) {
+    return request({
+        url: '/dashBoard/getAreaList',
         method: 'get',
     })
 }
@@ -114,6 +121,13 @@ export function getOverviewData(query) {
 export function getWarningData(query) {
     return request({
         url: '/dashBoard/getWarningData',
+        method: 'get',
+    })
+}
+// 主驾驶舱 离线设备列表
+export function getUnderlineData(query) {
+    return request({
+        url: '/dashBoard/getUnderlineData',
         method: 'get',
     })
 }

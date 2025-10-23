@@ -175,8 +175,9 @@ export default {
     width: 100vw;
     height: 100vh;
     position: relative;
-    background: url('../../assets/images/largeScreen/layout-bg.png') no-repeat 100% 100% / 100% 100%;
-    /* background: url('../../assets/images/largeScreen/lay.png') no-repeat 100% 100% / 100% 100%; */
+    //background: url('../../assets/images/largeScreen/layout-bg.png') no-repeat 100% 100% / 100% 100%;
+    // background: url('../../assets/images/largeScreen/lay.png') no-repeat 100% 100% / 100% 100%;
+     background: url('../../assets/images/largeScreen/lay3.jpeg') no-repeat 100% 100% / 100% 100%;
     &:has(.layout-board) {
         background: #152950;
     }
