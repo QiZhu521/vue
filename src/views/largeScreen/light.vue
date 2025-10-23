@@ -44,54 +44,13 @@
                     </div>
                 </div>
             </div>
-            <div class="box-title">设备亮灯率</div>
-            <div class="light-rate">
-                <div class="rate-top flex-between">
-                    <img class="rate-icon" src="@/assets/images/largeScreen/light/rate-icon.png" alt="" />
-                    <div class="rate-value flex-center">
-                        <div class="value-label">总数</div>
-                        <div class="value-num sum">{{ deviceRate.sum }}</div>
-                    </div>
-                    <div class="rate-value flex-center">
-                        <div class="value-label">开灯</div>
-                        <div class="value-num on">{{ deviceRate.online }}</div>
-                    </div>
-                    <div class="rate-value flex-center">
-                        <div class="value-label">关灯</div>
-                        <div class="value-num off">{{ deviceRate.underline }}</div>
-                    </div>
-                </div>
-                <div class="rate-main flex-between">
-                    <div class="rate-left flex-center">
-                        <div>
-                            <div class="rate-value">{{ deviceRate.rate }}</div>
-                            <div class="rate-label">开灯</div>
-                        </div>
-                        <img class="rate-img" v-if="false" src="@/assets/images/largeScreen/light/light-on.png" alt="" />
-                        <img class="rate-img" v-else src="@/assets/images/largeScreen/light/light-off.png" alt="" />
-                    </div>
-
-                    <div class="rate-legend flex-center">
-                        <div class="legend-option flex-between">
-                            <div class="legend-icon flex-center">
-                                <div class="legend-point"></div>
-                            </div>
-                            <div class="legend-line"></div>
-                            <div class="legend-text">开灯</div>
-                        </div>
-                        <div class="legend-option flex-between">
-                            <div class="legend-icon flex-center">
-                                <div class="legend-point off"></div>
-                            </div>
-                            <div class="legend-line"></div>
-                            <div class="legend-text">关灯</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
             <div class="box-title">当月用电统计</div>
             <div class="light-power">
                 <div ref="line-chart" style="width: 100%; height: 100%"></div>
+            </div>
+            <div class="box-title">本年能耗</div>
+            <div class="light-current">
+                <div ref="bar-chart" style="width: 100%; height: 100%"></div>
             </div>
         </div>
         <div class="light-box light-center">
@@ -165,10 +124,52 @@
                     </div>
                 </div>
             </div>
-            <div class="box-title">本年能耗</div>
-            <div class="light-current">
-                <div ref="bar-chart" style="width: 100%; height: 100%"></div>
+            <div class="box-title">设备亮灯率</div>
+            <div class="light-rate">
+                <div class="rate-top flex-between">
+                    <img class="rate-icon" src="@/assets/images/largeScreen/light/rate-icon.png" alt="" />
+                    <div class="rate-value flex-center">
+                        <div class="value-label">总数</div>
+                        <div class="value-num sum">{{ deviceRate.sum }}</div>
+                    </div>
+                    <div class="rate-value flex-center">
+                        <div class="value-label">开灯</div>
+                        <div class="value-num on">{{ deviceRate.online }}</div>
+                    </div>
+                    <div class="rate-value flex-center">
+                        <div class="value-label">关灯</div>
+                        <div class="value-num off">{{ deviceRate.underline }}</div>
+                    </div>
+                </div>
+                <div class="rate-main flex-between">
+                    <div class="rate-left flex-center">
+                        <div>
+                            <div class="rate-value">{{ deviceRate.rate }}</div>
+                            <div class="rate-label">开灯</div>
+                        </div>
+                        <img class="rate-img" v-if="false" src="@/assets/images/largeScreen/light/light-on.png" alt="" />
+                        <img class="rate-img" v-else src="@/assets/images/largeScreen/light/light-off.png" alt="" />
+                    </div>
+
+                    <div class="rate-legend flex-center">
+                        <div class="legend-option flex-between">
+                            <div class="legend-icon flex-center">
+                                <div class="legend-point"></div>
+                            </div>
+                            <div class="legend-line"></div>
+                            <div class="legend-text">开灯</div>
+                        </div>
+                        <div class="legend-option flex-between">
+                            <div class="legend-icon flex-center">
+                                <div class="legend-point off"></div>
+                            </div>
+                            <div class="legend-line"></div>
+                            <div class="legend-text">关灯</div>
+                        </div>
+                    </div>
+                </div>
             </div>
+
             <div class="box-title">照明异常预警</div>
             <div class="light-warning">
                 <div class="warning-table">
@@ -221,7 +222,6 @@ export default {
             // 当月用电统计
             powerAxisData: ['1月', '3月', '5月', '7月', '9月', '11月', '12月'], //X轴
             powerSeriesData: [820, 932, 901, 934, 1290, 1330, 1320], //数据
-            lineChart: null,
             // 本年用电量
             realAxisData: ['2019年', '2020年', '2021年', '2022年', '2023年'], //X轴
             realSeriesData: [319, 998, 512, 198, 766],
@@ -1278,12 +1278,9 @@ export default {
                 gird: {
                     // left: '10%',
                     right: '10%',
-                    bottom: '12%',
+                    bottom:'10%',
                     top: '10%',
                     containLabel: true,
-                },
-                xAxis: {
-                    type: 'category',
                 },
                 xAxis: {
                     type: 'category',
@@ -1809,7 +1806,7 @@ export default {
                             color: #88b1d0;
                             line-height: 17px;
                             text-align: center;
-                            margin-bottom: 10px;
+                            margin-bottom: -10px;
                         }
                         .rate-img {
                             width: 100%;
@@ -1865,7 +1862,7 @@ export default {
                 height: 240px;
             }
             .light-power {
-                height: 274px;
+                height: 265px;
             }
             .light-warning {
                 height: 274px;
