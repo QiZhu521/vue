@@ -29,6 +29,7 @@
                 <div class="navbar-item flex-center" :class="{ active: active == 4 }" @click="changeLayout(4)">智慧消防</div>
                 <div></div>
                 <div class="navbar-item flex-center" :class="{ active: active == 5 }" @click="changeLayout(5)">照明看板</div>
+                <div class="navbar-item flex-center" :class="{ active: active == 8 }" @click="changeLayout(8)">安防看板</div>
                 <div class="navbar-item flex-center" :class="{ active: active == 6 }" @click="changeLayout(6)">配电看板</div>
                 <div class="navbar-item flex-center" :class="{ active: active == 7 }" @click="changeLayout(7)">消防看板</div>
             </div>
@@ -48,6 +49,8 @@
             <electricBoardVue v-else-if="active == 6" ref="electricBoard"></electricBoardVue>
             <!-- 智慧消防看板 -->
             <fireBoardVue v-else-if="active == 7" ref="fireBoard"></fireBoardVue>
+            <!-- 智慧消防看板 -->
+            <securityBoardVue v-else-if="active == 8" ref="securityBoard"></securityBoardVue>
             <!-- 主驾驶仓-->
             <masterValue v-else ref="master"></masterValue>
         </div>
@@ -64,6 +67,7 @@ import moment from 'moment';
 import lightBoardVue from './lightBoard.vue';
 import electricBoardVue from './electricBoard.vue';
 import fireBoardVue from './fireBoard.vue';
+import securityBoardVue from './securityBoard.vue';
 export default {
     name: 'largeScreenLayout',
     components: {
@@ -75,6 +79,7 @@ export default {
         lightBoardVue,
         electricBoardVue,
         fireBoardVue,
+        securityBoardVue,
     },
     data() {
         return {
@@ -96,11 +101,13 @@ export default {
             } else if (this.active == 4) {
                 this.title = '智慧消防';
             } else if (this.active == 5) {
-                this.title = '智慧照明看板';
+                this.title = '智慧照明数据看板';
             } else if (this.active == 6) {
-                this.title = '智慧配电看板';
+                this.title = '智慧配电数据看板';
             } else if (this.active == 7) {
-                this.title = '智慧消防看板';
+                this.title = '智慧消防数据看板';
+            } else if (this.active == 8) {
+                this.title = '智慧安防数据看板';
             } else {
                 this.title = '宝临防爆CIS云盾智能系统';
             }
@@ -146,6 +153,8 @@ export default {
                 this.$refs['electricBoard'].resize();
             } else if (this.active == 7) {
                 this.$refs['fireBoard'].resize();
+            } else if (this.active == 8) {
+                this.$refs['securityBoard'].resize();
             } else {
                 this.$refs['master'].resize();
             }
@@ -175,9 +184,8 @@ export default {
     width: 100vw;
     height: 100vh;
     position: relative;
-    //background: url('../../assets/images/largeScreen/layout-bg.png') no-repeat 100% 100% / 100% 100%;
-    // background: url('../../assets/images/largeScreen/lay.png') no-repeat 100% 100% / 100% 100%;
-     background: url('../../assets/images/largeScreen/lay3.jpeg') no-repeat 100% 100% / 100% 100%;
+    background: url('../../assets/images/largeScreen/layout-bg.png') no-repeat 100% 100% / 100% 100%;
+    /* background: url('../../assets/images/largeScreen/lay.png') no-repeat 100% 100% / 100% 100%; */
     &:has(.layout-board) {
         background: #152950;
     }

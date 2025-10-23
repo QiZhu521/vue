@@ -64,8 +64,9 @@
             <div class="box-title">设备总览</div>
             <div class="security-overview">
                 <div class="video-card" v-for="(item, index) in sipList" :key="index">
+                    <div class="video-name">{{ item.deviceName }}</div>
                     <!-- <img class="video-img" src="@/assets/images/largeScreen/security/video-img.png" alt="" /> -->
-                    <player width="210px" height="140px" :ref="`player_${index}`" :playerinfo="{ playtype: 'play', deviceId: item.deviceSipId, channelId: item.channelSipId }"></player>
+                    <player width="190px" height="110px" :ref="`player_${index}`" :playerinfo="{ playtype: 'play', deviceId: item.deviceSipId, channelId: item.channelSipId }"></player>
                     <i class="el-icon-caret-right btn" @click="handlePlay($event, item, index)"></i>
                 </div>
                 <el-empty :image="nullIcon" :image-size="100" v-if="sipList.length == 0"></el-empty>
@@ -77,8 +78,8 @@
 <script>
 import * as echarts from 'echarts';
 import player from '@/views/components/player/player.vue';
-import { startPlay, closeStream,listChannel } from '@/api/iot/channel';
-import { getMonitorDeviceGroup ,getMonitorOnlineNum,getMonitorDistributionProportion , getAreaList} from '@/api/iot/dashBoard';
+import { startPlay, closeStream, listChannel } from '@/api/iot/channel';
+import { getMonitorDeviceGroup, getMonitorOnlineNum, getMonitorDistributionProportion, getAreaList } from '@/api/iot/dashBoard';
 
 export default {
     name: 'Security',
@@ -221,12 +222,8 @@ export default {
             lineChart: null,
             lineChartValue: null,
             barChart: null,
-            sipList: [
-                { playtype: 'play', deviceSipId: '11010100001320000005', channelSipId: '11010100001320000005' },
-            ],
-            tempSipList: [
-                { playtype: 'play', deviceId: '31011300001320000019', channelId: '31011300001320000019' },
-            ],
+            sipList: [{ playtype: 'play', deviceSipId: '11010100001320000005', channelSipId: '11010100001320000005' }],
+            tempSipList: [{ playtype: 'play', deviceId: '31011300001320000019', channelId: '31011300001320000019' }],
             deviceSipId: '11010100001320000005',
             channelSipId: '11010100001320000005',
         };
@@ -244,23 +241,23 @@ export default {
         this.getAreaList();
     },
     methods: {
-        getAreaList(){
+        getAreaList() {
             getAreaList().then((response) => {
-                console.log("getAreaList.response : ",response)
+                console.log('getAreaList.response : ', response);
                 this.areaList = response.data;
             });
         },
-        getMonitorDeviceGroup(){
+        getMonitorDeviceGroup() {
             getMonitorDeviceGroup().then((response) => {
                 this.areaData = response.data;
             });
         },
-        getMonitorOnlineNum(){
+        getMonitorOnlineNum() {
             getMonitorOnlineNum().then((response) => {
                 this.deviceData = response.data;
             });
         },
-        getMonitorDistributionProportion(){
+        getMonitorDistributionProportion() {
             getMonitorDistributionProportion().then((response) => {
                 var colorList = ['#17f99e', '#2adfd4', '#09a7ff', '#FFFFFF', '#03ffff', '#46FFE9', '#A3F9FE', '#0084FF', '#0578B9'];
                 // 颜色值配置一个空，用于显示间距
@@ -321,7 +318,7 @@ export default {
                                 },
                                 textAlign: 'center',
                             },
-                            legend:{
+                            legend: {
                                 data: this.distributeData.map((dItem, dIndex) => {
                                     let maxLen = 0;
                                     this.distributeData.forEach((item) => {
@@ -337,7 +334,7 @@ export default {
                                                     width: 8,
                                                     height: 8,
                                                     borderRadius: 2,
-                                                    backgroundColor:  colorList[dIndex],
+                                                    backgroundColor: colorList[dIndex],
                                                 },
                                                 // 定义特殊颜色
                                                 percent: {
@@ -363,8 +360,8 @@ export default {
                             },
                             series: [
                                 {
-                                    data: optionData
-                                }
+                                    data: optionData,
+                                },
                             ],
                         });
                     }
@@ -569,7 +566,7 @@ export default {
                                         width: 8,
                                         height: 8,
                                         borderRadius: 2,
-                                        backgroundColor:  colorList[dIndex],
+                                        backgroundColor: colorList[dIndex],
                                     },
                                     // 定义特殊颜色
                                     percent: {
@@ -641,7 +638,7 @@ export default {
         },
         listChannel() {
             listChannel().then((res) => {
-                console.log("视频列表res结果：",res);
+                console.log('视频列表res结果：', res);
                 if (res.code === 200) {
                     this.sipList = res.rows;
                     this.tempSipList = res.rows;
@@ -915,14 +912,24 @@ export default {
                 .video-card {
                     display: inline-block;
                     width: calc((100% - 20px) / 2);
-                    height: 141.5px;
+                    height: 160px;
                     margin: 0 20px 29px 0;
                     position: relative;
                     background: url('../../assets/images/largeScreen/security/video-img.png') no-repeat 100% 100% / 100% 100%;
+                    padding: 10px;
+                    box-sizing: border-box;
+                    .video-name {
+                        font-size: 14px;
+                        line-height: 20px;
+                        color: #00fcff;
+                        font-weight: 550;
+                        margin-bottom: 10px;
+                        text-align: center;
+                    }
                     .el-icon-caret-right.btn {
                         position: absolute;
-                        left: 5px;
-                        bottom: 5px;
+                        left: 15px;
+                        bottom: 15px;
                         z-index: 99999;
                         border-radius: 50%;
                         background: #fff;

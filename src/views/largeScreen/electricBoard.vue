@@ -94,10 +94,10 @@
                     <div class="electric-data">
                         <div class="data-table">
                             <div class="data-head flex-between">
-                                <div class="data-td">告警名称</div>
-                                <div class="data-td">设备编号</div>
-                                <div class="data-td">设备名称</div>
-                                <div class="data-td">告警级别</div>
+                                <div class="data-td">日期</div>
+                                <div class="data-td">在线</div>
+                                <div class="data-td">离线</div>
+                                <div class="data-td">在线率</div>
                             </div>
                             <div class="data-body">
                                 <div class="data-row flex-between" v-for="(item, index) in onlineData" :key="index">
@@ -778,7 +778,7 @@ export default {
                             background: url('../../assets/images/largeScreen/table-row.png') no-repeat 100% 100% / 100% 100%;
                         }
                         .data-td {
-                            font-size: 10.73px;
+                            font-size: 12px;
                             font-weight: 400;
                             color: #b9ccdf;
                             text-align: center;
@@ -792,6 +792,7 @@ export default {
                                 color: transparent;
                                 font-family: 'Source Han Sans CN';
                                 font-weight: 550;
+                                font-size: 14px;
                             }
                             &.sum {
                                 background: linear-gradient(0deg, #d12828, #d67070);
