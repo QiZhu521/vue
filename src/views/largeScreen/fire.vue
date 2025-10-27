@@ -111,7 +111,7 @@
             </div> -->
         </div>
 
-        <div class="fire-box fire-center"></div>
+<!--        <div class="fire-box fire-center"></div>-->
         <div class="fire-box">
             <div class="box-title">单位风险排行</div>
             <div class="fire-risk">
@@ -716,6 +716,8 @@ export default {
             border-radius: 6px;
             box-sizing: border-box;
             padding: 0 33px 0 20px;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
 
             &:has(.fire-overview) {
                 padding: 16px 20px;

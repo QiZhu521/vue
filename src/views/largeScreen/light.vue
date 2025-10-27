@@ -1664,6 +1664,10 @@ export default {
             border-radius: 6px;
             box-sizing: border-box;
             padding: 0 33px 0 20px;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            //border: 1px solid rgba(255, 255, 255, 0.1);
+            //box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 
             .light-device {
                 width: 100%;

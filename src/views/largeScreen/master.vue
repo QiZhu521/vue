@@ -944,6 +944,8 @@ export default {
             border-radius: 6px;
             box-sizing: border-box;
             padding: 0 33px 0 20px;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
 
             .master-overview2 {
                 height: 502px;

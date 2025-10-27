@@ -642,6 +642,7 @@ export default {
                 if (res.code === 200) {
                     this.sipList = res.rows;
                     this.tempSipList = res.rows;
+                    this.handlePlay('', this.sipList[0], 0);
                 }
             });
         },
@@ -719,6 +720,10 @@ export default {
             border-radius: 6px;
             box-sizing: border-box;
             padding: 0 33px 0 20px;
+
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+
             &:has(.security-overview) {
                 padding: 16px 20px;
             }

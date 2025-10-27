@@ -11,7 +11,7 @@
                 <div class="layout-right flex-center">
                     <div class="layout-time">{{ layoutTime }}</div>
                     <div class="header-line"></div>
-                    <el-tooltip class="item" effect="light" content="返回看板" placement="bottom-start">
+                    <el-tooltip class="item" effect="light" content="前往主看板" placement="bottom-start">
                         <img class="layout-back" src="@/assets/images/largeScreen/header/header-icon03.png" alt="" @click="goBoard" />
                     </el-tooltip>
                     <el-tooltip class="item" effect="light" content="返回预览" placement="bottom-start">
@@ -115,11 +115,11 @@ export default {
     },
     methods: {
         changeLayout(index) {
-            if (this.active == index) {
-                this.active = null;
-            } else {
+            // if (this.active == index) {
+            //     this.active = null;
+            // } else {
                 this.active = index;
-            }
+            // }
         },
         goIndex() {
             this.$router.push('/index');
@@ -128,7 +128,8 @@ export default {
             this.$router.push('/preview');
         },
         goBoard() {
-            window.location.reload();
+            this.active = null;
+            // window.location.reload();
         },
         resize() {
             const scrollView = document.querySelector('.large-screen.layout'); // app-main的宽高
@@ -184,8 +185,8 @@ export default {
     width: 100vw;
     height: 100vh;
     position: relative;
-    background: url('../../assets/images/largeScreen/layout-bg.png') no-repeat 100% 100% / 100% 100%;
-    /* background: url('../../assets/images/largeScreen/lay.png') no-repeat 100% 100% / 100% 100%; */
+    //background: url('../../assets/images/largeScreen/layout-bg.png') no-repeat 100% 100% / 100% 100%;
+     background: url('../../assets/images/largeScreen/lay.png') no-repeat 100% 100% / 100% 100%;
     &:has(.layout-board) {
         background: #152950;
     }

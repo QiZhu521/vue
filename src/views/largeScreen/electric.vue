@@ -769,13 +769,15 @@ export default {
         }
 
         .electric-box {
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
             &.electric-center {
                 width: 875px;
                 align-self: flex-end;
                 max-height: 320px;
                 padding: 40px;
                 justify-content: space-around;
-                background: none;
+                background: rgba(5, 25, 53, 0.6);
                 .center-card {
                     width: 211px;
                     height: 221px;

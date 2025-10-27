@@ -876,7 +876,7 @@ export default {
                 height: calc(100% - 350px);
                 margin-bottom: 20px;
                 border-radius: 6px;
-                background: url('../../assets/images/largeScreen/layout-bg.png') no-repeat center;
+                background: url('../../assets/images/largeScreen/lay3.png') no-repeat 100% 100% / 100% 100%;
                 box-sizing: border-box;
                 padding: 20px 40px;
                 .fire-card {
@@ -885,6 +885,8 @@ export default {
                     margin-bottom: 20px;
                     border-radius: 8px;
                     background: rgba(14, 43, 80, 0.5);
+                    backdrop-filter: blur(4px);
+                    -webkit-backdrop-filter: blur(4px);
                     &:last-child {
                         margin: 0;
                     }
