@@ -623,6 +623,7 @@
   "iot.group.index.637432-25": "New successfully added",
   "iot.group.index.637432-26": "Are you sure to delete the data item with device group number {0}?",
   "iot.group.index.637432-27": "Delete successful",
+  "iot.group.index.637432-28": "Is gateway",
   "iot.group.device-list.849593-0": "Select device",
   "iot.group.device-list.849593-1": "Device Name",
   "iot.group.device-list.849593-2": "Please enter the device name",

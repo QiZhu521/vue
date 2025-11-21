@@ -28,8 +28,8 @@
                 <div class="data-table">
                     <div class="data-head flex-between">
                         <div class="data-td">日期</div>
-                        <div class="data-td">告警级别动态加载1</div>
-                        <div class="data-td">告警级别动态加载2</div>
+                        <div class="data-td">轻微问题</div>
+                        <div class="data-td">严重告警</div>
                         <div class="data-td">告警总数</div>
                     </div>
                     <div class="data-body">
@@ -47,7 +47,7 @@
         <div class="electric-box electric-right">
             <div class="electric-main">
                 <div class="electric-card device-show flex-center">
-                    <div class="device-box">
+                    <div class="device-box" @click="findDevice('智慧配电')">
                         <div class="device-value">{{ deviceData.sum }}</div>
                         <img src="@/assets/images/largeScreen/lightBoard/device-bg01.png" alt="" class="device-bg" />
                         <div class="device-title">设备总数</div>
@@ -58,7 +58,7 @@
                         <div class="device-title">离线数</div>
                     </div>
                     <div class="device-box">
-                        <div class="device-value">{{ deviceData.online }}</div>
+                        <div class="device-value">{{ deviceData.onlineNum }}</div>
                         <img src="@/assets/images/largeScreen/lightBoard/device-bg02.png" alt="" class="device-bg" />
                         <div class="device-title">在线数</div>
                     </div>
@@ -79,8 +79,8 @@
                             </div>
                             <div class="data-body">
                                 <div class="data-row flex-between" v-for="(item, index) in warningList" :key="index">
-                                    <div class="data-td">{{ item.warningName }}</div>
-                                    <div class="data-td">{{ item.deviceId }}</div>
+                                    <div class="data-td">{{ item.alertName }}</div>
+                                    <div class="data-td">{{ item.serialNumber }}</div>
                                     <div class="data-td">{{ item.deviceName }}</div>
                                     <div class="data-td sum">{{ item.level }}</div>
                                 </div>
@@ -101,10 +101,10 @@
                             </div>
                             <div class="data-body">
                                 <div class="data-row flex-between" v-for="(item, index) in onlineData" :key="index">
-                                    <div class="data-td">{{ item.date }}</div>
-                                    <div class="data-td online">{{ item.online }}</div>
-                                    <div class="data-td underline">{{ item.underline }}</div>
-                                    <div class="data-td price">{{ item.rate }}</div>
+                                    <div class="data-td">{{ item.dataTime }}</div>
+                                    <div class="data-td online">{{ item.onlineNum }}</div>
+                                    <div class="data-td underline">{{ item.unLineNum }}</div>
+                                    <div class="data-td price">{{ item.pieChartValue }}</div>
                                 </div>
                                 <el-empty :image="nullIcon" :image-size="100" v-if="onlineData.length == 0"></el-empty>
                             </div>
@@ -118,6 +118,7 @@
 
 <script>
 import * as echarts from 'echarts';
+import {getElectricDailyAlertCount, getElectricTodayAlert,getElectricDeviceData,getOnlineData} from '@/api/iot/dashBoard';
 import nullIcon from '@/assets/icon/null.png';
 export default {
     name: 'ElectricBoard',
@@ -148,14 +149,14 @@ export default {
             ],
             // 今日告警列表-表格数据
             warningList: [
-                { warningName: '设备停机', deviceId: '0001', deviceName: '设备1', level: '一级' },
-                { warningName: '设备停机', deviceId: '0001', deviceName: '设备1', level: '一级' },
-                { warningName: '设备停机', deviceId: '0001', deviceName: '设备1', level: '一级' },
-                { warningName: '设备停机', deviceId: '0001', deviceName: '设备1', level: '一级' },
-                { warningName: '设备停机', deviceId: '0001', deviceName: '设备1', level: '一级' },
-                { warningName: '设备停机', deviceId: '0001', deviceName: '设备1', level: '一级' },
-                { warningName: '设备停机', deviceId: '0001', deviceName: '设备1', level: '一级' },
-                { warningName: '设备停机', deviceId: '0001', deviceName: '设备1', level: '一级' },
+                { alertName: '设备停机', serialNumber: '0001', deviceName: '设备1', level: '一级' },
+                { alertName: '设备停机', serialNumber: '0001', deviceName: '设备1', level: '一级' },
+                { alertName: '设备停机', serialNumber: '0001', deviceName: '设备1', level: '一级' },
+                { alertName: '设备停机', serialNumber: '0001', deviceName: '设备1', level: '一级' },
+                { alertName: '设备停机', serialNumber: '0001', deviceName: '设备1', level: '一级' },
+                { alertName: '设备停机', serialNumber: '0001', deviceName: '设备1', level: '一级' },
+                { alertName: '设备停机', serialNumber: '0001', deviceName: '设备1', level: '一级' },
+                { alertName: '设备停机', serialNumber: '0001', deviceName: '设备1', level: '一级' },
             ],
             // 每日在线率-表格数据
             onlineData: [
@@ -171,9 +172,8 @@ export default {
             // 设备状态-中间卡片数据
             deviceData: {
                 sum: 1000, //设备总数
-                online: 800, //亮灯率
+                onlineNum: 800, //亮灯率
                 underline: 200, //关灯数
-                rate: '80%', //亮灯率
             },
             // 月用电量趋势图表数据 AxisData为横坐标数组，data为数据
             powerChart: null,
@@ -210,14 +210,78 @@ export default {
             // 中间卡片饼图 - 设备分布 饼图中间的数据
             overviewTitle: '设备分布',
             overviewSum: '100%',
-            // 中间卡片折线图 - 每日工单量 AxisData为横坐标数组，data为数据
+            // 中间卡片折线图 - 每月工单量 AxisData为横坐标数组，data为数据
             orderChart: null,
             orderAxisData: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
             orderData: [1100, 1200, 800, 900, 1000, 400, 500, 1200, 1150, 800, 1026, 1300],
         };
     },
-    created() {},
+    created() {  // 立即执行一次
+        this.executeMethods();
+
+    },
+    activated() {
+        // 组件激活时（页面可见时）启动定时器
+        this.timer = setInterval(() => {
+            this.executeMethods();
+        }, 240000);
+    },
+    deactivated() {
+        // 组件失活时（页面不可见时）清除定时器
+        if (this.timer) {
+            clearInterval(this.timer);
+            this.timer = null;
+        }
+    },
+    beforeDestroy() {
+        // 组件销毁时确保清除定时器
+        if (this.timer) {
+            clearInterval(this.timer);
+        }
+    },
     methods: {
+        findDevice(categoryName) {
+            this.$router.push({
+                path: '/iotdev/iot/device',
+                query: {
+                    t: Date.now(),
+                    categoryName: categoryName,
+                },
+            });
+        },
+        executeMethods() {
+            //每日告警数
+            this.getElectricDailyAlertCount()
+            //今日告警信息
+            this.getElectricTodayAlert()
+            //设备数量
+            this.getElectricDeviceData()
+            //在线率
+            this.getOnlineData();
+        },
+        getOnlineData() {
+            console.log("进入方法")
+            getOnlineData("智慧配电").then((response) => {
+                this.onlineData = response.data;
+
+            });
+        },
+        getElectricDeviceData(){
+            getElectricDeviceData().then((response) => {
+                console.log("response : ",response.data.deviceStatusList)
+                this.deviceData = response.data.deviceStatusList[0];
+            });
+        },
+        getElectricTodayAlert(){
+            getElectricTodayAlert().then((response) => {
+                this.warningList = response.data;
+            });
+        },
+        getElectricDailyAlertCount(){
+            getElectricDailyAlertCount().then((response) => {
+                this.warningData = response.data;
+            });
+        },
         resize() {
             this.powerChart = this.$echarts.init(this.$refs['power-chart']);
             this.powerChart.resize();
@@ -446,13 +510,13 @@ export default {
                         type: 'scroll',
                         orient: 'vertical',
                         height: '80%',
-                        right: '32%',
+                        right: '22%',
                         top: 'center',
                         //icon: "circle", //设置为圆，删除则为矩形
                         itemWidth: 15,
                         itemHeight: 15,
                         itemGap: 25,
-                        data: this.overviewData.slice(0, 3),
+                        data: this.overviewData,
                         formatter: function (name) {
                             let obj = that.overviewData.find((i) => {
                                 return i.name == name;
@@ -477,42 +541,30 @@ export default {
                                 },
                             },
                         },
-                    },
-                    {
-                        type: 'scroll',
-                        orient: 'vertical',
-                        height: '80%',
-                        right: '5%',
-                        top: 'center',
-                        //icon: "circle", //设置为圆，删除则为矩形
-                        itemWidth: 15,
-                        itemHeight: 15,
-                        itemGap: 20,
-                        data: this.overviewData.slice(3, 10),
-                        formatter: function (name) {
-                            let obj = that.overviewData.find((i) => {
-                                return i.name == name;
-                            });
-                            return '{name|' + name + '}{value|' + obj.value + '个}';
+                        // 新增翻页箭头样式配置
+                        pageIconStyle: {
+                            // 激活状态下的箭头颜色
+                            color: '#FFFFFF',
+                            // 激活状态下的边框颜色
+                            borderColor: '#FFFFFF',
+                            // 激活状态下的边框宽度
+                            borderWidth: 1,
+                            // 激活状态下的背景色
+                            backgroundColor: 'rgba(255,255,255,0.1)'
                         },
-                        textStyle: {
-                            rich: {
-                                name: {
-                                    fontSize: 12,
-                                    fontWeight: 400,
-                                    padding: [0, 10, 0, 0],
-                                    color: 'rgba(255,255, 255, 0.85)',
-                                    fontFamily: 'Source Han Sans CN-Regular',
-                                },
-                                value: {
-                                    fontSize: 12,
-                                    fontWeight: 500,
-                                    align: 'right',
-                                    color: 'rgba(255,255, 255, 0.65)',
-                                    fontFamily: 'Source Han Sans CN-Regular',
-                                },
-                            },
+                        pageIconInactiveStyle: {
+                            // 非激活状态下的箭头颜色
+                            color: 'rgba(255,255,255,0.8)',
+                            // 非激活状态下的边框颜色
+                            borderColor: 'rgba(255,255,255,0.3)',
+                            // 非激活状态下的边框宽度
+                            borderWidth: 1,
+                            // 非激活状态下的背景色
+                            backgroundColor: 'rgba(255,255,255,0.05)'
                         },
+                        // 翻页箭头颜色（旧版兼容）
+                        pageIconColor: '#FFFFFF',
+                        pageIconInactiveColor: 'rgba(255,255,255,0.5)',
                     },
                 ],
                 series: [
@@ -590,7 +642,7 @@ export default {
                         fontSize: 14,
                         color: '#fff',
                     },
-                    data: ['每日工单量'],
+                    data: ['每月工单量'],
                     selectedMode: false,
                 },
                 grid: {

@@ -28,8 +28,8 @@
                 <div class="data-table">
                     <div class="data-head flex-between">
                         <div class="data-td">日期</div>
-                        <div class="data-td">告警级别动态加载1</div>
-                        <div class="data-td">告警级别动态加载2</div>
+                        <div class="data-td">轻微问题</div>
+                        <div class="data-td">严重告警</div>
                         <div class="data-td">告警总数</div>
                     </div>
                     <div class="data-body">
@@ -47,7 +47,7 @@
         <div class="light-box light-right">
             <div class="light-main">
                 <div class="light-card device-show flex-center">
-                    <div class="device-box">
+                    <div class="device-box"  @click="findDevice('智慧照明')">
                         <div class="device-value">{{ deviceData.sum }}</div>
                         <img src="@/assets/images/largeScreen/lightBoard/device-bg01.png" alt="" class="device-bg" />
                         <div class="device-title">设备总数</div>
@@ -84,8 +84,8 @@
                             </div>
                             <div class="data-body">
                                 <div class="data-row flex-between" v-for="(item, index) in warningList" :key="index">
-                                    <div class="data-td">{{ item.warningName }}</div>
-                                    <div class="data-td">{{ item.deviceId }}</div>
+                                    <div class="data-td">{{ item.alertName }}</div>
+                                    <div class="data-td">{{ item.serialNumber }}</div>
                                     <div class="data-td">{{ item.deviceName }}</div>
                                     <div class="data-td sum">{{ item.level }}</div>
                                 </div>
@@ -106,10 +106,10 @@
                             </div>
                             <div class="data-body">
                                 <div class="data-row flex-between" v-for="(item, index) in onlineData" :key="index">
-                                    <div class="data-td">{{ item.date }}</div>
-                                    <div class="data-td online">{{ item.online }}</div>
-                                    <div class="data-td underline">{{ item.underline }}</div>
-                                    <div class="data-td price">{{ item.rate }}</div>
+                                    <div class="data-td">{{ item.dataTime }}</div>
+                                    <div class="data-td online">{{ item.onlineNum }}</div>
+                                    <div class="data-td underline">{{ item.unLineNum }}</div>
+                                    <div class="data-td price">{{ item.pieChartValue }}</div>
                                 </div>
                                 <el-empty :image="nullIcon" :image-size="100" v-if="onlineData.length == 0"></el-empty>
                             </div>
@@ -123,11 +123,14 @@
 
 <script>
 import * as echarts from 'echarts';
+import {getCurrentMonthElectricityStatistics ,getAllLight,getDailyAlertCount,getTodayAlert,getDeviceRate,getOnlineData } from '@/api/iot/dashBoard';
+
 import nullIcon from '@/assets/icon/null.png';
 export default {
     name: 'LightingBoard',
     data() {
         return {
+            timer: null,
             nullIcon,
             // 日用电费用-表格数据
             priceData: [
@@ -153,25 +156,25 @@ export default {
             ],
             // 今日告警列表-表格数据
             warningList: [
-                { warningName: '设备停机', deviceId: '0001', deviceName: '设备1', level: '一级' },
-                { warningName: '设备停机', deviceId: '0001', deviceName: '设备1', level: '一级' },
-                { warningName: '设备停机', deviceId: '0001', deviceName: '设备1', level: '一级' },
-                { warningName: '设备停机', deviceId: '0001', deviceName: '设备1', level: '一级' },
-                { warningName: '设备停机', deviceId: '0001', deviceName: '设备1', level: '一级' },
-                { warningName: '设备停机', deviceId: '0001', deviceName: '设备1', level: '一级' },
-                { warningName: '设备停机', deviceId: '0001', deviceName: '设备1', level: '一级' },
-                { warningName: '设备停机', deviceId: '0001', deviceName: '设备1', level: '一级' },
+                { alertName: '设备停机', serialNumber: '0001', deviceName: '设备1', level: '一级' },
+                { alertName: '设备停机', serialNumber: '0001', deviceName: '设备1', level: '一级' },
+                { alertName: '设备停机', serialNumber: '0001', deviceName: '设备1', level: '一级' },
+                { alertName: '设备停机', serialNumber: '0001', deviceName: '设备1', level: '一级' },
+                { alertName: '设备停机', serialNumber: '0001', deviceName: '设备1', level: '一级' },
+                { alertName: '设备停机', serialNumber: '0001', deviceName: '设备1', level: '一级' },
+                { alertName: '设备停机', serialNumber: '0001', deviceName: '设备1', level: '一级' },
+                { alertName: '设备停机', serialNumber: '0001', deviceName: '设备1', level: '一级' },
             ],
             // 每日在线率-表格数据
             onlineData: [
-                { date: '2025-10-20', online: 1000, underline: 500, rate: '100%' },
-                { date: '2025-10-19', online: 1000, underline: 500, rate: '100%' },
-                { date: '2025-10-18', online: 1000, underline: 500, rate: '100%' },
-                { date: '2025-10-17', online: 1000, underline: 500, rate: '100%' },
-                { date: '2025-10-16', online: 1000, underline: 500, rate: '100%' },
-                { date: '2025-10-15', online: 1000, underline: 500, rate: '100%' },
-                { date: '2025-10-14', online: 1000, underline: 500, rate: '100%' },
-                { date: '2025-10-13', online: 1000, underline: 500, rate: '100%' },
+                { dataTime: '2025-10-20', onlineNum: 1000, unLineNum: 500, pieChartValue: '100%' },
+                { dataTime: '2025-10-19', onlineNum: 1000, unLineNum: 500, pieChartValue: '100%' },
+                { dataTime: '2025-10-18', onlineNum: 1000, unLineNum: 500, pieChartValue: '100%' },
+                { dataTime: '2025-10-17', onlineNum: 1000, unLineNum: 500, pieChartValue: '100%' },
+                { dataTime: '2025-10-16', onlineNum: 1000, unLineNum: 500, pieChartValue: '100%' },
+                { dataTime: '2025-10-15', onlineNum: 1000, unLineNum: 500, pieChartValue: '100%' },
+                { dataTime: '2025-10-14', onlineNum: 1000, unLineNum: 500, pieChartValue: '100%' },
+                { dataTime: '2025-10-13', onlineNum: 1000, unLineNum: 500, pieChartValue: '100%' },
             ],
             // 设备状态-中间卡片数据
             deviceData: {
@@ -221,11 +224,125 @@ export default {
             orderData: [1100, 1200, 800, 900, 1000, 400, 500, 1200, 1150, 800, 1026, 1300],
         };
     },
-    created() {},
+    created() {
+
+        // 立即执行一次
+        this.executeMethods();
+
+
+    },
+    activated() {
+        // 组件激活时（页面可见时）启动定时器
+        this.timer = setInterval(() => {
+            this.executeMethods();
+        }, 240000);
+    },
+    deactivated() {
+        // 组件失活时（页面不可见时）清除定时器
+        if (this.timer) {
+            clearInterval(this.timer);
+            this.timer = null;
+        }
+    },
+    beforeDestroy() {
+        // 组件销毁时确保清除定时器
+        if (this.timer) {
+            clearInterval(this.timer);
+        }
+    },
     methods: {
+        findDevice(categoryName) {
+            this.$router.push({
+                path: '/iotdev/iot/device',
+                query: {
+                    t: Date.now(),
+                    categoryName: categoryName,
+                },
+            });
+        },
+        executeMethods(){
+            //当月用电统计
+            this.getCurrentMonthElectricityStatistics();
+            //每日告警数
+            this.getDailyAlertCount();
+            //今日告警信息
+            this.getTodayAlert();
+            //亮灯率
+            this.getDeviceRate();
+            //在线率
+            this.getOnlineData();
+        },
+        getOnlineData() {
+            console.log("进入方法")
+            getOnlineData("智慧照明").then((response) => {
+                this.onlineData = response.data;
+
+            });
+        },
+        getDeviceRate() {
+            getDeviceRate().then((response) => {
+                this.deviceData = response.data;
+                if (response.data.online == null) {
+                    this.deviceData.online = 0;
+                }
+                if (response.data.underline == null) {
+                    this.deviceData.underline = 0;
+                }
+            });
+        },
+        getTodayAlert(){
+            getTodayAlert().then((response) => {
+                this.warningList = response.data;
+            });
+        },
+        getDailyAlertCount(){
+            getDailyAlertCount().then((response) => {
+                this.warningData = response.data;
+            });
+        },
+        getCurrentMonthElectricityStatistics() {
+            // 1. 获取灯光数据
+            getAllLight()
+                .then((lightResponse) => {
+                    this.allLights = lightResponse.data.join(',');
+
+                    // 2. 发起统计请求并处理返回数据
+                    return getCurrentMonthElectricityStatistics('month', '电', this.allLights);
+                })
+                .then((statsResponse) => {
+                    // 3. 解析并存储统计结果
+                    if (statsResponse && statsResponse.data) {
+                        this.powerAxisData = statsResponse.data.xAxis || [];
+                        this.powerData = statsResponse.data.data || [];
+                        // 4. 强制更新图表（Vue响应式可能不会立即更新）
+                        this.$nextTick(() => {
+                            if (this.powerChart) {
+                                this.powerChart.setOption({
+                                    xAxis: {
+                                        data: this.powerAxisData,
+                                    },
+                                    series: [
+                                        {
+                                            data: this.powerData,
+                                        },
+                                    ],
+                                });
+                            }
+                        });
+                    }
+                    console.log('Statistics response:', statsResponse);
+                })
+                .catch((error) => {
+                    console.error('API Error:', error);
+                    // 4. 错误时重置数据
+                    this.powerAxisData = [];
+                    this.powerData = [];
+                });
+        },
+
         resize() {
-            this.powerChart = this.$echarts.init(this.$refs['power-chart']);
-            this.powerChart.resize();
+            // this.powerChart = this.$echarts.init(this.$refs['power-chart']);
+            // this.powerChart.resize();
             this.overviewChart = this.$echarts.init(this.$refs['overview-chart']);
             this.overviewChart.resize();
             this.orderChart = this.$echarts.init(this.$refs['order-chart']);
@@ -233,7 +350,10 @@ export default {
         },
         drawPowerChart() {
             this.powerChart = this.$echarts.init(this.$refs['power-chart']);
-            let option = {
+            this.updateDrawPowerChart();
+        },
+        updateDrawPowerChart() {
+            this.powerChart.setOption({
                 color: ['#45CDFA'],
                 tooltip: {
                     show: true, // 是否显示提示框
@@ -322,8 +442,7 @@ export default {
                         },
                     },
                 ],
-            };
-            this.powerChart.setOption(option);
+            });
             this.powerChart.resize();
         },
         drawOverviewChart() {
@@ -451,13 +570,12 @@ export default {
                         type: 'scroll',
                         orient: 'vertical',
                         height: '80%',
-                        right: '32%',
+                        right: '22%',
                         top: 'center',
-                        //icon: "circle", //设置为圆，删除则为矩形
                         itemWidth: 15,
                         itemHeight: 15,
                         itemGap: 25,
-                        data: this.overviewData.slice(0, 3),
+                        data: this.overviewData,
                         formatter: function (name) {
                             let obj = that.overviewData.find((i) => {
                                 return i.name == name;
@@ -482,42 +600,30 @@ export default {
                                 },
                             },
                         },
-                    },
-                    {
-                        type: 'scroll',
-                        orient: 'vertical',
-                        height: '80%',
-                        right: '5%',
-                        top: 'center',
-                        //icon: "circle", //设置为圆，删除则为矩形
-                        itemWidth: 15,
-                        itemHeight: 15,
-                        itemGap: 20,
-                        data: this.overviewData.slice(3, 10),
-                        formatter: function (name) {
-                            let obj = that.overviewData.find((i) => {
-                                return i.name == name;
-                            });
-                            return '{name|' + name + '}{value|' + obj.value + '个}';
+                        // 新增翻页箭头样式配置
+                        pageIconStyle: {
+                            // 激活状态下的箭头颜色
+                            color: '#FFFFFF',
+                            // 激活状态下的边框颜色
+                            borderColor: '#FFFFFF',
+                            // 激活状态下的边框宽度
+                            borderWidth: 1,
+                            // 激活状态下的背景色
+                            backgroundColor: 'rgba(255,255,255,0.1)'
                         },
-                        textStyle: {
-                            rich: {
-                                name: {
-                                    fontSize: 12,
-                                    fontWeight: 400,
-                                    padding: [0, 10, 0, 0],
-                                    color: 'rgba(255,255, 255, 0.85)',
-                                    fontFamily: 'Source Han Sans CN-Regular',
-                                },
-                                value: {
-                                    fontSize: 12,
-                                    fontWeight: 500,
-                                    align: 'right',
-                                    color: 'rgba(255,255, 255, 0.65)',
-                                    fontFamily: 'Source Han Sans CN-Regular',
-                                },
-                            },
+                        pageIconInactiveStyle: {
+                            // 非激活状态下的箭头颜色
+                            color: 'rgba(255,255,255,0.8)',
+                            // 非激活状态下的边框颜色
+                            borderColor: 'rgba(255,255,255,0.3)',
+                            // 非激活状态下的边框宽度
+                            borderWidth: 1,
+                            // 非激活状态下的背景色
+                            backgroundColor: 'rgba(255,255,255,0.05)'
                         },
+                        // 翻页箭头颜色（旧版兼容）
+                        pageIconColor: '#FFFFFF',
+                        pageIconInactiveColor: 'rgba(255,255,255,0.5)',
                     },
                 ],
                 series: [
@@ -595,7 +701,7 @@ export default {
                         fontSize: 14,
                         color: '#fff',
                     },
-                    data: ['每日工单量'],
+                    data: ['每月工单量'],
                     selectedMode: false,
                 },
                 grid: {
@@ -660,7 +766,7 @@ export default {
                 },
                 series: [
                     {
-                        name: '每日工单量',
+                        name: '每月工单量',
                         type: 'line',
                         showSymbol: false,
                         smooth: true,

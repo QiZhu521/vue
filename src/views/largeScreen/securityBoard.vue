@@ -3,25 +3,25 @@
         <div class="security-box">
             <div class="box-title">设备概览</div>
             <div class="security-data device-show flex-center">
-                <div class="device-box">
+                <div class="device-box" @click="findDevice('智慧安防')">
                     <img src="@/assets/images/largeScreen/securityBoard/device-img01.png" alt="" class="device-img" />
                     <div class="device-content">
                         <div class="device-title">设备总数</div>
-                        <div class="device-value">{{ deviceData.sum }}</div>
-                    </div>
-                </div>
-                <div class="device-box">
-                    <img src="@/assets/images/largeScreen/securityBoard/device-img02.png" alt="" class="device-img" />
-                    <div class="device-content">
-                        <div class="device-title">离线率</div>
-                        <div class="device-value">{{ deviceData.underline }}</div>
+                        <div class="device-value">{{ deviceData.deviceNum }}</div>
                     </div>
                 </div>
                 <div class="device-box">
                     <img src="@/assets/images/largeScreen/securityBoard/device-img03.png" alt="" class="device-img" />
                     <div class="device-content">
-                        <div class="device-title">在线率</div>
-                        <div class="device-value">{{ deviceData.online }}</div>
+                        <div class="device-title">在线数</div>
+                        <div class="device-value">{{ deviceData.onlineNum }}</div>
+                    </div>
+                </div>
+                <div class="device-box">
+                    <img src="@/assets/images/largeScreen/securityBoard/device-img02.png" alt="" class="device-img" />
+                    <div class="device-content">
+                        <div class="device-title">离线数</div>
+                        <div class="device-value">{{ deviceData.underlineNum }}</div>
                     </div>
                 </div>
             </div>
@@ -40,10 +40,10 @@
                     </div>
                     <div class="data-body">
                         <div class="data-row flex-between" v-for="(item, index) in onlineData" :key="index">
-                            <div class="data-td">{{ item.date }}</div>
-                            <div class="data-td online">{{ item.online }}</div>
-                            <div class="data-td underline">{{ item.underline }}</div>
-                            <div class="data-td price">{{ item.rate }}</div>
+                            <div class="data-td">{{ item.dataTime }}</div>
+                            <div class="data-td online">{{ item.onlineNum }}</div>
+                            <div class="data-td underline">{{ item.unLineNum }}</div>
+                            <div class="data-td price">{{ item.pieChartValue }}</div>
                         </div>
                         <el-empty :image="nullIcon" :image-size="100" v-if="onlineData.length == 0"></el-empty>
                     </div>
@@ -75,6 +75,7 @@ import * as echarts from 'echarts';
 import nullIcon from '@/assets/icon/null.png';
 import player from '@/views/components/player/player.vue';
 import { startPlay, closeStream, listChannel } from '@/api/iot/channel';
+import {getMonitorOnlineNum,getMonitorDistributionProportion,getOnlineData} from '@/api/iot/dashBoard';
 export default {
     name: 'SecurityBoard',
     components: {
@@ -85,9 +86,9 @@ export default {
             nullIcon,
             // 设备概览
             deviceData: {
-                sum: 1000, //设备总数
-                online: '80%', //亮灯率
-                underline: '20%', //关灯数
+                deviceNum: 1000, //设备总数
+                onlineNum: '80%', //亮灯率
+                underlineNum: '20%', //关灯数
             },
             // 每日在线率-表格数据
             onlineData: [
@@ -129,8 +130,8 @@ export default {
                 },
             ],
             // 设备分布饼图  饼图中间的数据
-            overviewTitle: '设备分布',
-            overviewSum: '100%',
+            overviewTitle: '安防设备',
+            overviewSum: ' ',
             // 视频列表的数据
             sipList: [{ playtype: 'play', deviceSipId: '11010100001320000005', channelSipId: '11010100001320000005' }],
             tempSipList: [{ playtype: 'play', deviceId: '31011300001320000019', channelId: '31011300001320000019' }],
@@ -141,14 +142,50 @@ export default {
             },
         };
     },
-    created() {},
+    created() {
+        //获取监控在线数量
+        this.getMonitorOnlineNum();
+        //获取设备分布占比
+        this.getMonitorDistributionProportion();
+        //在线率
+        this.getOnlineData();
+        },
     methods: {
+        getOnlineData() {
+            getOnlineData("智慧安防").then((response) => {
+                this.onlineData = response.data;
+
+            });
+        },
+        findDevice(categoryName) {
+            this.$router.push({
+                path: '/iotdev/iot/device',
+                query: {
+                    t: Date.now(),
+                    categoryName: categoryName,
+                },
+            });
+        },
+        getMonitorDistributionProportion() {
+            getMonitorDistributionProportion().then((response) => {
+                this.overviewData=response.data;
+                this.updateDrawOverviewChart();
+            })
+        },
+        getMonitorOnlineNum() {
+            getMonitorOnlineNum().then((response) => {
+                this.deviceData = response.data;
+            });
+        },
         resize() {
             this.overviewChart = this.$echarts.init(this.$refs['overview-chart']);
             this.overviewChart.resize();
         },
         drawOverviewChart() {
             this.overviewChart = this.$echarts.init(this.$refs['overview-chart']);
+            this.updateDrawOverviewChart();
+            },
+        updateDrawOverviewChart() {
             let that = this;
             var colorList = [
                 {
@@ -326,8 +363,37 @@ export default {
                 ],
             };
             this.overviewChart.setOption(option);
+            const myChart = this.overviewChart;
+            myChart.on('mouseover', function (params) {
+                console.log(params);
+                if (params.componentType === 'series' && params.seriesType === 'pie') {
+                    const { name, percent } = params.data;
+
+                    // 动态更新标题
+                    myChart.setOption({
+                        title: {
+                            text: `${percent.toString()}%`,
+                            subtext: name
+                        }
+                    });
+                }
+            });
+
+            // 监听鼠标移出事件，恢复原始标题
+            myChart.on('mouseout', function (params) {
+                if (params.componentType === 'series' && params.seriesType === 'pie') {
+                    // 恢复原始标题
+                    myChart.setOption({
+                        title: {
+                            text: "",
+                            subtext: '安防监控'
+                        }
+                    });
+                }
+            });
             this.overviewChart.resize();
         },
+
         listChannel() {
             listChannel().then((res) => {
                 console.log('视频列表res结果：', res);

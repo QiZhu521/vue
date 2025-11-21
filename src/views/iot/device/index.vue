@@ -388,6 +388,7 @@ export default {
                 status: null,
                 networkAddress: null,
                 activeTime: null,
+                categoryName: null,
             },
             // 表单参数
             form: {
@@ -405,6 +406,13 @@ export default {
         };
     },
     created() {
+        // 产品分类筛选
+        let categoryName = this.$route.query.categoryName;
+        if (categoryName != null) {
+            this.queryParams.categoryName = categoryName;
+            this.queryParams.groupId = null;
+            this.queryParams.serialNumber = null;
+        }
         // 产品筛选
         let productId = this.$route.query.productId;
         if (productId != null) {
@@ -669,6 +677,7 @@ export default {
             this.queryParams.productId = null;
             this.queryParams.groupId = null;
             this.queryParams.serialNumber = null;
+            this.queryParams.categoryName = null;
             this.resetForm('queryForm');
             this.handleQuery();
         },

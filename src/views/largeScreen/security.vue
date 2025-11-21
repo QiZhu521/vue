@@ -128,7 +128,7 @@ export default {
             ],
             // 累计耗能
             powerAxisData: ['1月', '3月', '5月', '7月', '9月', '11月', '12月'], //X轴
-            powerSeriesData: [820, 932, 901, 934, 1290, 1330, 1320], //数据
+            powerSeriesData: [ ], //数据
             // 区域分布数据
             distributeData: [
                 {

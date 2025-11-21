@@ -3,7 +3,7 @@
         <div class="electric-box">
             <div class="box-title">设备统计</div>
             <div class="electric-device flex-center">
-                <div class="device-card flex-between">
+                <div class="device-card flex-between" @click="findDevice(deviceOverview.duanluqiProductId)">
                     <img src="../../assets/images/largeScreen/electric/device-icon01.png" alt="" class="device-icon" />
                     <div class="device-info">
                         <div class="device-title">智能断路器</div>
@@ -13,7 +13,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="device-card flex-between">
+                <div class="device-card flex-between" @click="findDevice(deviceOverview.fangbaoguiProductId)">
                     <img src="../../assets/images/largeScreen/electric/device-icon02.png" alt="" class="device-icon" />
                     <div class="device-info">
                         <div class="device-title">防爆配电柜</div>
@@ -23,7 +23,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="device-card flex-between">
+                <div class="device-card flex-between" @click="findDevice(deviceOverview.feifangbaoguiProductId)">
                     <img src="../../assets/images/largeScreen/electric/device-icon03.png" alt="" class="device-icon" />
                     <div class="device-info">
                         <div class="device-title">非防爆配电柜</div>
@@ -33,7 +33,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="device-card flex-between">
+                <div class="device-card flex-between" @click="findDevice(deviceOverview.bianyaqiProductId)">
                     <img src="../../assets/images/largeScreen/electric/device-icon04.png" alt="" class="device-icon" />
                     <div class="device-info">
                         <div class="device-title">变压器</div>
@@ -101,8 +101,8 @@
                 告警记录
                 <div class="title-select">
                     <div class="select-btn flex-center">
-                        <div class="btn-text" @click="goLayout()"><a style="color: #01f0ff">更多</a></div>
-                        <img src="@/assets/images/largeScreen/electric/title-point.png" alt="" class="btn-point" />
+                        <div class="btn-text" @click="goLayout(3)"><a style="color: #01f0ff">更多</a></div>
+<!--                        <img src="@/assets/images/largeScreen/electric/title-point.png" alt="" class="btn-point" />-->
                     </div>
                 </div>
             </div>
@@ -127,8 +127,8 @@
                 轻微问题
                 <div class="title-select">
                     <div class="select-btn flex-center">
-                        <div class="btn-text" @click="goLayout()"><a style="color: #01f0ff">更多</a></div>
-                        <img src="@/assets/images/largeScreen/electric/title-point.png" alt="" class="btn-point" />
+                        <div class="btn-text" @click="goLayout(2)"><a style="color: #01f0ff">更多</a></div>
+<!--                        <img src="@/assets/images/largeScreen/electric/title-point.png" alt="" class="btn-point" />-->
                     </div>
                 </div>
             </div>
@@ -162,7 +162,8 @@
             </div>
 
             <div class="electric-current">
-                <div ref="bar-chart" style="width: 100%; height: 100%"></div>
+                <div ref="bar-chart" style="width: 100%; height: 100%" v-if="this.rankSeriesData.length != 0"></div>
+                <el-empty :image="nullIcon" :image-size="100" v-if="this.rankSeriesData.length == 0"></el-empty>
             </div>
         </div>
     </div>
@@ -176,6 +177,7 @@ export default {
     name: 'Electric',
     data() {
         return {
+            timer: null,
             // 设备统计
             deviceOverview: {
                 duanluqi: '232', //智能断路器
@@ -223,7 +225,7 @@ export default {
             ],
             // 能耗用电统计
             powerAxisData: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'], //X轴
-            powerSeriesData: [5869, 4695, 4213, 4025, 3865, 2985, 2795, 2730, 2670, 2580, 2480, 2380], //数据
+            powerSeriesData: [820, 932, 901, 934, 1290, 1330, 1320, 932, 901, 1290, 1330,932 ], //数据
             //中间数据统计
             deviceStatus: {
                 online: 48,
@@ -282,26 +284,7 @@ export default {
             ],
             // 能耗排行
             rankSeriesData: [
-                {
-                    value: 2564,
-                    name: '商业配电',
-                },
-                {
-                    value: 1220,
-                    name: '医院配电',
-                },
-                {
-                    value: 7892,
-                    name: '良信园区',
-                },
-                {
-                    value: 2489,
-                    name: '夏力智测',
-                },
-                {
-                    value: 1000,
-                    name: '昀衡测试',
-                },
+
             ], //数据
             colorList: [
                 //用rgba颜色 设置色板，浅色为亮色
@@ -325,13 +308,45 @@ export default {
         };
     },
     created() {
-        //设备数量
-        this.getDeviceData();
-        this.getDeviceStatus();
-        this.getDlqAlertLog();
-        this.getMinorIssues();
+        // 立即执行一次
+        this.executeMethods();
+        //
+        // // 设置定时器，每10秒执行一次
+        // this.timer = setInterval(() => {
+        //     this.executeMethods();
+        // }, 10000);
+    },
+    activated() {
+        // 组件激活时（页面可见时）启动定时器
+        this.timer = setInterval(() => {
+            this.executeMethods();
+        }, 240000);
+    },
+    deactivated() {
+        // 组件失活时（页面不可见时）清除定时器
+        if (this.timer) {
+            clearInterval(this.timer);
+            this.timer = null;
+        }
+    },
+    beforeDestroy() {
+        // 组件销毁时确保清除定时器
+        if (this.timer) {
+            clearInterval(this.timer);
+        }
     },
     methods: {
+        executeMethods() {
+            this.getDeviceData();
+            this.getDeviceStatus();
+            this.getDlqAlertLog();
+            this.getMinorIssues();
+            //本年能耗
+            this.getPowerSeries();
+        },
+        getPowerSeries() {
+
+        },
         getDeviceData() {
             getDeviceData().then((response) => {
                 this.deviceOverview = response.data;
@@ -383,8 +398,8 @@ export default {
                 width: width,
                 height: height,
             });
-            const option = this.getOption();
-            this.myChart.setOption(option);
+            // const option = this.getOption();
+            this.updateBarChart();
 
             // 监听窗口resize事件，让图表自适应
             window.addEventListener('resize', () => {
@@ -444,106 +459,111 @@ export default {
             echarts.graphic.registerShape('CubeRight', CubeRight);
             echarts.graphic.registerShape('CubeTop', CubeTop);
         },
-        getOption() {
-            return {
-                tooltip: {
-                    show: true, // 是否显示提示框
-                    trigger: 'axis',
-                },
-                grid: {
-                    left: '3%',
-                    right: '4%',
-                    bottom: '10%',
-                    top: '15%',
-                    containLabel: true,
-                },
-                xAxis: {
-                    type: 'category',
-                    data: this.powerAxisData,
-                    axisLine: { lineStyle: { color: '#ABCCDD' } },
-                    axisLabel: { color: '#A5C9DB', fontSize: 18 },
-                    axisTick: { show: false },
-                },
-                yAxis: {
-                    type: 'value',
-                    name: '电量（kw/h）',
-                    nameTextStyle: {
-                        color: '#A5C9DB',
-                        fontSize: 14,
-                        align: 'left',
-                        padding: [0, 0, 0, -30],
+        updateBarChart() {
+            this.myChart.setOption(
+                {
+                    tooltip: {
+                        show: true, // 是否显示提示框
+                        trigger: 'axis',
                     },
-                    axisLine: {
-                        show: false,
-                        lineStyle: { color: '#fff' },
+                    grid: {
+                        left: '3%',
+                        right: '4%',
+                        bottom: '10%',
+                        top: '15%',
+                        containLabel: true,
                     },
-                    min: 0,
-                    axisLabel: { color: '#fff', fontSize: 14 },
-                    splitLine: {
-                        lineStyle: {
-                            color: 'rgba(124, 148, 171, 0.6)',
-                            type: 'dashed',
+                    xAxis: {
+                        type: 'category',
+                        data: this.powerAxisData,
+                        axisLine: { lineStyle: { color: '#ABCCDD' } },
+                        axisLabel: { color: '#A5C9DB', fontSize: 18 },
+                        axisTick: { show: false },
+                    },
+                    yAxis: {
+                        type: 'value',
+                        name: '电量（kw/h）',
+                        nameTextStyle: {
+                            color: '#A5C9DB',
+                            fontSize: 14,
+                            align: 'left',
+                            padding: [0, 0, 0, -30],
+                        },
+                        axisLine: {
+                            show: false,
+                            lineStyle: { color: '#fff' },
+                        },
+                        min: 0,
+                        axisLabel: { color: '#fff', fontSize: 14 },
+                        splitLine: {
+                            lineStyle: {
+                                color: 'rgba(124, 148, 171, 0.6)',
+                                type: 'dashed',
+                            },
                         },
                     },
-                },
-                series: [
-                    {
-                        type: 'custom',
-                        renderItem: (params, api) => {
-                            const location = api.coord([api.value(0), api.value(1)]);
-                            return {
-                                type: 'group',
-                                children: [
-                                    {
-                                        type: 'CubeLeft',
-                                        shape: {
-                                            api,
-                                            xValue: api.value(0),
-                                            yValue: api.value(1),
-                                            x: location[0],
-                                            y: location[1],
-                                            xAxisPoint: api.coord([api.value(0), 0]),
+                    series: [
+                        {
+                            type: 'custom',
+                            renderItem: (params, api) => {
+                                const location = api.coord([api.value(0), api.value(1)]);
+                                return {
+                                    type: 'group',
+                                    children: [
+                                        {
+                                            type: 'CubeLeft',
+                                            shape: {
+                                                api,
+                                                xValue: api.value(0),
+                                                yValue: api.value(1),
+                                                x: location[0],
+                                                y: location[1],
+                                                xAxisPoint: api.coord([api.value(0), 0]),
+                                            },
+                                            style: {
+                                                fill: '#5cc7e48a',
+                                            },
                                         },
-                                        style: {
-                                            fill: '#5cc7e48a',
+                                        {
+                                            type: 'CubeRight',
+                                            shape: {
+                                                api,
+                                                xValue: api.value(0),
+                                                yValue: api.value(1),
+                                                x: location[0],
+                                                y: location[1],
+                                                xAxisPoint: api.coord([api.value(0), 0]),
+                                            },
+                                            style: {
+                                                fill: '#5cc7e48a',
+                                            },
                                         },
-                                    },
-                                    {
-                                        type: 'CubeRight',
-                                        shape: {
-                                            api,
-                                            xValue: api.value(0),
-                                            yValue: api.value(1),
-                                            x: location[0],
-                                            y: location[1],
-                                            xAxisPoint: api.coord([api.value(0), 0]),
+                                        {
+                                            type: 'CubeTop',
+                                            shape: {
+                                                api,
+                                                xValue: api.value(0),
+                                                yValue: api.value(1),
+                                                x: location[0],
+                                                y: location[1],
+                                                xAxisPoint: api.coord([api.value(0), 0]),
+                                            },
+                                            style: {
+                                                fill: '#5cc7e4',
+                                            },
                                         },
-                                        style: {
-                                            fill: '#5cc7e48a',
-                                        },
-                                    },
-                                    {
-                                        type: 'CubeTop',
-                                        shape: {
-                                            api,
-                                            xValue: api.value(0),
-                                            yValue: api.value(1),
-                                            x: location[0],
-                                            y: location[1],
-                                            xAxisPoint: api.coord([api.value(0), 0]),
-                                        },
-                                        style: {
-                                            fill: '#5cc7e4',
-                                        },
-                                    },
-                                ],
-                            };
+                                    ],
+                                };
+                            },
+                            data: this.powerSeriesData,
                         },
-                        data: this.powerSeriesData,
-                    },
-                ],
-            };
+                    ],
+                }
+            );
         },
+        // getOption() {
+        //     return ;
+        // },
         initBarChart() {
             this.barChart = this.$echarts.init(this.$refs['bar-chart']);
             let echartData = this.rankSeriesData;
@@ -695,8 +715,21 @@ export default {
 
             this.barChart.setOption(option);
         },
+
+        findDevice(productId) {
+            this.$router.push({
+                path: '/iotdev/iot/device',
+                query: {
+                    t: Date.now(),
+                    productId: productId,
+                },
+            });
+        },
         goLayout(type) {
-            this.$router.push('/iotdev/ruleengine/alertLog');
+            this.$router.push({
+                path: '/iotdev/ruleengine/alertLog',
+                // query: { type: type }
+            });
         },
         resize() {
             // this.barChart = this.$echarts.init(this.$refs['bar-chart']);

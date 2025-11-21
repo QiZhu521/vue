@@ -623,6 +623,7 @@
   "iot.group.index.637432-25": "新增成功",
   "iot.group.index.637432-26": "是否确认删除设备分组编号为{0}的数据项？",
   "iot.group.index.637432-27": "删除成功",
+  "iot.group.index.637432-28": "是否网关",
   "iot.group.device-list.849593-0": "选择设备",
   "iot.group.device-list.849593-1": "设备名称",
   "iot.group.device-list.849593-2": "请输入设备名称",

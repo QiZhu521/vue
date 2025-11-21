@@ -8,7 +8,7 @@
 
         <div class="right-menu">
             <template v-if="device !== 'mobile'">
-                <langSelect id="lang-select" class="right-menu-item hover-effect" />
+<!--                <langSelect id="lang-select" class="right-menu-item hover-effect" />-->
                 <search id="header-search" class="right-menu-item" />
                 <screenfull id="screenfull" class="right-menu-item hover-effect" />
                 <el-tooltip :content="$t('navbar.layoutSize')" effect="dark" placement="bottom">

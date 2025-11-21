@@ -3,7 +3,7 @@
         <div class="light-box">
             <div class="box-title">设备数量</div>
             <div class="light-device flex-center">
-                <div class="device-card flex-center">
+                <div class="device-card flex-center" @click="findDevice(deviceData.fangbaoProductId)">
                     <img src="../../assets/images/largeScreen/light/device-icon01.png" alt="" class="device-icon" />
                     <div class="device-info">
                         <div class="device-title">智能防爆灯</div>
@@ -13,7 +13,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="device-card flex-center">
+                <div class="device-card flex-center"  @click="findDevice(deviceData.shusanProductId)">
                     <img src="../../assets/images/largeScreen/light/device-icon02.png" alt="" class="device-icon" />
                     <div class="device-info">
                         <div class="device-title">智能路灯</div>
@@ -23,7 +23,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="device-card flex-center">
+                <div class="device-card flex-center" @click="findDevice(deviceData.unFangbaoProductId)">
                     <img src="../../assets/images/largeScreen/light/device-icon03.png" alt="" class="device-icon" />
                     <div class="device-info">
                         <div class="device-title">智能非防爆灯</div>
@@ -33,7 +33,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="device-card flex-center">
+                <div class="device-card flex-center" @click="findDevice(deviceData.qixiangProductId)">
                     <img src="../../assets/images/largeScreen/light/device-icon04.png" alt="" class="device-icon" />
                     <div class="device-info">
                         <div class="device-title">智能气象仪</div>
@@ -204,6 +204,7 @@ export default {
     name: 'Lighting',
     data() {
         return {
+            timer: null,
             allLights: '',
             // 设备数据
             deviceData: {
@@ -507,22 +508,61 @@ export default {
         };
     },
     created() {
-        //设备数量
-        this.getDeviceData();
-        //设备亮灯率
-        this.getDeviceRate();
-        //区域设备
-        this.getAreaData();
-        //设备在线率
-        this.getOnlineRate();
-        //照明异常预警
-        this.getAlertLog();
-        //当月用电统计
-        this.getCurrentMonthElectricityStatistics();
-        //本年能耗
-        this.getPowerSeries();
+        // 立即执行一次
+        this.executeMethods();
+        //
+        // // 设置定时器，每10秒执行一次
+        // this.timer = setInterval(() => {
+        //     this.executeMethods();
+        // }, 10000);
+
+    },
+    activated() {
+        // 组件激活时（页面可见时）启动定时器
+        this.timer = setInterval(() => {
+            this.executeMethods();
+        }, 10000);
+    },
+    deactivated() {
+        // 组件失活时（页面不可见时）清除定时器
+        if (this.timer) {
+            clearInterval(this.timer);
+            this.timer = null;
+        }
+    },
+    beforeDestroy() {
+        // 组件销毁时确保清除定时器
+        if (this.timer) {
+            clearInterval(this.timer);
+        }
     },
     methods: {
+
+        findDevice(productId) {
+            this.$router.push({
+                path: '/iotdev/iot/device',
+                query: {
+                    t: Date.now(),
+                    productId: productId,
+                },
+            });
+        },
+        executeMethods(){
+            //设备数量
+            this.getDeviceData();
+            //设备亮灯率
+            this.getDeviceRate();
+            //区域设备
+            this.getAreaData();
+            //设备在线率
+            this.getOnlineRate();
+            //照明异常预警
+            this.getAlertLog();
+            //当月用电统计
+            this.getCurrentMonthElectricityStatistics();
+            //本年能耗
+            this.getPowerSeries();
+        },
         getCurrentMonthElectricityStatistics() {
             // 1. 获取灯光数据
             getAllLight()
@@ -537,21 +577,22 @@ export default {
                     if (statsResponse && statsResponse.data) {
                         this.powerAxisData = statsResponse.data.xAxis || [];
                         this.powerSeriesData = statsResponse.data.data || [];
-                        // 4. 强制更新图表（Vue响应式可能不会立即更新）
-                        this.$nextTick(() => {
-                            if (this.lineChart) {
-                                this.lineChart.setOption({
-                                    xAxis: {
-                                        data: this.powerAxisData,
-                                    },
-                                    series: [
-                                        {
-                                            data: this.powerSeriesData,
-                                        },
-                                    ],
-                                });
-                            }
-                        });
+                        this.updateChart();
+                        // // 4. 强制更新图表（Vue响应式可能不会立即更新）
+                        // this.$nextTick(() => {
+                        //     if (this.lineChart) {
+                        //         this.lineChart.setOption({
+                        //             xAxis: {
+                        //                 data: this.powerAxisData,
+                        //             },
+                        //             series: [
+                        //                 {
+                        //                     data: this.powerSeriesData,
+                        //                 },
+                        //             ],
+                        //         });
+                        //     }
+                        // });
                     }
                     console.log('Statistics response:', statsResponse);
                 })
@@ -617,39 +658,40 @@ export default {
                     console.log('this.fengData : ', this.fengData);
                     console.log('this.pingData : ', this.pingData);
                     console.log('this.guData : ', this.guData);
+                    this.updateBarChart();
                     // 4. 强制更新图表（Vue响应式可能不会立即更新）
-                    this.$nextTick(() => {
-                        if (this.barChart) {
-                            this.barChart.setOption({
-                                xAxis: {
-                                    data: this.realAxisData,
-                                },
-                                series: [
-                                    {
-                                        data: this.realSeriesData,
-                                    },
-                                    {
-                                        data: this.realSeriesData,
-                                    },
-                                    {
-                                        data: this.realSeriesData,
-                                    },
-                                    {
-                                        data: this.jianData,
-                                    },
-                                    {
-                                        data: this.fengData,
-                                    },
-                                    {
-                                        data: this.pingData,
-                                    },
-                                    {
-                                        data: this.guData,
-                                    },
-                                ],
-                            });
-                        }
-                    });
+                    // this.$nextTick(() => {
+                    //     if (this.barChart) {
+                    //         this.barChart.setOption({
+                    //             xAxis: {
+                    //                 data: this.realAxisData,
+                    //             },
+                    //             series: [
+                    //                 {
+                    //                     data: this.realSeriesData,
+                    //                 },
+                    //                 {
+                    //                     data: this.realSeriesData,
+                    //                 },
+                    //                 {
+                    //                     data: this.realSeriesData,
+                    //                 },
+                    //                 {
+                    //                     data: this.jianData,
+                    //                 },
+                    //                 {
+                    //                     data: this.fengData,
+                    //                 },
+                    //                 {
+                    //                     data: this.pingData,
+                    //                 },
+                    //                 {
+                    //                     data: this.guData,
+                    //                 },
+                    //             ],
+                    //         });
+                    //     }
+                    // });
                 })
                 .catch((error) => {
                     console.error('API Error:', error);

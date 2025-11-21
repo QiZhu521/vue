@@ -47,7 +47,7 @@
         <div class="fire-box fire-right">
             <div class="fire-main">
                 <div class="fire-card device-show flex-center">
-                    <div class="device-box">
+                    <div class="device-box" @click="findDevice('智慧消防')">
                         <div class="device-value">{{ deviceData.sum }}</div>
                         <img src="@/assets/images/largeScreen/lightBoard/device-bg01.png" alt="" class="device-bg" />
                         <div class="device-title">设备总数</div>
@@ -119,6 +119,7 @@
 <script>
 import * as echarts from 'echarts';
 import nullIcon from '@/assets/icon/null.png';
+import {getOnlineData} from '@/api/iot/dashBoard';
 export default {
     name: 'FireBoard',
     data() {
@@ -210,7 +211,7 @@ export default {
             // 中间卡片饼图 - 设备分布 饼图中间的数据
             overviewTitle: '设备分布',
             overviewSum: '100%',
-            // 中间卡片折线图 - 每日工单量 AxisData为横坐标数组，data为数据
+            // 中间卡片折线图 - 每月工单量 AxisData为横坐标数组，data为数据
             orderChart: null,
             orderAxisData: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
             orderData: [1100, 1200, 800, 900, 1000, 400, 500, 1200, 1150, 800, 1026, 1300],
@@ -218,6 +219,21 @@ export default {
     },
     created() {},
     methods: {
+        getOnlineData() {
+            getOnlineData("智慧消防").then((response) => {
+                this.onlineData = response.data;
+
+            });
+        },
+        findDevice(categoryName) {
+            this.$router.push({
+                path: '/iotdev/iot/device',
+                query: {
+                    t: Date.now(),
+                    categoryName: categoryName,
+                },
+            });
+        },
         resize() {
             this.powerChart = this.$echarts.init(this.$refs['power-chart']);
             this.powerChart.resize();
@@ -446,13 +462,13 @@ export default {
                         type: 'scroll',
                         orient: 'vertical',
                         height: '80%',
-                        right: '32%',
+                        right: '22%',
                         top: 'center',
                         //icon: "circle", //设置为圆，删除则为矩形
                         itemWidth: 15,
                         itemHeight: 15,
                         itemGap: 25,
-                        data: this.overviewData.slice(0, 3),
+                        data: this.overviewData,
                         formatter: function (name) {
                             let obj = that.overviewData.find((i) => {
                                 return i.name == name;
@@ -477,42 +493,30 @@ export default {
                                 },
                             },
                         },
-                    },
-                    {
-                        type: 'scroll',
-                        orient: 'vertical',
-                        height: '80%',
-                        right: '5%',
-                        top: 'center',
-                        //icon: "circle", //设置为圆，删除则为矩形
-                        itemWidth: 15,
-                        itemHeight: 15,
-                        itemGap: 20,
-                        data: this.overviewData.slice(3, 10),
-                        formatter: function (name) {
-                            let obj = that.overviewData.find((i) => {
-                                return i.name == name;
-                            });
-                            return '{name|' + name + '}{value|' + obj.value + '个}';
+                        // 新增翻页箭头样式配置
+                        pageIconStyle: {
+                            // 激活状态下的箭头颜色
+                            color: '#FFFFFF',
+                            // 激活状态下的边框颜色
+                            borderColor: '#FFFFFF',
+                            // 激活状态下的边框宽度
+                            borderWidth: 1,
+                            // 激活状态下的背景色
+                            backgroundColor: 'rgba(255,255,255,0.1)'
                         },
-                        textStyle: {
-                            rich: {
-                                name: {
-                                    fontSize: 12,
-                                    fontWeight: 400,
-                                    padding: [0, 10, 0, 0],
-                                    color: 'rgba(255,255, 255, 0.85)',
-                                    fontFamily: 'Source Han Sans CN-Regular',
-                                },
-                                value: {
-                                    fontSize: 12,
-                                    fontWeight: 500,
-                                    align: 'right',
-                                    color: 'rgba(255,255, 255, 0.65)',
-                                    fontFamily: 'Source Han Sans CN-Regular',
-                                },
-                            },
+                        pageIconInactiveStyle: {
+                            // 非激活状态下的箭头颜色
+                            color: 'rgba(255,255,255,0.8)',
+                            // 非激活状态下的边框颜色
+                            borderColor: 'rgba(255,255,255,0.3)',
+                            // 非激活状态下的边框宽度
+                            borderWidth: 1,
+                            // 非激活状态下的背景色
+                            backgroundColor: 'rgba(255,255,255,0.05)'
                         },
+                        // 翻页箭头颜色（旧版兼容）
+                        pageIconColor: '#FFFFFF',
+                        pageIconInactiveColor: 'rgba(255,255,255,0.5)',
                     },
                 ],
                 series: [
@@ -590,7 +594,7 @@ export default {
                         fontSize: 14,
                         color: '#fff',
                     },
-                    data: ['每日工单量'],
+                    data: ['每月工单量'],
                     selectedMode: false,
                 },
                 grid: {
@@ -655,7 +659,7 @@ export default {
                 },
                 series: [
                     {
-                        name: '每日工单量',
+                        name: '每月工单量',
                         type: 'line',
                         showSymbol: false,
                         smooth: true,

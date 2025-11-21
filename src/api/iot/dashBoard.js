@@ -132,3 +132,47 @@ export function getUnderlineData(query) {
     })
 }
 
+// 照明看板 每日告警数
+export function getDailyAlertCount(query) {
+    return request({
+        url: '/dashBoard/getDailyAlertCount',
+        method: 'get',
+    })
+}
+
+// 照明看板 今日告警信息
+export function getTodayAlert(query) {
+    return request({
+        url: '/dashBoard/getTodayAlert',
+        method: 'get',
+    })
+}
+// 配电看板 今日告警信息
+export function getElectricTodayAlert(query) {
+    return request({
+        url: '/dashBoard/getElectricTodayAlert',
+        method: 'get',
+    })
+}
+
+// 配电看板 每日告警数
+export function getElectricDailyAlertCount(query) {
+    return request({
+        url: '/dashBoard/getElectricDailyAlertCount',
+        method: 'get',
+    })
+}
+// 配电看板 设备数量
+export function getElectricDeviceData(query) {
+    return request({
+        url: '/dashBoard/getElectricDeviceData',
+        method: 'get',
+    })
+}
+//每日在线率
+export function getOnlineData(query) {
+    return request({
+        url: '/dashBoard/getOnlineData/'+query,
+        method: 'get',
+    })
+}

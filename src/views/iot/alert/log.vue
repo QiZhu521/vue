@@ -149,7 +149,7 @@ export default {
             },
             // 表单参数
             form: {},
-            daterange: null,
+            daterange: [],
             // 表单校验
             rules: {
                 remark: [
@@ -179,12 +179,25 @@ export default {
         };
     },
     created() {
-        this.getList();
+        this.checkParamsAndExecute();
     },
     mounted() {
-        this.initbarEquipments();
+        // this.initbarEquipments();
+        this.getList();
     },
     methods: {
+        // checkParamsAndExecute() {
+        //     const type = this.$route.query.type || this.$route.params.type;
+        //     setTimeout(() => {
+        //         if (type == 3) {
+        //             this.queryParams.alertLevel=3
+        //         }else if (type == 2){
+        //             this.queryParams.alertLevel=2
+        //         }
+        //         this.getList();
+        //     }, 1000);
+        //
+        // },
         dateTypeChange() {
             this.daterange = [];
         },
@@ -355,6 +368,7 @@ export default {
         /** 重置按钮操作 */
         resetQuery() {
             this.resetForm('queryForm');
+            this.queryParams.alertLevel=null
             this.handleQuery();
         },
         // 多选框选中数据

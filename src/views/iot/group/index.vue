@@ -73,6 +73,15 @@
                         <el-input v-model="form.groupOrder" type="number"
                             :placeholder="$t('iot.group.index.637432-15')" />
                     </el-form-item>
+                    <el-form-item :label="$t('iot.group.index.637432-28')" prop="isGateway">
+                        <el-switch
+                            v-model="form.isGateway"
+                            :active-value="1"
+                            :inactive-value="0"
+                            active-color="#13ce66"
+                            inactive-color="#ff4949">
+                        </el-switch>
+                    </el-form-item>
                     <el-form-item :label="$t('iot.group.index.637432-9')" prop="remark">
                         <el-input v-model="form.remark" type="textarea"
                             :placeholder="$t('iot.group.index.637432-16')" />
@@ -200,6 +209,7 @@ export default {
                 groupId: null,
                 groupName: null,
                 groupOrder: null,
+                isGateway: 0,
                 userId: null,
                 userName: null,
                 delFlag: null,

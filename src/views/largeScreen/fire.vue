@@ -49,11 +49,11 @@
 
                     <div class="device-value flex-center">
                         <div class="value-label">在线</div>
-                        <div class="value-num on">{{ statusData.online }}</div>
+                        <div class="value-num underline">{{ statusData.online }}</div>
                     </div>
                     <div class="device-value flex-center">
                         <div class="value-label">离线</div>
-                        <div class="value-num underline">{{ statusData.underline }}</div>
+                        <div class="value-num on">{{ statusData.underline }}</div>
                     </div>
                     <div class="device-value flex-center"></div>
                 </div>
