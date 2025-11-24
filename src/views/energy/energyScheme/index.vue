@@ -45,8 +45,8 @@
                 <!-- <el-table-column label="费率类型" align="center" prop="rateType" /> -->
                  <el-table-column label="类型" align="center" prop="chargeType" >
                      <template slot-scope="scope">
-                        <span v-if="scope.row.chargeType === '2'">计量</span>
-                        <span v-if="scope.row.chargeType === '1'">计时</span>
+                        <span v-if="scope.row.chargeType === '2'">计时</span>
+                        <span v-if="scope.row.chargeType === '1'">计量</span>
                     </template>
                 </el-table-column>
                 <!-- <el-table-column label="状态" align="center" prop="status" /> -->
@@ -505,6 +505,7 @@ export default {
                         return;
                     }
                     // this.form.chargeType = this.form.chargeTypeList.join(',');
+                    this.form.type=2;
                     if (this.form.id != null) {
                         updateScheme(this.form).then(response => {
                             this.$modal.msgSuccess("修改成功");

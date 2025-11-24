@@ -65,9 +65,17 @@
                                         <template slot="prepend">Version</template>
                                     </el-input>
                                 </el-form-item>
+                                <el-form-item :label="$t('device.device-edit.148398-82')" prop="energyType">
+                                    <el-select v-model="form.energyType"
+                                              clearable size="small"
+                                               style="width: 100%" >
+                                        <el-option v-for="dict in this.energyList" :key="dict.value"
+                                                   :label="dict.label" :value="Number(dict.value)" />
+                                    </el-select>
+                                </el-form-item>
                                 <el-form-item :label="$t('device.device-edit.148398-15')" prop="isShadow">
                                     <el-switch v-model="form.isShadow" active-text="" inactive-text="" :active-value="1"
-                                        :inactive-value="0" :disabled="form.deviceType === 3"></el-switch>
+                                               :inactive-value="0" :disabled="form.deviceType === 3"></el-switch>
                                 </el-form-item>
 
                                 <el-form-item v-if="form.deviceType != 4" :label="$t('device.device-edit.148398-16')"
@@ -462,6 +470,7 @@ export default {
     },
     data() {
         return {
+            energyList:[{label:"全量",value:1},{label:"增量",value:2}],
             // 二维码内容
             qrText: 'yanfan',
             // 打开设备配置对话框
@@ -490,6 +499,7 @@ export default {
                 serialNumber: '',
                 deviceType: 1,
                 isSimulate: 0,
+                energyType: 1,
             },
             //mqtt参数查看
             listQuery: {
@@ -996,6 +1006,7 @@ export default {
                 updateTime: null,
                 remark: null,
                 locationWay: 1,
+                energyType:1,
                 clientId: 0,
             };
             this.deviceStatus = 0;
