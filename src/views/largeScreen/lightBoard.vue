@@ -307,7 +307,7 @@ export default {
                     this.allLights = lightResponse.data.join(',');
 
                     // 2. 发起统计请求并处理返回数据
-                    return getCurrentMonthElectricityStatistics('month', '电', this.allLights);
+                    return getCurrentMonthElectricityStatistics('month', '电', this.allLights,0);
                 })
                 .then((statsResponse) => {
                     // 3. 解析并存储统计结果

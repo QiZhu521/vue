@@ -206,6 +206,7 @@ export default {
         return {
             timer: null,
             allLights: '',
+            allLightList:[],
             // 设备数据
             deviceData: {
                 fangbao: '232', //防爆灯
@@ -568,9 +569,10 @@ export default {
             getAllLight()
                 .then((lightResponse) => {
                     this.allLights = lightResponse.data.join(',');
+                    this.allLightList = lightResponse.data;
 
                     // 2. 发起统计请求并处理返回数据
-                    return getCurrentMonthElectricityStatistics('month', '电', this.allLights);
+                    return getCurrentMonthElectricityStatistics('month', '电', this.allLights,0);
                 })
                 .then((statsResponse) => {
                     // 3. 解析并存储统计结果
@@ -610,7 +612,7 @@ export default {
                     this.allLights = lightResponse.data.join(',');
 
                     // 2. 发起统计请求并处理返回数据
-                    return getCurrentMonthElectricityStatistics('year', '电', this.allLights);
+                    return getCurrentMonthElectricityStatistics('year', '电', this.allLights,0);
                 })
                 .then((statsResponse) => {
                     // 3. 解析并存储统计结果
@@ -625,6 +627,7 @@ export default {
                             end: year + '-12-31',
                             energyType: 7,
                             energyTypeList: null,
+                            serialNumberList:this.allLightList,
                             typeList: [1, 2, 3, 4],
                         };
                         return energyCostStatisticsTimeWindowsByType(param);

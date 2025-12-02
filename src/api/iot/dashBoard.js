@@ -66,10 +66,17 @@ export function getAllLight(query) {
         method: 'get',
     })
 }
-
-export function getCurrentMonthElectricityStatistics(timeType,energyType, allLights) {
+// 查询所有配电设备
+export function getAllElectric(query) {
     return request({
-        url: "/energyIndex/currentMonthElectricityStatistics/"+timeType+"/"+energyType+"/"+allLights,
+        url: '/dashBoard/getAllElectric',
+        method: 'get',
+    })
+}
+
+export function getCurrentMonthElectricityStatistics(timeType,energyType, allLights,currentYear) {
+    return request({
+        url: "/energyIndex/currentMonthElectricityStatistics/"+timeType+"/"+energyType+"/"+allLights+"/"+currentYear,
         method: "get"
     });
 }

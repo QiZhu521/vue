@@ -1,5 +1,6 @@
 <template>
-    <div class="large-screen layout">
+    <div class="large-screen layout"
+         :style="{ backgroundImage: `url(${currentBgImage})` ,backgroundRepeat: 'no-repeat',backgroundSize: '100% 100%', backgroundPosition: '100% 100%'}">
         <div class="layout-header">
             <div class="layout-top flex-between">
                 <div class="layout-left flex-center">
@@ -86,32 +87,52 @@ export default {
             active: null,
             layoutTime: '',
             setInter: null,
-            companyName: '宝临防爆C15云盾智能系统',
+            companyName: '宝临防爆CIS云盾智能系统',
             title: '宝临防爆CIS云盾智能系统',
+            currentBgImage: require('../../assets/images/largeScreen/lay.png')
         };
     },
     watch: {
         active() {
             if (this.active == 1) {
+                console.log("*******************************")
                 this.title = '智慧照明';
+                this.currentBgImage= require('../../assets/images/largeScreen/light.png');
             } else if (this.active == 2) {
                 this.title = '智慧安防';
+                this.currentBgImage= require('../../assets/images/largeScreen/security.png');
             } else if (this.active == 3) {
                 this.title = '智慧配电';
+                this.currentBgImage= require('../../assets/images/largeScreen/electric.png');
             } else if (this.active == 4) {
                 this.title = '智慧消防';
+                this.currentBgImage= require('../../assets/images/largeScreen/fire.png');
             } else if (this.active == 5) {
                 this.title = '智慧照明数据看板';
+                this.currentBgImage= null;
             } else if (this.active == 6) {
                 this.title = '智慧配电数据看板';
+                this.currentBgImage= null;
             } else if (this.active == 7) {
                 this.title = '智慧消防数据看板';
+                this.currentBgImage= null;
             } else if (this.active == 8) {
                 this.title = '智慧安防数据看板';
+                this.currentBgImage= null;
             } else {
                 this.title = '宝临防爆CIS云盾智能系统';
             }
         },
+    },
+    computed: {
+        // backgroundStyle() {
+        //     return {
+        //         backgroundImage: `url(${this.currentBgImage})`,
+        //         backgroundRepeat: 'no-repeat',
+        //         backgroundSize: '100% 100%',
+        //         backgroundPosition: '100% 100%'
+        //     }
+        // }
     },
     methods: {
         changeLayout(index) {
@@ -180,13 +201,13 @@ export default {
 };
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 #app .large-screen.layout {
     width: 100vw;
     height: 100vh;
     position: relative;
     //background: url('../../assets/images/largeScreen/layout-bg.png') no-repeat 100% 100% / 100% 100%;
-     background: url('../../assets/images/largeScreen/lay.png') no-repeat 100% 100% / 100% 100%;
+    // background: url('../../assets/images/largeScreen/lay.png') no-repeat 100% 100% / 100% 100%;
     &:has(.layout-board) {
         background: #152950;
     }

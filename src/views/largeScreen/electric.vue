@@ -73,8 +73,9 @@
                 能耗用量统计
                 <div class="title-select">
                     <div class="select-btn flex-center">
-                        <div class="btn-text">2025</div>
-                        <img src="@/assets/images/largeScreen/electric/title-point.png" alt="" class="btn-point" />
+                        <img v-if="this.index != 0" src="@/assets/images/largeScreen/electric/title-point.png" alt="" class="btn-point2" @click="lastYear()"/>
+                        <div class="btn-text">{{this.currentYear}}</div>
+                        <img  v-if="this.index != 4" src="@/assets/images/largeScreen/electric/title-point.png" alt="" class="btn-point" @click="nextYear()"/>
                     </div>
                 </div>
             </div>
@@ -171,12 +172,16 @@
 
 <script>
 import * as echarts from 'echarts';
-import { getDeviceData, getDeviceStatus, getDlqAlertLog, getMinorIssues } from '@/api/iot/dashBoard';
+import { getDeviceData, getDeviceStatus, getDlqAlertLog, getMinorIssues, getAllElectric ,getCurrentMonthElectricityStatistics} from '@/api/iot/dashBoard';
+import { energyCostStatisticsTimeWindowsByType } from '@/views/energy/api/energy/energyStatistics';
 import nullIcon from '@/assets/icon/null.png';
 export default {
     name: 'Electric',
     data() {
         return {
+            index:0,
+            dateList:[],
+            currentYear:0,
             timer: null,
             // 设备统计
             deviceOverview: {
@@ -185,6 +190,13 @@ export default {
                 feifangbaogui: '232', //非防爆配电柜
                 bianyaqi: '232', //变压器
             },
+            allElectricList:[],
+            realAxisData: ['1月', '3月', '5月', '7月', '9月', '11月', '12月'], //X轴
+            realSeriesData: [820, 932, 901, 934, 1290, 1330, 1320],
+            jianData: [],
+            fengData: [],
+            pingData: [],
+            guData: [],
             //设备状态
             deviceData: [
                 {
@@ -315,6 +327,7 @@ export default {
         // this.timer = setInterval(() => {
         //     this.executeMethods();
         // }, 10000);
+        this.getYear();
     },
     activated() {
         // 组件激活时（页面可见时）启动定时器
@@ -336,6 +349,20 @@ export default {
         }
     },
     methods: {
+        getYear() {
+            this.currentYear = new Date().getFullYear()
+
+        },
+        nextYear() {
+            this.currentYear = this.currentYear-1;
+            this.index=  this.index+1;
+            this.getPowerSeries();
+        },
+        lastYear() {
+            this.currentYear = this.currentYear+1;
+            this.index=  this.index-1;
+            this.getPowerSeries();
+        },
         executeMethods() {
             this.getDeviceData();
             this.getDeviceStatus();
@@ -344,8 +371,138 @@ export default {
             //本年能耗
             this.getPowerSeries();
         },
+        energyData(data, timeType) {
+            let completeData = [];
+
+            if (timeType === 'hour') {
+                // 确保有24小时的数据
+                for (let i = 0; i < 24; i++) {
+                    const hourData = data.find((item) => {
+                        const date = new Date(item.time);
+                        return date.getHours() === i;
+                    });
+
+                    if (hourData === undefined) {
+                        completeData.push(0);
+                    } else {
+                        console.log(hourData, 'hourData');
+                        // 处理不同的数据结构
+                        const amount = hourData.totalAmount;
+                        console.log(amount, 'amount');
+                        if (typeof amount === 'object' && amount !== null && 'parsedValue' in amount) {
+                            completeData.push(amount.parsedValue || 0);
+                        } else {
+                            completeData.push(amount || 0);
+                        }
+                    }
+                }
+            } else if (timeType === 'day') {
+                // 确保有31天的数据
+                for (let i = 1; i <= 31; i++) {
+                    const dayData = data.find((item) => {
+                        const date = new Date(item.time);
+                        return date.getDate() === i;
+                    });
+
+                    if (dayData === undefined) {
+                        completeData.push(0);
+                    } else {
+                        // 处理不同的数据结构
+                        const amount = dayData.totalAmount;
+                        if (typeof amount === 'object' && amount !== null && 'parsedValue' in amount) {
+                            completeData.push(amount.parsedValue || 0);
+                        } else {
+                            completeData.push(amount || 0);
+                        }
+                    }
+                }
+            } else if (timeType === 'month') {
+                // 创建一个月份到数据的映射
+                const monthMap = {};
+                data.forEach((item) => {
+                    const month = new Date(item.time).getMonth();
+                    const amount = item.totalAmount;
+
+                    if (typeof amount === 'object' && amount !== null && 'parsedValue' in amount) {
+                        monthMap[month] = amount.parsedValue || 0;
+                    } else {
+                        monthMap[month] = amount || 0;
+                    }
+                });
+
+                // 确保有12个月的数据
+                for (let i = 0; i < 12; i++) {
+                    completeData.push(monthMap[i] || 0);
+                }
+            }
+
+            return completeData;
+        },
         getPowerSeries() {
 
+            // 1. 获取灯光数据
+            getAllElectric()
+                .then((electricResponse) => {
+                    this.allElectric = electricResponse.data.join(',');
+                    this.allElectricList = electricResponse.data;
+                    // 2. 发起统计请求并处理返回数据
+                    return getCurrentMonthElectricityStatistics('year', '电', this.allElectric,this.currentYear);
+                })
+                .then((statsResponse) => {
+                    // 3. 解析并存储统计结果
+                    if (statsResponse && statsResponse.data) {
+                        this.realAxisData = statsResponse.data.xAxis || [];
+                        this.realSeriesData = statsResponse.data.data || [];
+                        const year = this.currentYear;
+                        const param = {
+                            dateType: 'month',
+                            begin: year + '-01-01',
+                            end: year + '-12-31',
+                            energyType: 7,
+                            energyTypeList: null,
+                            serialNumberList:this.allElectricList,
+                            typeList: [1, 2, 3, 4],
+                        };
+                        return energyCostStatisticsTimeWindowsByType(param);
+                    }
+                })
+                .then((powerResponse) => {
+                    const keys = Object.keys(powerResponse.data);
+                    console.log('powerResponse keys :', keys);
+
+                    keys.forEach((key, index) => {
+                        const data = powerResponse.data[key];
+                        const value = this.energyData(data, 'month');
+                        if (index === 0) {
+                            // 折线图y轴数据
+                            this.pingData = value;
+                        } else if (index === 1) {
+                            // 折线图y轴数据
+                            this.guData = value;
+                        } else if (index === 2) {
+                            // 折线图y轴数据
+                            this.fengData = value;
+                        } else if (index === 3) {
+                            // 折线图y轴数据
+                            this.jianData = value;
+                        }
+                    });
+
+                    console.log('this.realAxisData : ', this.realAxisData);
+                    console.log('this.realSeriesData : ', this.realSeriesData);
+                    console.log('this.jianData : ', this.jianData);
+                    console.log('this.fengData : ', this.fengData);
+                    console.log('this.pingData : ', this.pingData);
+                    console.log('this.guData : ', this.guData);
+                    this.updateLineChart();
+
+                })
+                .catch((error) => {
+                    console.error('API Error:', error);
+                    // 4. 错误时重置数据
+                    this.realAxisData = [];
+                    this.realSeriesData = [];
+                });
         },
         getDeviceData() {
             getDeviceData().then((response) => {
@@ -389,178 +546,424 @@ export default {
             return `background: ${color.dark};`;
         },
         initLineChart() {
-            // 注册自定义图形
-            this.registerCustomShapes();
-            const container = this.$refs.echartsRef;
-            const width = container.offsetWidth;
-            const height = container.offsetHeight;
-            this.myChart = echarts.init(container, null, {
-                width: width,
-                height: height,
-            });
-            // const option = this.getOption();
-            this.updateBarChart();
-
-            // 监听窗口resize事件，让图表自适应
-            window.addEventListener('resize', () => {
-                if (this.myChart) {
-                    this.myChart.resize();
-                }
-            });
+            this.myChart = this.$echarts.init(this.$refs['echartsRef']);
+            this.updateLineChart();
         },
-        registerCustomShapes() {
-            // 绘制左侧面
-            const CubeLeft = echarts.graphic.extendShape({
-                shape: {
-                    x: 0,
-                    y: 0,
+        updateLineChart() {
+            this.myChart.setOption({
+                color: ['rgba(32, 100, 175,0.5)', '#F19F09', '#F4DF58'],
+                tooltip: {
+                    show: true, // 是否显示提示框
+                    trigger: 'axis',
                 },
-                buildPath: (ctx, shape) => {
-                    const xAxisPoint = shape.xAxisPoint;
-                    const c0 = [shape.x, shape.y];
-                    const c1 = [shape.x - this.offsetX, shape.y - this.offsetY];
-                    const c2 = [xAxisPoint[0] - this.offsetX, xAxisPoint[1] - this.offsetY];
-                    const c3 = [xAxisPoint[0], xAxisPoint[1]];
-                    ctx.moveTo(c0[0], c0[1]).lineTo(c1[0], c1[1]).lineTo(c2[0], c2[1]).lineTo(c3[0], c3[1]).closePath();
+                grid: {
+                    left: '40',
+                    right: '40',
+                    bottom: '30',
+                    top: '30',
                 },
-            }); // 绘制右侧面
-            const CubeRight = echarts.graphic.extendShape({
-                shape: {
-                    x: 0,
-                    y: 0,
+                legend: {
+                    show: false,
                 },
-                buildPath: (ctx, shape) => {
-                    const xAxisPoint = shape.xAxisPoint;
-                    const c1 = [shape.x, shape.y];
-                    const c2 = [xAxisPoint[0], xAxisPoint[1]];
-                    const c3 = [xAxisPoint[0] + this.offsetX, xAxisPoint[1] - this.offsetY];
-                    const c4 = [shape.x + this.offsetX, shape.y - this.offsetY];
-                    ctx.moveTo(c1[0], c1[1]).lineTo(c2[0], c2[1]).lineTo(c3[0], c3[1]).lineTo(c4[0], c4[1]).closePath();
-                },
-            });
-
-            // 绘制顶面
-            const CubeTop = echarts.graphic.extendShape({
-                shape: {
-                    x: 0,
-                    y: 0,
-                },
-                buildPath: (ctx, shape) => {
-                    const c1 = [shape.x, shape.y];
-                    const c2 = [shape.x + this.offsetX, shape.y - this.offsetY];
-                    const c3 = [shape.x, shape.y - this.offsetX];
-                    const c4 = [shape.x - this.offsetX, shape.y - this.offsetY];
-                    ctx.moveTo(c1[0], c1[1]).lineTo(c2[0], c2[1]).lineTo(c3[0], c3[1]).lineTo(c4[0], c4[1]).closePath();
-                },
-            });
-
-            // 注册三个面图形
-            echarts.graphic.registerShape('CubeLeft', CubeLeft);
-            echarts.graphic.registerShape('CubeRight', CubeRight);
-            echarts.graphic.registerShape('CubeTop', CubeTop);
-        },
-        updateBarChart() {
-            this.myChart.setOption(
-                {
-                    tooltip: {
-                        show: true, // 是否显示提示框
-                        trigger: 'axis',
+                tooltip: {
+                    confine: true,
+                    trigger: 'axis',
+                    axisPointer: {
+                        type: 'shadow',
                     },
-                    grid: {
-                        left: '3%',
-                        right: '4%',
-                        bottom: '10%',
-                        top: '15%',
-                        containLabel: true,
+                    textStyle: {
+                        color: '#fff',
+                        fontSize: 12,
+                        lineHeight: 24,
                     },
-                    xAxis: {
-                        type: 'category',
-                        data: this.powerAxisData,
-                        axisLine: { lineStyle: { color: '#ABCCDD' } },
-                        axisLabel: { color: '#A5C9DB', fontSize: 18 },
-                        axisTick: { show: false },
+                    padding: [5, 10],
+                    backgroundColor: 'rgba(0, 0, 0, 0.50)',
+                    formatter(params) {
+                        // 根据条件修改
+                        let unit = 'KWH';
+                        let relVal = params[0].name + '月';
+                        for (let i = 0; i < params.length; i++) {
+                            if (i > 1) {
+                                unit = '元';
+                            }
+                            if (params[i].seriesName) {
+                                if (typeof params[i].color === 'string') {
+                                    relVal += `<div style="display:flex;align-items:center"><div style="width: 13px;height: 5px; margin-right: 5px; background: ${params[i].color}"></div><div style="padding-right: 20px">${params[i].seriesName}</div>${params[i].value} ${unit}</div>`;
+                                } else {
+                                    relVal += `<div style="display:flex;align-items:center"><div style="width: 13px;height: 5px; margin-right: 5px; background: ${params[i].color.colorStops[0].color}"></div><div style="padding-right: 20px">${params[i].seriesName}</div>${params[i].value} ${unit}</div>`;
+                                }
+                            }
+                        }
+                        return relVal;
                     },
-                    yAxis: {
+                },
+                xAxis: {
+                    type: 'category',
+                    data: this.realAxisData,
+                    axisLine: {
+                        show: false,
+                        lineStyle: {
+                            color: 'rgba(255,255,255,0.45)',
+                        },
+                    },
+                    axisLabel: {
+                        color: '#fff',
+                        fontSize: 12,
+                    },
+                    axisTick: {
+                        show: false,
+                    },
+                },
+                yAxis: [
+                    {
                         type: 'value',
-                        name: '电量（kw/h）',
-                        nameTextStyle: {
-                            color: '#A5C9DB',
-                            fontSize: 14,
-                            align: 'left',
-                            padding: [0, 0, 0, -30],
+                        min: 0,
+
+                        splitArea: {
+                            show: false,
                         },
                         axisLine: {
-                            show: false,
-                            lineStyle: { color: '#fff' },
+                            show: true,
+                            lineStyle: {
+                                color: '#2666c9',
+                                // type: 'dashed', // dotted 虚线
+                            },
                         },
-                        min: 0,
-                        axisLabel: { color: '#fff', fontSize: 14 },
+                        axisTick: {
+                            show: false,
+                        },
                         splitLine: {
                             lineStyle: {
-                                color: 'rgba(124, 148, 171, 0.6)',
-                                type: 'dashed',
+                                color: '#3390EE',
+                                // type: 'dashed', // dotted 虚线
                             },
+                        },
+                        axisLabel: {
+                            color: '#fff',
+                            fontSize: 12,
                         },
                     },
-                    series: [
-                        {
-                            type: 'custom',
-                            renderItem: (params, api) => {
-                                const location = api.coord([api.value(0), api.value(1)]);
-                                return {
-                                    type: 'group',
-                                    children: [
-                                        {
-                                            type: 'CubeLeft',
-                                            shape: {
-                                                api,
-                                                xValue: api.value(0),
-                                                yValue: api.value(1),
-                                                x: location[0],
-                                                y: location[1],
-                                                xAxisPoint: api.coord([api.value(0), 0]),
-                                            },
-                                            style: {
-                                                fill: '#5cc7e48a',
-                                            },
-                                        },
-                                        {
-                                            type: 'CubeRight',
-                                            shape: {
-                                                api,
-                                                xValue: api.value(0),
-                                                yValue: api.value(1),
-                                                x: location[0],
-                                                y: location[1],
-                                                xAxisPoint: api.coord([api.value(0), 0]),
-                                            },
-                                            style: {
-                                                fill: '#5cc7e48a',
-                                            },
-                                        },
-                                        {
-                                            type: 'CubeTop',
-                                            shape: {
-                                                api,
-                                                xValue: api.value(0),
-                                                yValue: api.value(1),
-                                                x: location[0],
-                                                y: location[1],
-                                                xAxisPoint: api.coord([api.value(0), 0]),
-                                            },
-                                            style: {
-                                                fill: '#5cc7e4',
-                                            },
-                                        },
-                                    ],
-                                };
-                            },
-                            data: this.powerSeriesData,
+                    {
+                        type: 'value',
+                        axisLine: {
+                            show: false,
                         },
-                    ],
-                }
-            );
+                        axisTick: {
+                            show: false,
+                        },
+                        splitLine: {
+                            show: false,
+                        },
+                        axisLabel: {
+                            formatter: '{value}', // 右侧Y轴文字显示
+                            color: '#fff',
+                            fontSize: 12,
+                        },
+                        splitArea: {
+                            show: false,
+                        },
+                    },
+                ],
+                series: [
+                    {
+                        // 柱底圆片
+                        name: '',
+                        type: 'pictorialBar',
+                        symbolSize: [16.1, 9], // 调整截面形状
+                        z: 1,
+                        symbolOffset: [0, 3],
+                        itemStyle: {
+                            color: 'rgba(32, 100, 175,0.5)',
+                        },
+                        data: this.realSeriesData,
+                    },
+                    {
+                        name: '月度用电',
+                        type: 'bar',
+                        z: 2,
+                        barWidth: 16,
+                        barMinHeight: 10,
+                        itemStyle: {
+                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                                { offset: 0, color: 'rgba(32, 100, 175, 0.3)' },
+                                { offset: 1, color: 'rgba(32, 100, 175,0.5)' },
+                            ]),
+                        },
+                        data: this.realSeriesData,
+                    },
+                    {
+                        // 柱顶圆片
+                        name: '',
+                        type: 'pictorialBar',
+                        symbolSize: [16, 9], // 调整截面形状
+                        symbolOffset: [0, -4],
+                        z: 3,
+                        symbolPosition: 'end',
+                        itemStyle: {
+                            color: 'rgba(32, 100, 175,0.5)',
+                        },
+                        data: this.realSeriesData,
+                    },
+                    {
+                        name: '尖值金额',
+                        type: 'line',
+                        yAxisIndex: 1, // 使用的 y 轴的 index，在单个图表实例中存在多个 y轴的时候有用quanmei
+                        z: 4,
+                        smooth: false, // 平滑曲线显示
+                        symbol: 'circle', // 标记的图形为实心圆
+                        symbolSize: 8, // 标记的大小
+                        data: this.jianData,
+                        itemStyle: { color: '#FF7F50FF' },
+                        label: {
+                            show: true,
+                            position: 'top',
+                            fontSize: 14,
+                            color: '#fff',
+                            textShadowColor: '#fff',
+                            textShadowBlur: 1,
+                            textShadowOffsetX: 0,
+                            textShadowOffsetY: 0,
+                        },
+                    },
+                    {
+                        name: '峰值金额',
+                        type: 'line',
+                        yAxisIndex: 1, // 使用的 y 轴的 index，在单个图表实例中存在多个 y轴的时候有用quanmei
+                        z: 4,
+                        smooth: false, // 平滑曲线显示
+                        symbol: 'circle', // 标记的图形为实心圆
+                        symbolSize: 8, // 标记的大小
+                        data: this.fengData,
+                        itemStyle: { color: '#87CEFAFF' },
+                        label: {
+                            show: true,
+                            position: 'top',
+                            fontSize: 14,
+                            color: '#fff',
+                            textShadowColor: '#fff',
+                            textShadowBlur: 1,
+                            textShadowOffsetX: 0,
+                            textShadowOffsetY: 0,
+                        },
+                    },
+                    {
+                        name: '平值金额',
+                        type: 'line',
+                        yAxisIndex: 1, // 使用的 y 轴的 index，在单个图表实例中存在多个 y轴的时候有用quanmei
+                        z: 4,
+                        smooth: false, // 平滑曲线显示
+                        symbol: 'circle', // 标记的图形为实心圆
+                        symbolSize: 8, // 标记的大小
+                        data: this.pingData,
+                        itemStyle: { color: '#87CEFAFF' },
+                        label: {
+                            show: true,
+                            position: 'top',
+                            fontSize: 14,
+                            color: '#fff',
+                            textShadowColor: '#fff',
+                            textShadowBlur: 1,
+                            textShadowOffsetX: 0,
+                            textShadowOffsetY: 0,
+                        },
+                    },
+                    {
+                        name: '谷值金额',
+                        type: 'line',
+                        yAxisIndex: 1, // 使用的 y 轴的 index，在单个图表实例中存在多个 y轴的时候有用quanmei
+                        z: 4,
+                        smooth: false, // 平滑曲线显示
+                        symbol: 'circle', // 标记的图形为实心圆
+                        symbolSize: 8, // 标记的大小
+                        data: this.guData,
+                        itemStyle: { color: '#87CEFAFF' },
+                        label: {
+                            show: true,
+                            position: 'top',
+                            fontSize: 14,
+                            color: '#fff',
+                            textShadowColor: '#fff',
+                            textShadowBlur: 1,
+                            textShadowOffsetX: 0,
+                            textShadowOffsetY: 0,
+                        },
+                    },
+                ],
+            });
         },
+        // initLineChart() {
+        //     // 注册自定义图形
+        //     this.registerCustomShapes();
+        //     const container = this.$refs.echartsRef;
+        //     const width = container.offsetWidth;
+        //     const height = container.offsetHeight;
+        //     this.myChart = echarts.init(container, null, {
+        //         width: width,
+        //         height: height,
+        //     });
+        //     // const option = this.getOption();
+        //     this.updateBarChart();
+        //
+        //     // 监听窗口resize事件，让图表自适应
+        //     window.addEventListener('resize', () => {
+        //         if (this.myChart) {
+        //             this.myChart.resize();
+        //         }
+        //     });
+        // },
+        // registerCustomShapes() {
+        //     // 绘制左侧面
+        //     const CubeLeft = echarts.graphic.extendShape({
+        //         shape: {
+        //             x: 0,
+        //             y: 0,
+        //         },
+        //         buildPath: (ctx, shape) => {
+        //             const xAxisPoint = shape.xAxisPoint;
+        //             const c0 = [shape.x, shape.y];
+        //             const c1 = [shape.x - this.offsetX, shape.y - this.offsetY];
+        //             const c2 = [xAxisPoint[0] - this.offsetX, xAxisPoint[1] - this.offsetY];
+        //             const c3 = [xAxisPoint[0], xAxisPoint[1]];
+        //             ctx.moveTo(c0[0], c0[1]).lineTo(c1[0], c1[1]).lineTo(c2[0], c2[1]).lineTo(c3[0], c3[1]).closePath();
+        //         },
+        //     }); // 绘制右侧面
+        //     const CubeRight = echarts.graphic.extendShape({
+        //         shape: {
+        //             x: 0,
+        //             y: 0,
+        //         },
+        //         buildPath: (ctx, shape) => {
+        //             const xAxisPoint = shape.xAxisPoint;
+        //             const c1 = [shape.x, shape.y];
+        //             const c2 = [xAxisPoint[0], xAxisPoint[1]];
+        //             const c3 = [xAxisPoint[0] + this.offsetX, xAxisPoint[1] - this.offsetY];
+        //             const c4 = [shape.x + this.offsetX, shape.y - this.offsetY];
+        //             ctx.moveTo(c1[0], c1[1]).lineTo(c2[0], c2[1]).lineTo(c3[0], c3[1]).lineTo(c4[0], c4[1]).closePath();
+        //         },
+        //     });
+        //
+        //     // 绘制顶面
+        //     const CubeTop = echarts.graphic.extendShape({
+        //         shape: {
+        //             x: 0,
+        //             y: 0,
+        //         },
+        //         buildPath: (ctx, shape) => {
+        //             const c1 = [shape.x, shape.y];
+        //             const c2 = [shape.x + this.offsetX, shape.y - this.offsetY];
+        //             const c3 = [shape.x, shape.y - this.offsetX];
+        //             const c4 = [shape.x - this.offsetX, shape.y - this.offsetY];
+        //             ctx.moveTo(c1[0], c1[1]).lineTo(c2[0], c2[1]).lineTo(c3[0], c3[1]).lineTo(c4[0], c4[1]).closePath();
+        //         },
+        //     });
+        //
+        //     // 注册三个面图形
+        //     echarts.graphic.registerShape('CubeLeft', CubeLeft);
+        //     echarts.graphic.registerShape('CubeRight', CubeRight);
+        //     echarts.graphic.registerShape('CubeTop', CubeTop);
+        // },
+        // updateBarChart() {
+        //     this.myChart.setOption(
+        //         {
+        //             tooltip: {
+        //                 show: true, // 是否显示提示框
+        //                 trigger: 'axis',
+        //             },
+        //             grid: {
+        //                 left: '3%',
+        //                 right: '4%',
+        //                 bottom: '10%',
+        //                 top: '15%',
+        //                 containLabel: true,
+        //             },
+        //             xAxis: {
+        //                 type: 'category',
+        //                 data: this.powerAxisData,
+        //                 axisLine: { lineStyle: { color: '#ABCCDD' } },
+        //                 axisLabel: { color: '#A5C9DB', fontSize: 18 },
+        //                 axisTick: { show: false },
+        //             },
+        //             yAxis: {
+        //                 type: 'value',
+        //                 name: '电量（kw/h）',
+        //                 nameTextStyle: {
+        //                     color: '#A5C9DB',
+        //                     fontSize: 14,
+        //                     align: 'left',
+        //                     padding: [0, 0, 0, -30],
+        //                 },
+        //                 axisLine: {
+        //                     show: false,
+        //                     lineStyle: { color: '#fff' },
+        //                 },
+        //                 min: 0,
+        //                 axisLabel: { color: '#fff', fontSize: 14 },
+        //                 splitLine: {
+        //                     lineStyle: {
+        //                         color: 'rgba(124, 148, 171, 0.6)',
+        //                         type: 'dashed',
+        //                     },
+        //                 },
+        //             },
+        //             series: [
+        //                 {
+        //                     type: 'custom',
+        //                     renderItem: (params, api) => {
+        //                         const location = api.coord([api.value(0), api.value(1)]);
+        //                         return {
+        //                             type: 'group',
+        //                             children: [
+        //                                 {
+        //                                     type: 'CubeLeft',
+        //                                     shape: {
+        //                                         api,
+        //                                         xValue: api.value(0),
+        //                                         yValue: api.value(1),
+        //                                         x: location[0],
+        //                                         y: location[1],
+        //                                         xAxisPoint: api.coord([api.value(0), 0]),
+        //                                     },
+        //                                     style: {
+        //                                         fill: '#5cc7e48a',
+        //                                     },
+        //                                 },
+        //                                 {
+        //                                     type: 'CubeRight',
+        //                                     shape: {
+        //                                         api,
+        //                                         xValue: api.value(0),
+        //                                         yValue: api.value(1),
+        //                                         x: location[0],
+        //                                         y: location[1],
+        //                                         xAxisPoint: api.coord([api.value(0), 0]),
+        //                                     },
+        //                                     style: {
+        //                                         fill: '#5cc7e48a',
+        //                                     },
+        //                                 },
+        //                                 {
+        //                                     type: 'CubeTop',
+        //                                     shape: {
+        //                                         api,
+        //                                         xValue: api.value(0),
+        //                                         yValue: api.value(1),
+        //                                         x: location[0],
+        //                                         y: location[1],
+        //                                         xAxisPoint: api.coord([api.value(0), 0]),
+        //                                     },
+        //                                     style: {
+        //                                         fill: '#5cc7e4',
+        //                                     },
+        //                                 },
+        //                             ],
+        //                         };
+        //                     },
+        //                     data: this.powerSeriesData,
+        //                 },
+        //             ],
+        //         }
+        //     );
+        // },
         // getOption() {
         //     return ;
         // },
@@ -732,7 +1135,8 @@ export default {
             });
         },
         resize() {
-            // this.barChart = this.$echarts.init(this.$refs['bar-chart']);
+            this.barChart = this.$echarts.init(this.$refs['bar-chart']);
+            this.myChart = this.$echarts.init(this.$refs['echartsRef']);
             this.myChart.resize();
             this.barChart.resize();
         },
@@ -740,7 +1144,8 @@ export default {
     mounted() {
         this.initLineChart();
         this.initBarChart();
-        this.resize();
+
+        // this.resize();
     },
 };
 </script>
@@ -789,10 +1194,16 @@ export default {
                     .btn-text {
                         font-size: 12px;
                         margin-right: 6px;
+                        margin-left: 6px;
                         font-weight: 400;
                         color: #01f0ff;
                     }
 
+                    .btn-point2 {
+                        width: 5.69px;
+                        height: 11.19px;
+                        transform: rotate(180deg);
+                    }
                     .btn-point {
                         width: 5.69px;
                         height: 11.19px;
