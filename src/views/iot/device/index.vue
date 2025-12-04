@@ -9,7 +9,7 @@
                 </el-form-item>
                 <el-form-item :label="$t('device.index.105953-2')" prop="serialNumber">
                     <el-input v-model="queryParams.serialNumber" :placeholder="$t('device.index.105953-3')" clearable
-                        size="small" @keyup.enter.native="handleQuery" style="width: 150px" />
+                        size="small" @keyup.enter.native=" " style="width: 150px" />
                 </el-form-item>
                 <el-form-item :label="$t('device.index.105953-4')" prop="status">
                     <el-select v-model="queryParams.status" :placeholder="$t('device.index.105953-5')" clearable
@@ -198,8 +198,9 @@
                         </el-dropdown-menu>
                     </el-dropdown>
                     <el-button size="mini" type="primary" plain @click="recycleDevice"
-                        v-hasPermi="['iot:device:recovery']" style="margin-left: 10px">{{ $t('device.index.105953-16')
-                        }}</el-button>
+                        v-hasPermi="['iot:device:recovery']" style="margin-left: 10px">{{ $t('device.index.105953-16') }}</el-button>
+
+                    <el-button size="mini" type="primary" plain @click="deviceControl" >设备群控</el-button>
                 </div>
                 <div>
                     <el-radio-group class="fr ml10" plain size="mini" v-model="showType">
@@ -304,6 +305,60 @@
             <el-empty :description="$t('device.index.105953-41')" v-if="total == 0"></el-empty>
             <pagination v-show="total > 0" :total="total" :page.sync="queryParams.pageNum"
                 :limit.sync="queryParams.pageSize" :pageSizes="[12, 24, 36, 60]" @pagination="getList" />
+
+            <el-dialog :title="this.title" :visible.sync="open" width="500px" append-to-body>
+                <div class="item-wrap" v-for="(item, index) in formJson.triggers" :key="index">
+
+                    <el-input readonly v-model="item.deviceCount"  size="small"
+                              :placeholder="$t('scene.index.670805-33')" style="margin-top: 3px">
+                        <span slot="prepend" disabled>{{ $t('scene.index.670805-14') }}</span>
+                        <el-button slot="append" @click="handleSelectDevice('trigger', item, index)"
+                                   size="small">{{ $t('firmware.index.222541-31') }}</el-button>
+                    </el-input>
+                    <el-descriptions :column="1" border style="margin-bottom: 50px">
+                    <el-descriptions-item v-for="(item, index) in filteredModels" :key="index" >
+                        <template slot="label">
+                            <i class="el-icon-open"></i>
+                            {{ item.name }}
+                        </template>
+                        <div v-if="item.datatype.type == 'bool'">
+                            <el-switch
+                                v-model="item.shadow"
+                                active-text=""
+                                inactive-text=""
+                                active-value="1"
+                                inactive-value="0"
+                                style="min-width: 100px"
+                                @change="mqttPublish(deviceInfo, item)"
+                            />
+                        </div>
+                        <div v-if="item.datatype.type == 'decimal'"  >
+                            <div style="width: 80%; float: left">
+                                <el-slider
+                                    v-model.number="item.shadow"
+                                    :min="item.datatype.min"
+                                    :max="item.datatype.max"
+                                    :step="item.datatype.step"
+                                ></el-slider>
+                            </div>
+                            <div style="width: 20%; float: left">
+                                <el-button
+                                    icon="el-icon-s-promotion"
+                                    type="info"
+                                    :title="$t('device.running-status.866086-6')"
+                                    style="font-size: 16px; padding: 1px 8px; margin: 2px 0 0 5px; border-radius: 3px"
+                                    @click="mqttPublish(deviceInfo, item)"
+                                ></el-button>
+                            </div>
+                        </div>
+                    </el-descriptions-item>
+                    </el-descriptions>
+                    <div slot="footer" class="dialog-footer">
+                    <el-button @click="cancel">{{ $t('iot.group.index.637432-19') }}</el-button>
+                </div>
+                </div>
+            </el-dialog>
+
         </el-card>
         <!-- 二维码 -->
         <el-dialog :visible.sync="openSummary" width="300px" append-to-body>
@@ -316,6 +371,9 @@
         <batchImport ref="batchImport" @save="saveDialog"></batchImport>
         <!-- 导入分配 -->
         <allotImport ref="allotImport" @save="saveAllotDialog"></allotImport>
+        <!-- 设备列表 -->
+        <deviceList ref="deviceList" @deviceEvent="getSelectProductDevice($event, 1)"></deviceList>
+
         <!-- 导入记录 -->
         <importRecord ref="importRecord"></importRecord>
         <!-- 设备回收记录 -->
@@ -329,6 +387,9 @@
 import vueQr from 'vue-qr';
 import { listDeviceShort, delDevice } from '@/api/iot/device';
 import { listGroup } from '@/api/iot/group';
+import { cacheJsonThingsModel } from '@/api/iot/model';
+import { serviceInvoke } from '@/api/iot/runstatus';
+import { getDeviceRunningStatus } from '@/api/iot/device';
 import { delSipDeviceBySipId } from '@/api/iot/sipdevice';
 import auth from '@/plugins/auth';
 import Treeselect from '@riophae/vue-treeselect';
@@ -338,11 +399,13 @@ import allotImport from './allot-import-dialog';
 import importRecord from './import-record';
 import recycleRecord from './recycle-record';
 import allotRecord from './allot-record';
+import deviceList from "../scene/device-list.vue";
 
 export default {
     name: 'Device',
     dicts: ['iot_device_status', 'iot_is_enable', 'iot_location_way', 'iot_transport_type'],
     components: {
+        deviceList,
         vueQr,
         Treeselect,
         batchImport,
@@ -353,6 +416,42 @@ export default {
     },
     data() {
         return {
+            deviceInfo: {
+                boolList: [],
+                enumList: [],
+                stringList: [],
+                integerList: [],
+                decimalList: [],
+                arrayList: [],
+                thingsModels: [],
+                chartList: [],
+            },
+            // 表单参数
+            formJson: {
+                triggers: [
+                    {
+                        // 时间
+                        timerTimeValue: '',
+                        // 星期
+                        timerWeekValue: [1, 2, 3, 4, 5, 6, 7],
+                        sceneRule: [
+                            {
+                                ruleType: 0,
+                                unit: '',
+                                ruleValue: '',
+                                ruleMun: null,
+                            },
+                        ],
+                    },
+                ],
+                actions: [],
+            },
+            // 当前选择设备时的类型（trigger/action）
+            currentType: null,
+            // 当前选择设备时的类型索引
+            currentIndex: null,
+            // 是否显示弹出层
+            open: false,
             // 二维码内容
             qrText: 'yanfan',
             // 打开设备配置对话框
@@ -367,6 +466,7 @@ export default {
             total: 0,
             // 设备列表数据
             deviceList: [],
+            strings: [],
             // 我的分组列表数据
             myGroupList: [],
             // 根路径
@@ -403,6 +503,7 @@ export default {
             productList: [],
             // 批量导入参数
             isSubDev: false,
+            changeDeviceId:null,
         };
     },
     created() {
@@ -469,7 +570,223 @@ export default {
             this.getList();
         }
     },
+    computed: {
+        filteredModels() {
+            return this.deviceInfo.thingsModels.filter(item => item.type === 2);
+        }
+    },
     methods: {
+        // 发送指令
+        mqttPublish(device, model) {
+            const command = {};
+            command[model.id] = model.shadow;
+            const data = {
+                strings: this.strings,
+                productId: device.productId,
+                remoteCommand: command,
+                identifier: model.id,
+                modelName: model.name,
+                isShadow: device.status != 3,
+                type: model.type,
+            };
+            serviceInvoke(data).then((response) => {
+                if (response.code === 200) {
+                    this.$message({
+                        type: 'success',
+                        message: this.$t('device.running-status.866086-25'),
+                    });
+                }
+            });
+        },
+        // 取消按钮
+        cancel() {
+            this.open = false;
+            this.reset();
+            this.formJson = {
+                triggers: [
+                    {
+                        productId: 0,
+                        productName: '',
+                        deviceCount: 0,
+                        deviceNums: [],
+                        source: 1, //1=设备，2=定时，3=产品
+                        type: 1, // 类型1=属性/2=功能，3=事件
+                        parentId: '', // 物模父级id
+                        parentName: '',
+                        parentModel: null,
+                        model: null,
+                        operator: '',
+                        id: '',
+                        name: '',
+                        value: '', // between操作符时，值=值A-值B
+                        valueA: '',
+                        valueB: '',
+                        arrayIndex: '', // 索引，数组才有
+                        arrayIndexName: '',
+                        isAdvance: 0, // 自定义CRON
+                        cronExpression: '', // cron表达式
+                        timerTimeValue: '', // 时间
+                        timerWeekValue: [1, 2, 3, 4, 5, 6, 7], // 星期
+                        scriptPurpose: 3, // scriptPurpose:脚本用途(1=数据流，2=触发器，3=执行动作)
+                        sceneRule: [
+                            {
+                                ruleType: 0,
+                                unit: '',
+                                ruleValue: '',
+                            },
+                        ],
+                    },
+                ]}
+        },
+        /** 设备控制 */
+        deviceControl() {
+            // this.reset();
+            this.open = true;
+            this.title = '群组控制';
+        },
+        handleSelectDevice(type, item, index) {
+            this.currentType = type;
+            this.currentIndex = index;
+            // 刷新子组件
+            this.$refs.deviceList.queryParams.pageNum = 1;
+            this.$refs.deviceList.openDeviceList = true;
+            this.$refs.deviceList.selectDeviceNums = item.deviceNums;
+            this.$refs.deviceList.productId = item.productId;
+            this.$refs.deviceList.productName = item.productName;
+            this.$refs.deviceList.queryParams.productId = item.productId;
+            this.$refs.deviceList.getList();
+        },
+        /**获取选中的产品或设备
+         * type 1=设备集合，2=产品
+         */
+        getSelectProductDevice(data, type) {
+            console.log(data, type, '9999999');
+            if (this.currentType == null) {
+                return;
+            }
+            if (this.currentType == 'trigger') {
+                if (type == 1) {
+                    this.formJson.triggers[this.currentIndex].deviceNums = data.deviceNums;
+                    this.formJson.triggers[this.currentIndex].deviceCount = data.deviceNums.length;
+                    this.formJson.triggers[this.currentIndex].productId = data.productId;
+                    this.formJson.triggers[this.currentIndex].productName = data.productName;
+                }
+                // 获取物模型
+                cacheJsonThingsModel(data.productId).then((response) => {
+                    let data = JSON.parse(response.data);
+                    this.formJson.triggers[this.currentIndex].thingsModel = this.formatArrayIndex(data);
+                    // 清楚之前数据
+                    this.formJson.triggers[this.currentIndex].type = 1;
+                    this.formJson.triggers[this.currentIndex].parentId = '';
+                    this.formJson.triggers[this.currentIndex].parentName = '';
+                    this.formJson.triggers[this.currentIndex].parentModel = null;
+                    this.formJson.triggers[this.currentIndex].model = null;
+                    this.formJson.triggers[this.currentIndex].operator = '';
+                    this.formJson.triggers[this.currentIndex].id = '';
+                    this.formJson.triggers[this.currentIndex].name = '';
+                    this.formJson.triggers[this.currentIndex].value = '';
+                    this.formJson.triggers[this.currentIndex].arrayIndex = '';
+                    this.formJson.triggers[this.currentIndex].arrayIndexName = '';
+                    // 解决数组在界面中不更新问题
+                    this.$set(this.formJson.triggers, this.currentIndex, this.formJson.triggers[this.currentIndex]);
+                });
+            } else if (this.currentType == 'action') {
+                if (type == 1) {
+                    this.formJson.actions[this.currentIndex].deviceNums = data.deviceNums;
+                    this.formJson.actions[this.currentIndex].deviceCount = data.deviceNums.length;
+                    this.formJson.actions[this.currentIndex].productId = data.productId;
+                    this.formJson.actions[this.currentIndex].productName = data.productName;
+                } else if (type == 2) {
+                    this.formJson.actions[this.currentIndex].deviceNums = [];
+                    this.formJson.actions[this.currentIndex].deviceCount = 0;
+                    this.formJson.actions[this.currentIndex].productId = data.productId;
+                    this.formJson.actions[this.currentIndex].productName = data.productName;
+                }
+
+                // 获取物模型
+                cacheJsonThingsModel(data.productId).then((response) => {
+                    let data = JSON.parse(response.data);
+                    this.formJson.actions[this.currentIndex].thingsModel = this.formatArrayIndex(data);
+                    // 清楚之前数据
+                    this.formJson.actions[this.currentIndex].type = 1;
+                    this.formJson.actions[this.currentIndex].parentId = '';
+                    this.formJson.actions[this.currentIndex].parentModel = null;
+                    this.formJson.actions[this.currentIndex].parentName = '';
+                    this.formJson.actions[this.currentIndex].model = null;
+                    this.formJson.actions[this.currentIndex].operator = '';
+                    this.formJson.actions[this.currentIndex].id = '';
+                    this.formJson.actions[this.currentIndex].name = '';
+                    this.formJson.actions[this.currentIndex].value = '';
+                    this.formJson.actions[this.currentIndex].arrayIndex = '';
+                    this.formJson.actions[this.currentIndex].arrayIndexName = '';
+                    // 过滤监测数据和只读数据
+                    if (this.formJson.actions[this.currentIndex].thingsModel.properties) {
+                        this.formJson.actions[this.currentIndex].thingsModel.properties = this.formJson.actions[this.currentIndex].thingsModel.properties.filter((item) => item.isMonitor == 0 && item.isReadonly == 0);
+                        for (let i = 0; i < this.formJson.actions[this.currentIndex].thingsModel.properties.length; i++) {
+                            if (this.formJson.actions[this.currentIndex].thingsModel.properties[i].datatype.params) {
+                                this.formJson.actions[this.currentIndex].thingsModel.properties[i].datatype.params = this.formJson.actions[this.currentIndex].thingsModel.properties[i].datatype.params.filter(
+                                    (item) => item.isMonitor == 0 && item.isReadonly == 0
+                                );
+                            }
+                        }
+                    }
+                    if (this.formJson.actions[this.currentIndex].thingsModel.functions) {
+                        this.formJson.actions[this.currentIndex].thingsModel.functions = this.formJson.actions[this.currentIndex].thingsModel.functions.filter((item) => item.isReadonly == 0);
+                        for (let i = 0; i < this.formJson.actions[this.currentIndex].thingsModel.functions.length; i++) {
+                            if (this.formJson.actions[this.currentIndex].thingsModel.functions[i].datatype.params) {
+                                this.formJson.actions[this.currentIndex].thingsModel.functions[i].datatype.params = this.formJson.actions[this.currentIndex].thingsModel.functions[i].datatype.params.filter(
+                                    (item) => item.isMonitor == 0 && item.isReadonly == 0
+                                );
+                            }
+                        }
+                    }
+                    // 解决数组在界面中不更新问题
+                    this.$set(this.formJson.actions, this.currentIndex, this.formJson.actions[this.currentIndex]);
+                });
+            }
+            this.queryParams.serialNumber=data.deviceNums[0];
+            this.strings=data.deviceNums;
+            listDeviceShort(this.queryParams)
+                .then((response) => {
+                    const deviceIdDate = {
+                        deviceId: response.rows[0].deviceId,
+                    };
+                    getDeviceRunningStatus(deviceIdDate).then((response) => {
+                        this.deviceInfo = response.data;
+                        console.log("response.data",response.data);
+                    });
+                })
+
+            this.resetQuery()
+        },
+        // 物模型格式化处理
+        formatArrayIndex(data) {
+            let obj = { ...data };
+            for (let o in obj) {
+                obj[o] = obj[o].map((item) => {
+                    if (item.datatype.type === 'array') {
+                        let arrayModel = [];
+                        for (let k = 0; k < item.datatype.arrayCount; k++) {
+                            let index = k > 9 ? String(k) : '0' + k;
+                            if (item.datatype.arrayType === 'object') {
+                                arrayModel.push({
+                                    id: index,
+                                    name: item.name + ' ' + (k + 1),
+                                });
+                            } else {
+                                arrayModel.push({
+                                    id: index,
+                                    name: item.name + ' ' + (k + 1),
+                                });
+                            }
+                        }
+                        item.datatype.arrayModel = arrayModel;
+                    }
+                    return item;
+                });
+            }
+            return obj;
+        },
         /* 连接Mqtt消息服务器 */
         async connectMqtt() {
             if (this.$mqttTool.client == null) {
