@@ -332,12 +332,13 @@
                                 @change="mqttPublish(deviceInfo, item)"
                             />
                         </div>
-                        <div v-if="item.datatype.type == 'decimal'"  >
+                        <div v-if="item.datatype.type == 'integer'">
                             <div style="width: 80%; float: left">
                                 <el-slider
-                                    v-model.number="item.shadow"
+                                    v-model="item.shadow"
                                     :min="item.datatype.min"
                                     :max="item.datatype.max"
+                                    :format-tooltip="(x) => x + ' ' + item.datatype.unit"
                                     :step="item.datatype.step"
                                 ></el-slider>
                             </div>
@@ -346,7 +347,7 @@
                                     icon="el-icon-s-promotion"
                                     type="info"
                                     :title="$t('device.running-status.866086-6')"
-                                    style="font-size: 16px; padding: 1px 8px; margin: 2px 0 0 5px; border-radius: 3px"
+                                    style="font-size: 16px; padding: 1px 8px; margin: 4px 0 0 10px; border-radius: 3px; --el-button-icon-color: #409EFF;"
                                     @click="mqttPublish(deviceInfo, item)"
                                 ></el-button>
                             </div>
@@ -572,7 +573,14 @@ export default {
     },
     computed: {
         filteredModels() {
-            return this.deviceInfo.thingsModels.filter(item => item.type === 2);
+            return this.deviceInfo.thingsModels
+                .filter(item => item.type === 2)
+                .map(item => {
+                    return {
+                        ...item,
+                        shadow: parseInt(item.value, 10) || 0 // 转换value为整数，失败时赋值0
+                    };
+                });
         }
     },
     methods: {

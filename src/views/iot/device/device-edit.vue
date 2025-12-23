@@ -971,14 +971,15 @@ export default {
         },
         /** 返回按钮 */
         goBack() {
-            const obj = {
-                path: '/iotdev/iot/device',
-                query: {
-                    t: Date.now(),
-                    pageNum: this.$route.query.pageNum,
-                },
-            };
-            this.$tab.closeOpenPage(obj);
+            // const obj = {
+            //     path: '/iotdev/iot/device',
+            //     query: {
+            //         t: Date.now(),
+            //         pageNum: this.$route.query.pageNum,
+            //     },
+            // };
+            // this.$tab.closeOpenPage(obj);
+            this.$router.go(-1);
         },
         // 表单重置
         reset() {
