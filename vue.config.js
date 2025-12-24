@@ -49,6 +49,15 @@ module.exports = {
                     ['^' + process.env.VUE_APP_BASE_API]: '',
                 },
             },
+            // 匹配所有以 /caiyun-api 开头的请求路径
+            '/caiyun-api': {
+                target: 'https://api.caiyunapp.com', // 目标接口域名（彩云天气API）
+                changeOrigin: true, // 开启跨域模拟（关键：伪装请求来源，让目标服务器认为是同域请求）
+                pathRewrite: {
+                    // 路径重写：把 /caiyun-api 替换为空字符串，拼接正确的接口地址
+                    '^/caiyun-api': ''
+                }
+            }
         },
         disableHostCheck: true,
     },

@@ -10,20 +10,20 @@
 
                 <div class="layout-title flex-center">{{ title }}</div>
                 <div class="layout-right flex-center">
-                    <div class="layout-time">{{ layoutTime }}</div>
+                    <div  v-if="active !=9" class="layout-time">{{ layoutTime }}</div>
                     <div class="header-line"></div>
-                    <el-tooltip class="item" effect="light" content="前往主看板" placement="bottom-start">
+                    <el-tooltip  v-if="active !=9"  class="item" effect="light" content="前往主看板" placement="bottom-start">
                         <img class="layout-back" src="@/assets/images/largeScreen/header/header-icon03.png" alt="" @click="goBoard" />
                     </el-tooltip>
-                    <el-tooltip class="item" effect="light" content="返回预览" placement="bottom-start">
+                    <el-tooltip v-if="active !=9"  class="item" effect="light" content="返回预览" placement="bottom-start">
                         <img class="layout-back" src="@/assets/images/largeScreen/header/header-icon02.png" alt="" @click="goPreview" />
                     </el-tooltip>
-                    <el-tooltip class="item" effect="light" content="返回首页" placement="bottom-start">
+                    <el-tooltip v-if="active !=9"  class="item" effect="light" content="返回首页" placement="bottom-start">
                         <img class="layout-back" src="@/assets/images/largeScreen/header/header-icon01.png" alt="" @click="goIndex" />
                     </el-tooltip>
                 </div>
             </div>
-            <div class="layout-navbar flex-center">
+            <div v-if="active !=9" class="layout-navbar flex-center">
                 <div class="navbar-item flex-center" :class="{ active: active == 1 }" @click="changeLayout(1)">智慧照明</div>
                 <div class="navbar-item flex-center" :class="{ active: active == 2 }" @click="changeLayout(2)">智慧安防</div>
                 <div class="navbar-item flex-center" :class="{ active: active == 3 }" @click="changeLayout(3)">智慧配电</div>
@@ -52,6 +52,8 @@
             <fireBoardVue v-else-if="active == 7" ref="fireBoard"></fireBoardVue>
             <!-- 智慧消防看板 -->
             <securityBoardVue v-else-if="active == 8" ref="securityBoard"></securityBoardVue>
+            <!-- 智慧实验室 -->
+            <laboratoryVue v-else-if="active == 9" ref="laboratory"></laboratoryVue>
             <!-- 主驾驶仓-->
             <masterValue v-else ref="master"></masterValue>
         </div>
@@ -69,6 +71,7 @@ import lightBoardVue from './lightBoard.vue';
 import electricBoardVue from './electricBoard.vue';
 import fireBoardVue from './fireBoard.vue';
 import securityBoardVue from './securityBoard.vue';
+import laboratoryVue from './laboratory.vue';
 export default {
     name: 'largeScreenLayout',
     components: {
@@ -81,6 +84,7 @@ export default {
         electricBoardVue,
         fireBoardVue,
         securityBoardVue,
+        laboratoryVue,
     },
     data() {
         return {
@@ -118,6 +122,10 @@ export default {
                 this.currentBgImage= null;
             } else if (this.active == 8) {
                 this.title = '智慧安防数据看板';
+                this.currentBgImage= null;
+            }else if (this.active == 9) {
+                this.title = 'CNAS认可实验中心看板';
+                // this.currentBgImage=require('../../assets/images/largeScreen/laboratory.png')
                 this.currentBgImage= null;
             } else {
                 this.title = '宝临防爆CIS云盾智能系统';
@@ -177,6 +185,8 @@ export default {
                 this.$refs['fireBoard'].resize();
             } else if (this.active == 8) {
                 this.$refs['securityBoard'].resize();
+            } else if (this.active == 9) {
+                this.$refs['laboratory'].resize();
             } else {
                 this.$refs['master'].resize();
             }

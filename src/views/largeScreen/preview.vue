@@ -58,6 +58,9 @@
                     <img src="@/assets/images/largeScreen/preview/preview-img04.png" alt="" class="box-img" />
                 </div>
             </div>
+            <div class="layout-navbar flex-center">
+                <div class="navbar-item flex-center" @click="goLayout(9)">智慧实验室</div>
+            </div>
         </div>
         <img src="@/assets/images/largeScreen/preview/preview-bg.png" alt="" class="preview-bg" />
     </div>
@@ -241,6 +244,38 @@ export default {
         top: 0;
         left: 0;
         z-index: 1;
+    }
+
+    .layout-navbar {
+        box-sizing: border-box;
+        justify-content: flex-start;
+        padding: 0 5px;
+        height: 47px;
+        position: fixed;
+        right: 2%;
+        top: 1%;
+        .navbar-item {
+            width: 100px;
+            height: 32px;
+            font-size: 13.5px;
+            color: #d4e5fb;
+            cursor: pointer;
+            font-weight: 400;
+            letter-spacing: 2px;
+            background: url('../../assets/images/largeScreen/header/navbar-bg.png') no-repeat 100% 100% / 100% 100%;
+            font-family: 'Source Han Sans CN';
+            margin-left: 20px;
+            &:first-child {
+                margin-left: 0px;
+            }
+            &:nth-child(6) {
+                margin-left: auto;
+            }
+            &.active {
+                background: url('../../assets/images/largeScreen/header/navbar-bg-active.png') no-repeat 100% 100% / 100% 100%;
+                color: #fff;
+            }
+        }
     }
 }
 </style>
