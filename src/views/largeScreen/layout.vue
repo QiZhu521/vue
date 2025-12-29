@@ -12,23 +12,24 @@
                 <div class="layout-right flex-center">
                     <div  v-if="active !=9" class="layout-time">{{ layoutTime }}</div>
                     <div class="header-line"></div>
-                    <el-tooltip  v-if="active !=9"  class="item" effect="light" content="前往主看板" placement="bottom-start">
+                    <el-tooltip   class="item" effect="light" content="前往主看板" placement="bottom-start">
                         <img class="layout-back" src="@/assets/images/largeScreen/header/header-icon03.png" alt="" @click="goBoard" />
                     </el-tooltip>
-                    <el-tooltip v-if="active !=9"  class="item" effect="light" content="返回预览" placement="bottom-start">
+                    <el-tooltip  class="item" effect="light" content="返回预览" placement="bottom-start">
                         <img class="layout-back" src="@/assets/images/largeScreen/header/header-icon02.png" alt="" @click="goPreview" />
                     </el-tooltip>
-                    <el-tooltip v-if="active !=9"  class="item" effect="light" content="返回首页" placement="bottom-start">
+                    <el-tooltip  class="item" effect="light" content="返回首页" placement="bottom-start">
                         <img class="layout-back" src="@/assets/images/largeScreen/header/header-icon01.png" alt="" @click="goIndex" />
                     </el-tooltip>
                 </div>
             </div>
-            <div v-if="active !=9" class="layout-navbar flex-center">
+            <div  class="layout-navbar flex-center">
                 <div class="navbar-item flex-center" :class="{ active: active == 1 }" @click="changeLayout(1)">智慧照明</div>
                 <div class="navbar-item flex-center" :class="{ active: active == 2 }" @click="changeLayout(2)">智慧安防</div>
                 <div class="navbar-item flex-center" :class="{ active: active == 3 }" @click="changeLayout(3)">智慧配电</div>
                 <div class="navbar-item flex-center" :class="{ active: active == 4 }" @click="changeLayout(4)">智慧消防</div>
-                <div></div>
+                <div class="navbar-item flex-center" :class="{ active: active == 9 }" @click="changeLayout(9)">实验室</div>
+                <div style="width:42%"></div>
                 <div class="navbar-item flex-center" :class="{ active: active == 5 }" @click="changeLayout(5)">照明看板</div>
                 <div class="navbar-item flex-center" :class="{ active: active == 8 }" @click="changeLayout(8)">安防看板</div>
                 <div class="navbar-item flex-center" :class="{ active: active == 6 }" @click="changeLayout(6)">配电看板</div>

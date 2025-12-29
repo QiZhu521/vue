@@ -53,7 +53,7 @@
                 </div>
             </div>
             <div class="box-title">
-                本月完成报告数
+                近一年完成报告数
             </div>
             <div class="electric-power">
 <!--                <div ref="echartsRef" style="width: 100%; height: 100%"></div>-->
@@ -62,7 +62,7 @@
         </div>
         <div  style="height: 100%">
             <div  style="height: 66%;background: rgba(5, 25, 53, 0.6);margin: 0 10px;">
-                <h1 style="text-align: center;margin: 0px;color:#FFFFFF">实验室工作状态表</h1>
+                <h1 style="text-align: center;margin: 0px;color:#FFFFFF">实验中心工作状态表</h1>
                 <div class="experiment-table-container">
                     <!-- 表格容器：限制高度，超出显示纵向滚动条 -->
                      <div class="table-wrapper"
@@ -87,6 +87,7 @@
                               'word-wrap': 'break-word',
                               'word-break': 'break-all',
                               'padding': '12px 8px',
+                              'text-align': 'center',
                               color: '#ffffff',        /* 内容字体色（白色，可自定义） */
                               // borderColor: '#092156'   /* 内容边框色（暗色系配套，可自定义） */
                             }"
@@ -110,7 +111,7 @@
                         <el-table-column
                             label="实验时间"
                             prop="experimentTime"
-                            width="180"
+                            width="150"
                             align="center"
                         ></el-table-column>
 
@@ -118,7 +119,7 @@
                         <el-table-column
                             label="试验状态"
                             prop="experimentStatus"
-                            width="120"
+                            width="100"
                             align="center"
                         >
                             <template slot-scope="scope">
@@ -135,7 +136,7 @@
                         <el-table-column
                             label="试验说明"
                             prop="experimentDesc"
-                            min-width="200"
+                            min-width="220"
                         ></el-table-column>
 
                         <!-- 说明信息 -->
@@ -151,7 +152,6 @@
             <div class="electric-box electric-center flex-center">
                 <div class="video-card" v-for="(item, index) in sipList" :key="index">
                     <div class="video-name">{{ item.deviceName }}</div>
-                    <!-- <img class="video-img" src="@/assets/images/largeScreen/security/video-img.png" alt="" /> -->
                     <player width="100%" height="245px" :ref="`player_${index}`" :playerinfo="{ playtype: 'play', deviceId: item.deviceSipId, channelId: item.channelSipId }"></player>
                     <i class="el-icon-caret-right btn" @click="handlePlay($event, item, index)"></i>
                 </div>
@@ -160,7 +160,7 @@
         </div>
         <div class="electric-box">
             <div class="box-title">
-                上海宝临防爆实验室工艺流程
+                上海宝临防爆实验中心流程
             </div>
             <div  :style="{
                     width: '100%',
@@ -168,10 +168,11 @@
                     position: 'relative' // 避免脱离文档流
                      }">
                 <img
-                    :src="require('../../assets/images/largeScreen/laboratory/img3.png')"
+                    :src="require('../../assets/images/largeScreen/laboratory/img5.png')"
                     style="width: 100%; height: 100%;"
                     alt="背景图"
                 >
+<!--                <ExplosionProofProcess />-->
 
             </div>
         </div>
@@ -182,13 +183,16 @@
 import * as echarts from 'echarts';
 import axios from 'axios';
 import player from '@/views/components/player/player.vue';
+import ExplosionProofProcess from '@/views/largeScreen/ExplosionProofProcess.vue';
 import {startPlay,closeStream,listChannel } from '@/api/iot/channel';
 import nullIcon from '@/assets/icon/null.png';
+import {getWeather } from '@/api/iot/dashBoard';
 
 export default {
     name: 'Electric',
     components: {
         player,
+        ExplosionProofProcess
     },
     data() {
         return {
@@ -286,8 +290,8 @@ export default {
             // powerAxisData: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'], //X轴
             // powerSeriesData: [820, 932, 901, 934, 1290, 1330, 1320, 932, 901, 1290, 1330,932 ], //数据
             // 能耗用电统计
-            powerAxisData: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31'], //X轴
-            powerSeriesData: [5,7,4,6,7,4,5,7,8,7,3,7,4,7,9,5,3,7,1,3,7,9,7,4,0,0,0,0,0,0,0], //数据
+            powerAxisData: [ '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12','1'], //X轴
+            powerSeriesData: [ 8,10,11,14,13,15,15,17,20,17,18,15], //数据
             //中间数据统计
             deviceStatus: {
                 online: 48,
@@ -636,6 +640,7 @@ export default {
                     this.sipList = res.rows.slice(1);
                     this.tempSipList = res.rows.slice(1);
                     this.handlePlay('', this.sipList[0], 0);
+                    this.handlePlay('', this.sipList[1], 1);
                 }
             });
         },
@@ -650,6 +655,7 @@ export default {
                     }
                     _this.tempSipList[index].streamId = res.data.streamId;
                     _this.tempSipList[index].playurl = res.data.playurl;
+                    console.log("res.data.playurl           ",res)
                     _this.$refs[`player_${index}`][0].play(res.data.playurl);
                     event.target.style.visibility = 'hidden';
                 }
@@ -675,7 +681,7 @@ export default {
                 {
                     id:"1",
                     experimentName: "高温环境下材料耐腐蚀性试验",
-                    experimentTime: "2025-12-01 08:30:00",
+                    experimentTime: "2025-12-01 08:30",
                     experimentStatus: "进行中",
                     experimentDesc: "本试验主要验证不锈钢材料在60℃高温、高湿度环境下的耐腐蚀性，持续时间72小时，记录材料表面腐蚀程度变化。",
                     explainInfo: "试验设备：高温湿热试验箱；试验人员：张三；备注：需每2小时记录一次数据"
@@ -683,7 +689,7 @@ export default {
                 {
                     id:"2",
                     experimentName: "机械强度疲劳测试",
-                    experimentTime: "2025-12-02 14:15:00",
+                    experimentTime: "2025-12-02 14:15",
                     experimentStatus: "已完成",
                     experimentDesc: "对合金零件进行10万次循环加载测试，验证其抗疲劳性能，测试载荷为500N，加载频率为10Hz。",
                     explainInfo: " "
@@ -691,7 +697,7 @@ export default {
                 {
                     id:"3",
                     experimentName: "电气性能绝缘测试",
-                    experimentTime: "2025-12-03 10:00:00",
+                    experimentTime: "2025-12-03 10:00",
                     experimentStatus: "待开始",
                     experimentDesc: "测试电气设备在额定电压10kV下的绝缘电阻值，要求绝缘电阻不低于1000MΩ，测试环境温度25℃，湿度60%。",
                     explainInfo: "准备工作：已完成设备接线检查；试验仪器：数字式绝缘电阻测试仪；计划用时：1小时"
@@ -699,7 +705,7 @@ export default {
                 {
                     id:"4",
                     experimentName: "低温环境下电池容量测试",
-                    experimentTime: "2025-12-04 09:45:00",
+                    experimentTime: "2025-12-04 09:45",
                     experimentStatus: "异常",
                     experimentDesc: "在-20℃低温环境下，测试锂电池的放电容量及循环稳定性，对比常温环境下的容量衰减情况。",
                     explainInfo: "异常原因：试验过程中低温箱温度波动超出允许范围（±2℃），已暂停试验，待设备校准后重新开始"
@@ -707,7 +713,7 @@ export default {
                 {
                     id:"5",
                     experimentName: "材料拉伸强度试验",
-                    experimentTime: "2025-12-05 15:30:00",
+                    experimentTime: "2025-12-05 15:30",
                     experimentStatus: "进行中",
                     experimentDesc: "采用电子万能试验机对塑料试样进行拉伸测试，拉伸速度为5mm/min，记录断裂强度及伸长率。",
                     explainInfo: "试样规格：长100mm、宽10mm、厚2mm；数量：5组；当前进度：3/5组测试完成"
@@ -715,7 +721,7 @@ export default {
                 {
                     id:"6",
                     experimentName: "气密性检测试验",
-                    experimentTime: "2025-12-06 11:20:00",
+                    experimentTime: "2025-12-06 11:20",
                     experimentStatus: "已完成",
                     experimentDesc: "对压力容器进行气密性测试，充气压力为1.2MPa，保压30分钟，检查是否存在泄漏现象。",
                     explainInfo: "测试结果：无泄漏，合格；检测仪器：智能压力泄漏测试仪；试验人员：李四"
@@ -723,7 +729,7 @@ export default {
                 {
                     id:"7",
                     experimentName: "光学透过率测试",
-                    experimentTime: "2025-12-07 13:00:00",
+                    experimentTime: "2025-12-07 13:00 ",
                     experimentStatus: "待开始",
                     experimentDesc: "测试玻璃样品在可见光波段（400-760nm）的透过率，要求平均透过率不低于90%。",
                     explainInfo: "样品数量：10片；测试设备：分光光度计；准备情况：样品已清洁完毕，等待测试"
@@ -795,19 +801,24 @@ export default {
         async getCaiyunRealTimeWeather() {
             try {
                 // 动态拼接彩云天气接口地址
-                let apiUrl = `/caiyun-api/v2.5/gDhcQTNNcy3rCKMu/121.48,31.41/realtime`;
-
-                // 发起GET请求，获取天气数据
-                const response = await axios.get(apiUrl, {
-                    params: {
-                        lang: 'zh_CN' // 指定返回中文数据
-                    }
-                });
+                // let apiUrl = `/caiyun-api/v2.5/gDhcQTNNcy3rCKMu/121.48,31.41/realtime`;
+                //
+                // // 发起GET请求，获取天气数据
+                // const response = await axios.get(apiUrl, {
+                //     params: {
+                //         lang: 'zh_CN' // 指定返回中文数据
+                //     }
+                // });
+                getWeather()
+                    .then((response) => {
                 console.log("response:",response);
                 // 校验接口响应是否成功
-                if (response.data && response.status === 200) {
+                if (response.data && response.code === 200) {
+
+                    const weatherInfo = JSON.parse(response.data);
+                    console.log("weatherInfo:",weatherInfo);
                     // 关键调整：提取实时天气数据（多了一层 data 嵌套）
-                    const realTimeData = response.data.result.realtime;
+                    const realTimeData = weatherInfo.result.realtime;
 
                     // 给weatherData赋值（字段映射不变，仅调整了realTimeData的提取路径）
                     this.weatherData.temp = realTimeData.temperature.toFixed(1); // 温度保留1位小数
@@ -817,8 +828,9 @@ export default {
                     this.weatherData.windSpeed = (realTimeData.wind.speed * 3.6).toFixed(1); // 风速转换为km/h（m/s → km/h）
                     this.weatherData.humidity = (realTimeData.humidity * 100).toFixed(0); // 湿度转换为百分比（0-1 → %）
                 }  else {
-                    console.error('获取彩云天气失败：', response.data.status || '接口响应异常');
+                    console.error('获取彩云天气失败：', response.status || '接口响应异常');
                 }
+                    })
             } catch (error) {
                 // 异常处理（网络错误/接口报错）
                 console.error('请求彩云API异常：', error.message || '网络错误');
@@ -1592,5 +1604,8 @@ export default {
 
 ::v-deep .el-table tr td{
     border: #092156  !important;
+}
+::v-deep.el-table .cell{
+    padding: 0px;
 }
 </style>

@@ -65,7 +65,6 @@
             <div class="security-overview">
                 <div class="video-card" v-for="(item, index) in sipList" :key="index">
                     <div class="video-name">{{ item.deviceName }}</div>
-                    <!-- <img class="video-img" src="@/assets/images/largeScreen/security/video-img.png" alt="" /> -->
                     <player width="190px" height="110px" :ref="`player_${index}`" :playerinfo="{ playtype: 'play', deviceId: item.deviceSipId, channelId: item.channelSipId }"></player>
                     <i class="el-icon-caret-right btn" @click="handlePlay($event, item, index)"></i>
                 </div>

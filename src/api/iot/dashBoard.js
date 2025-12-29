@@ -183,3 +183,10 @@ export function getOnlineData(query) {
         method: 'get',
     })
 }
+//每日在线率
+export function getWeather(query) {
+    return request({
+        url: '/dashBoard/getWeather',
+        method: 'get',
+    })
+}
