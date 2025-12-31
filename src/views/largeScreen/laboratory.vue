@@ -159,7 +159,7 @@
             <div class="electric-box electric-center flex-center">
                 <div class="video-card" v-for="(item, index) in sipList" :key="index">
                     <div class="video-name">{{ item.deviceName }}</div>
-                    <player width="100%" height="245px" :ref="`player_${index}`" :playerinfo="{ playtype: 'play', deviceId: item.deviceSipId, channelId: item.channelSipId }"></player>
+                    <player width="420px" height="245px" :ref="`player_${index}`" :playerinfo="{ playtype: 'play', deviceId: item.deviceSipId, channelId: item.channelSipId }"></player>
                     <i class="el-icon-caret-right btn" @click="handlePlay($event, item, index)"></i>
                 </div>
                 <el-empty :image="nullIcon" :image-size="100" v-if="sipList.length == 0"></el-empty>
