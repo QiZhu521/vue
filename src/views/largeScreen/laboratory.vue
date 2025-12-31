@@ -107,6 +107,13 @@
                             min-width="150"
                         ></el-table-column>
 
+                        <!-- 接收时间 -->
+                        <el-table-column
+                            label="接收时间"
+                            prop="receiveTime"
+                            width="150"
+                            align="center"
+                        ></el-table-column>
                         <!-- 实验时间 -->
                         <el-table-column
                             label="实验时间"
@@ -168,7 +175,7 @@
                     position: 'relative' // 避免脱离文档流
                      }">
                 <img
-                    :src="require('../../assets/images/largeScreen/laboratory/img5.png')"
+                    :src="require('../../assets/images/largeScreen/laboratory/img.png')"
                     style="width: 100%; height: 100%;"
                     alt="背景图"
                 >
@@ -681,14 +688,16 @@ export default {
                 {
                     id:"1",
                     experimentName: "高温环境下材料耐腐蚀性试验",
+                    receiveTime: "2025-12-01 08:00",
                     experimentTime: "2025-12-01 08:30",
                     experimentStatus: "进行中",
                     experimentDesc: "本试验主要验证不锈钢材料在60℃高温、高湿度环境下的耐腐蚀性，持续时间72小时，记录材料表面腐蚀程度变化。",
-                    explainInfo: "试验设备：高温湿热试验箱；试验人员：张三；备注：需每2小时记录一次数据"
+                    explainInfo: "试验设备：高温湿热试验箱；试验人员：王广伟；备注：需每2小时记录一次数据"
                 },
                 {
                     id:"2",
                     experimentName: "机械强度疲劳测试",
+                    receiveTime: "2025-12-02 13:40",
                     experimentTime: "2025-12-02 14:15",
                     experimentStatus: "已完成",
                     experimentDesc: "对合金零件进行10万次循环加载测试，验证其抗疲劳性能，测试载荷为500N，加载频率为10Hz。",
@@ -697,6 +706,7 @@ export default {
                 {
                     id:"3",
                     experimentName: "电气性能绝缘测试",
+                    receiveTime: "2025-12-03 09:30",
                     experimentTime: "2025-12-03 10:00",
                     experimentStatus: "待开始",
                     experimentDesc: "测试电气设备在额定电压10kV下的绝缘电阻值，要求绝缘电阻不低于1000MΩ，测试环境温度25℃，湿度60%。",
@@ -705,6 +715,7 @@ export default {
                 {
                     id:"4",
                     experimentName: "低温环境下电池容量测试",
+                    receiveTime: "2025-12-04 09:40",
                     experimentTime: "2025-12-04 09:45",
                     experimentStatus: "异常",
                     experimentDesc: "在-20℃低温环境下，测试锂电池的放电容量及循环稳定性，对比常温环境下的容量衰减情况。",
@@ -713,6 +724,7 @@ export default {
                 {
                     id:"5",
                     experimentName: "材料拉伸强度试验",
+                    receiveTime: "2025-12-05 15:00",
                     experimentTime: "2025-12-05 15:30",
                     experimentStatus: "进行中",
                     experimentDesc: "采用电子万能试验机对塑料试样进行拉伸测试，拉伸速度为5mm/min，记录断裂强度及伸长率。",
@@ -721,6 +733,7 @@ export default {
                 {
                     id:"6",
                     experimentName: "气密性检测试验",
+                    receiveTime: "2025-12-06 9:10",
                     experimentTime: "2025-12-06 11:20",
                     experimentStatus: "已完成",
                     experimentDesc: "对压力容器进行气密性测试，充气压力为1.2MPa，保压30分钟，检查是否存在泄漏现象。",
@@ -729,6 +742,7 @@ export default {
                 {
                     id:"7",
                     experimentName: "光学透过率测试",
+                    receiveTime: "2025-12-07 10:00 ",
                     experimentTime: "2025-12-07 13:00 ",
                     experimentStatus: "待开始",
                     experimentDesc: "测试玻璃样品在可见光波段（400-760nm）的透过率，要求平均透过率不低于90%。",

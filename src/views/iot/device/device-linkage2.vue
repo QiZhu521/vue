@@ -73,8 +73,8 @@
                                                     v-model="item.shadow"
                                                     active-text=""
                                                     inactive-text=""
-                                                    active-value="1"
-                                                    inactive-value="0"
+                                                    :active-value="1"
+                                                    :inactive-value="0"
                                                     style="min-width: 100px"
                                                     @change="mqttPublish(scope.row, item)"
                                                 />
@@ -606,15 +606,23 @@ export default {
             listDeviceShort(this.queryParams)
                 .then((response) => {
                     this.deviceList = response.rows.map(row => {
-                        const updatedModels = row.thingsModels.map(model => ({
-                            ...model,
-                            shadow: parseInt(model.value, 10) || 0
-                        }));
-                        return {
+                        const updatedModels = row.thingsModels.map(model => {
+                            // 打印当前model的value值（关键新增代码）
+                            return ({
+                                ...model,
+                                shadow: parseInt(model.value, 10)
+                            });
+                        });
+                        console.log("updatedModels:  ",updatedModels)
+                        const newRow = {
                             ...row,
                             thingsModels: updatedModels
                         };
+                        // 打印新行的 thingsModels，确认此时值正确
+                        console.log("新行的thingsModels: ", newRow.thingsModels);
+                        return newRow;
                     });
+                    console.log("this.deviceList : ",this.deviceList);
                     this.total = response.total;
                     // 订阅消息
                     if (this.deviceList && this.deviceList.length > 0) {
@@ -963,7 +971,7 @@ export default {
             //     }
             // }
             // 格式化物模型，拆分出监测值,数组添加前缀
-            this.formatThingsModel(response.data);
+            // this.formatThingsModel(response.data);
             this.form = response.data;
             // 解析设备摘要
             if (this.form.summary != null && this.form.summary != '') {
