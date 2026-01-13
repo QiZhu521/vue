@@ -117,7 +117,7 @@ export function getCenterData(query) {
         method: 'get',
     })
 }
-// 主驾驶舱中心数据
+// 主驾驶舱设备总览
 export function getOverviewData(query) {
     return request({
         url: '/dashBoard/deviceOverview',
@@ -139,25 +139,25 @@ export function getUnderlineData(query) {
     })
 }
 
-// 照明看板 每日告警数
+// 看板 每日告警数
 export function getDailyAlertCount(query) {
     return request({
-        url: '/dashBoard/getDailyAlertCount',
+        url: '/dashBoard/getDailyAlertCount/'+query,
         method: 'get',
     })
 }
 
-// 照明看板 今日告警信息
+// 看板 今日告警信息
 export function getTodayAlert(query) {
     return request({
-        url: '/dashBoard/getTodayAlert',
+        url: '/dashBoard/getTodayAlert/'+query,
         method: 'get',
     })
 }
 // 配电看板 今日告警信息
 export function getElectricTodayAlert(query) {
     return request({
-        url: '/dashBoard/getElectricTodayAlert',
+        url: '/dashBoard/getTodayAlert/'+query,
         method: 'get',
     })
 }
@@ -165,7 +165,7 @@ export function getElectricTodayAlert(query) {
 // 配电看板 每日告警数
 export function getElectricDailyAlertCount(query) {
     return request({
-        url: '/dashBoard/getElectricDailyAlertCount',
+        url: '/dashBoard/getDailyAlertCount/'+query,
         method: 'get',
     })
 }
@@ -176,6 +176,13 @@ export function getElectricDeviceData(query) {
         method: 'get',
     })
 }
+// 消防看板 设备数量
+export function getFireDeviceData(query) {
+    return request({
+        url: '/dashBoard/getFireDeviceData',
+        method: 'get',
+    })
+}
 //每日在线率
 export function getOnlineData(query) {
     return request({
@@ -183,10 +190,38 @@ export function getOnlineData(query) {
         method: 'get',
     })
 }
-//每日在线率
+//设备分组详情
+export function getDeviceGroupNum(query) {
+    return request({
+        url: '/dashBoard/getDeviceGroupNum/'+query,
+        method: 'get',
+    })
+}
+//每日天气
 export function getWeather(query) {
     return request({
         url: '/dashBoard/getWeather',
+        method: 'get',
+    })
+}
+//消防占比
+export function fireProportion(query) {
+    return request({
+        url: '/dashBoard/fireProportion',
+        method: 'get',
+    })
+}
+//设备状态检测
+export function fireProductStatus(query) {
+    return request({
+        url: '/dashBoard/fireProductStatus',
+        method: 'get',
+    })
+}
+//单位风险排行
+export function fireProductAlert(query) {
+    return request({
+        url: '/dashBoard/fireProductAlert',
         method: 'get',
     })
 }

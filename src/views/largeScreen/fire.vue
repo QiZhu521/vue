@@ -18,25 +18,13 @@
                         <div class="value-num off">{{ deviceData.underline }}</div>
                     </div>
                 </div>
-                <div class="overview-center flex-between">
-                    <div class="center-img flex-center">
-                        <div>
-                            <div class="center-value">{{ deviceData.sum }}</div>
-                            <div class="center-label">设备总数</div>
-                        </div>
-                    </div>
-
-                    <div class="overview-legend">
-                        <div class="legend-row flex-between" v-for="(item, index) in legendList" :key="index">
-                            <div class="legend-point" :style="`background-color: ${color[index]};`"></div>
-                            <div class="legend-value">{{ item.label }}</div>
-                        </div>
-                    </div>
+                <div class="security-current">
+                    <div ref="bar-chart" style="width: 100%; height: 100%"></div>
                 </div>
                 <div class="overview-list">
-                    <div class="overview-card" v-for="(item, index) in legendList" :key="index">
-                        <div class="card-main flex-between">
-                            <div class="card-title">{{ item.label }}</div>
+                    <div class="overview-card" v-for="(item, index) in distributeData" :key="index">
+                        <div class="card-main flex-between" @click="findDevice(item.productId)">
+                            <div class="card-title">{{ item.name }}</div>
                             <div class="card-value">{{ item.value }}</div>
                         </div>
                     </div>
@@ -49,11 +37,11 @@
 
                     <div class="device-value flex-center">
                         <div class="value-label">在线</div>
-                        <div class="value-num underline">{{ statusData.online }}</div>
+                        <div class="value-num underline">{{ deviceData.online }}</div>
                     </div>
                     <div class="device-value flex-center">
                         <div class="value-label">离线</div>
-                        <div class="value-num on">{{ statusData.underline }}</div>
+                        <div class="value-num on">{{ deviceData.underline }}</div>
                     </div>
                     <div class="device-value flex-center"></div>
                 </div>
@@ -64,11 +52,11 @@
                             <div class="ranking-title">正常</div>
                             <div class="ranking-bottom flex-between">
                                 <div class="ranking-bar">
-                                    <div class="ranking-line normal" :style="`width: ${statusList[0].rate}`">
+                                    <div class="ranking-line normal" :style="`width: ${statusList.zhengchang}%`">
                                         <img class="ranking-ball" src="@/assets/images/largeScreen/fire/ranking-point01.png" alt="" />
                                     </div>
                                 </div>
-                                <div class="ranking-value">{{ statusList[0].rate }}</div>
+                                <div class="ranking-value">{{ statusList.zhengchang }}%</div>
                             </div>
                         </div>
                     </div>
@@ -78,11 +66,11 @@
                             <div class="ranking-title">故障</div>
                             <div class="ranking-bottom flex-between">
                                 <div class="ranking-bar">
-                                    <div class="ranking-line risk" :style="`width: ${statusList[1].rate}`">
+                                    <div class="ranking-line risk" :style="`width: ${statusList.guzhang}%`">
                                         <img class="ranking-ball" src="@/assets/images/largeScreen/fire/ranking-point02.png" alt="" />
                                     </div>
                                 </div>
-                                <div class="ranking-value">{{ statusList[1].rate }}</div>
+                                <div class="ranking-value">{{ statusList.guzhang }}%</div>
                             </div>
                         </div>
                     </div>
@@ -92,23 +80,23 @@
                             <div class="ranking-title">报警</div>
                             <div class="ranking-bottom flex-between">
                                 <div class="ranking-bar">
-                                    <div class="ranking-line danger" :style="`width: ${statusList[2].rate}`">
+                                    <div class="ranking-line danger" :style="`width: ${statusList.yanzhonggaojing}%`">
                                         <img class="ranking-ball" src="@/assets/images/largeScreen/fire/ranking-point03.png" alt="" />
                                     </div>
                                 </div>
-                                <div class="ranking-value">{{ statusList[2].rate }}</div>
+                                <div class="ranking-value">{{ statusList.yanzhonggaojing }}%</div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <!-- <div class="fire-power">
-                <div ref="line-chart" style="width: 100%; height: 100%"></div>
-            </div>
-            <div class="box-title">实时电流</div>
-            <div class="fire-current">
-                <div ref="bar-chart" style="width: 100%; height: 100%"></div>
-            </div> -->
+<!--             <div class="fire-power">-->
+<!--                <div ref="line-chart" style="width: 100%; height: 100%"></div>-->
+<!--            </div>-->
+<!--            <div class="box-title">实时电流</div>-->
+<!--            <div class="fire-current">-->
+<!--                <div ref="bar-chart" style="width: 100%; height: 100%"></div>-->
+<!--            </div>-->
         </div>
 
 <!--        <div class="fire-box fire-center"></div>-->
@@ -127,7 +115,7 @@
                             <div class="risk-td flex-center">
                                 <div class="risk-tag">{{ index + 1 }}</div>
                             </div>
-                            <div class="risk-td">{{ item.device }}</div>
+                            <div class="risk-td">{{ item.deviceName }}</div>
                             <div class="risk-td">{{ item.address }}</div>
                             <div class="risk-td">{{ item.count }}</div>
                         </div>
@@ -143,20 +131,20 @@
                         <div class="analysis-title">
                             <div class="title-text">单位响应率</div>
                         </div>
-                        <div class="analysis-row flex-between">
-                            <div class="analysis-data flex-center">
-                                <div>中联伟业</div>
-                                <div class="analysis-value">28%</div>
-                            </div>
-                            <div class="analysis-data flex-center">
-                                <div>中驰山庄</div>
-                                <div class="analysis-value">28%</div>
-                            </div>
-                            <div class="analysis-data flex-center">
-                                <div>椰海风情</div>
-                                <div class="analysis-value">28%</div>
-                            </div>
-                        </div>
+<!--                        <div class="analysis-row flex-between">-->
+<!--                            <div class="analysis-data flex-center">-->
+<!--                                <div>中联伟业</div>-->
+<!--                                <div class="analysis-value">28%</div>-->
+<!--                            </div>-->
+<!--                            <div class="analysis-data flex-center">-->
+<!--                                <div>中驰山庄</div>-->
+<!--                                <div class="analysis-value">28%</div>-->
+<!--                            </div>-->
+<!--                            <div class="analysis-data flex-center">-->
+<!--                                <div>椰海风情</div>-->
+<!--                                <div class="analysis-value">28%</div>-->
+<!--                            </div>-->
+<!--                        </div>-->
                     </div>
                 </div>
                 <div class="analysis-chart">
@@ -197,6 +185,8 @@
 
 <script>
 import * as echarts from 'echarts';
+import { getOverviewData,fireProportion ,fireProductStatus,fireProductAlert} from '@/api/iot/dashBoard';
+
 import 'echarts-gl';
 export default {
     name: 'Fire',
@@ -208,6 +198,29 @@ export default {
                 online: 70,
                 underline: 30,
             },
+            distributeData: [
+                {
+                    name: '标志灯',
+                    value: '159',
+                    percent: '1.59',
+                },
+                {
+                    name: '地面灯',
+                    value: '32',
+                    percent: '10.89',
+                },
+                {
+                    name: '楼层灯',
+                    value: '167',
+                    percent: '2.23',
+                },
+                {
+                    name: '禁止入内',
+                    value: '333',
+                    percent: '7.8',
+                }
+            ],
+
             // 消防设备数量
             legendList: [
                 { label: 'LORA感烟探测器', value: 10 },
@@ -223,50 +236,46 @@ export default {
                 underline: 30,
             },
             // 设备占比
-            statusList: [
-                { label: '正常', rate: '86%' },
-                { label: '故障', rate: '50%' },
-                { label: '报警', rate: '86%' },
-            ],
+            statusList: {},
             // 单位风险排行
             riskData: [
                 {
-                    device: 'AI摄像头',
+                    deviceName: 'AI摄像头',
                     address: '宝临厂区一号厂房',
                     count: 211,
                 },
                 {
-                    device: 'AI摄像头',
+                    deviceName: 'AI摄像头',
                     address: '宝临厂区一号厂房',
                     count: 211,
                 },
                 {
-                    device: 'AI摄像头',
+                    deviceName: 'AI摄像头',
                     address: '宝临厂区一号厂房',
                     count: 211,
                 },
                 {
-                    device: 'AI摄像头',
+                    deviceName: 'AI摄像头',
                     address: '宝临厂区一号厂房',
                     count: 211,
                 },
                 {
-                    device: 'AI摄像头',
+                    deviceName: 'AI摄像头',
                     address: '宝临厂区一号厂房',
                     count: 211,
                 },
                 {
-                    device: 'AI摄像头',
+                    deviceName: 'AI摄像头',
                     address: '宝临厂区一号厂房',
                     count: 211,
                 },
                 {
-                    device: 'AI摄像头',
+                    deviceName: 'AI摄像头',
                     address: '宝临厂区一号厂房',
                     count: 211,
                 },
                 {
-                    device: 'AI摄像头',
+                    deviceName: 'AI摄像头',
                     address: '宝临厂区一号厂房',
                     count: 211,
                 },
@@ -305,7 +314,274 @@ export default {
             barChart: null,
         };
     },
+
+    created() {
+        // 立即执行一次
+        this.executeMethods();
+        //
+        // // 设置定时器，每10秒执行一次
+        // this.timer = setInterval(() => {
+        //     this.executeMethods();
+        // }, 10000);
+
+    },
+    activated() {
+        // 组件激活时（页面可见时）启动定时器
+        this.timer = setInterval(() => {
+            this.executeMethods();
+        }, 10000);
+    },
+    deactivated() {
+        // 组件失活时（页面不可见时）清除定时器
+        if (this.timer) {
+            clearInterval(this.timer);
+            this.timer = null;
+        }
+    },
+    beforeDestroy() {
+        // 组件销毁时确保清除定时器
+        if (this.timer) {
+            clearInterval(this.timer);
+        }
+    },
     methods: {
+        findDevice(productId) {
+            this.$router.push({
+                path: '/iotdev/iot/device',
+                query: {
+                    t: Date.now(),
+                    productId: productId,
+                },
+            });
+        },
+        executeMethods(){
+            //设备数量
+            this.getDeviceData();
+            //设备占比
+            this.fireProportion();
+            //设备状态检测
+            this.fireProductStatus();
+            //单位风险排行
+            this.fireProductAlert();
+        },
+        getDeviceData() {
+            getOverviewData().then((response) => {
+                this.deviceData = response.data.fire;
+            });
+        },
+        fireProportion() {
+            fireProportion().then((response) => {
+                this.distributeData = response.data;
+                this.updateBarChart();
+            });
+        },
+        fireProductStatus() {
+            fireProductStatus().then((response) => {
+                this.statusList = response.data.fire;
+            });
+        },
+        fireProductAlert() {
+            fireProductAlert().then((response) => {
+                this.riskData = response.data;
+            });
+        },
+
+        initBarChart() {
+            this.barChart = this.$echarts.init(this.$refs['bar-chart']);
+            this.updateBarChart();
+        },
+        updateBarChart() {
+            var colorList = ['#17f99e', '#2adfd4', '#09a7ff', '#FFFFFF', '#03ffff', '#46FFE9', '#A3F9FE', '#0084FF', '#0578B9'];
+            // 颜色值配置一个空，用于显示间距
+            const colorList1 = ['#17f99e', '', '#2adfd4', '', '#09a7ff', '', '#FFFFFF', '', '#03ffff', '', '#46FFE9', '', '#A3F9FE', '', '#0084FF', '', '#0578B9', ''];
+            const colorList2 = [
+                'rgba(255, 208, 118, 0.4)',
+                '',
+                'rgba(69, 244, 245, 0.4)',
+                '',
+                'rgba(7, 166, 255, 0.4)',
+                '',
+                'rgba(255, 255, 255, 0.4)',
+                '',
+                'rgba(0, 194, 255, 0.4)',
+                '',
+                'rgba(163, 249, 254, 0.4)',
+                '',
+                'rgba(0, 132, 255, 0.4)',
+                '',
+                'rgba(5, 120, 185, 0.4)',
+                '',
+            ];
+            var data = [];
+            let sum = 0;
+            let optionData = [];
+            this.distributeData.forEach((item) => {
+                sum += Number(item.value);
+            });
+            this.distributeData.forEach((item) => {
+                optionData.push({ value: item.value, name: item.name });
+                // 配置一个空值
+                optionData.push({ name: '', value: sum / 100, itemStyle: { color: 'transparent' } });
+            });
+            let that = this;
+            var option = {
+                tooltip: {
+                    trigger: 'item',
+                },
+                title: {
+                    text: `{name|${sum}}{unit|台}`,
+                    left: '24%',
+                    top: 'center', // '48%',
+                    // itemGap: 10,
+                    itemGap: 0,
+                    textStyle: {
+                        color: '#fff',
+                        fontSize: 38,
+                        fontWeight: 500,
+                        rich: {
+                            name: {
+                                fontSize: 20,
+                                color: '#00FFFF',
+                            },
+                            unit: {
+                                fontSize: 16,
+                                padding: [0, 0, 0, 5],
+                            },
+                        },
+                    },
+                    textAlign: 'center',
+                },
+                legend: {
+                    icon: 'none',
+                    orient: 'vertical',
+                    top: 'middle',
+                    right: 10,
+                    itemWidth: 8,
+                    itemHeight: 8,
+                    formatter: (name) => {
+                        let obj = that.distributeData.find((item) => item.name === name);
+                        const arr = [`{iconName|}{offsetBlock|}    {name|${name}}{percent|${obj.percent}}{unit|%}`];
+                        return arr.join('');
+                    },
+                    align: 'right',
+                    textStyle: {
+                        color: '#FFF',
+                        fontSize: 12,
+                        lineHeight: 20,
+                        rich: {
+                            name: {
+                                color: 'rgba(255,255,255, 0.9)',
+                                fontSize: 12,
+                                align: 'left',
+                                textAlign: 'left',
+                                padding: [0, 5, 0, 5],
+                            },
+                            percent: {
+                                // color: '#2BDFD4',
+                                fontSize: 12,
+                                width: 40,
+                                // textAlign: 'right',
+                                // backgroundColor: '#00b7ff',
+                                // padding: [0, 0, 0, 30]
+                            },
+                            unit: {
+                                color: 'rgba(255,255,255, 0.7)',
+                                fontSize: 12,
+                                // width: 100,
+                                padding: [0, 10, 0, 5],
+                            },
+                        },
+                    },
+                    data: that.distributeData.map((dItem, dIndex) => {
+                        let maxLen = 0;
+                        that.distributeData.forEach((item) => {
+                            if (maxLen < item.name.length) {
+                                maxLen = item.name.length;
+                            }
+                        });
+                        return {
+                            ...dItem,
+                            textStyle: {
+                                rich: {
+                                    iconName: {
+                                        width: 8,
+                                        height: 8,
+                                        borderRadius: 2,
+                                        backgroundColor: colorList[dIndex],
+                                    },
+                                    // 定义特殊颜色
+                                    percent: {
+                                        color: colorList[dIndex],
+                                    },
+                                    value: {
+                                        color: colorList[dIndex],
+                                    },
+                                    offsetBlock: {
+                                        width: 8,
+                                        padding: [0, -((maxLen - dItem.name.length) * 10), 0, 0],
+                                        height: 8,
+                                    },
+                                    name: {
+                                        width: 50,
+                                        padding: [0, 40 + (maxLen - dItem.name.length) * 10, 0, 0],
+                                        // padding:  [0, 40 +  (maxLen - dItem.name.length)* 10, 0, 0]
+                                    },
+                                },
+                            },
+                        };
+                    }),
+                },
+
+                series: [
+                    {
+                        // 最外圆圈
+                        type: 'pie',
+                        zlevel: 1,
+
+                        radius: ['50%', '75%'],
+                        center: ['25%', '50%'],
+                        itemStyle: {
+                            //  borderColor: '#0A1934',
+                            // borderWidth:5,
+                            color: function (params) {
+                                return colorList1[params.dataIndex];
+                            },
+                        },
+                        label: {
+                            show: false,
+                        },
+                        data: optionData,
+                    },
+                    {
+                        type: 'pie',
+                        radius: ['79%', '80%'],
+                        center: ['25%', '50%'],
+
+                        // radius: '90%',
+                        emphasis: {
+                            scaleSize: 20,
+                        },
+                        clockwise: false,
+
+                        itemStyle: {
+                            shadowBlur: 1,
+                            shadowColor: 'rgba(15, 79, 150,0.61)',
+                            color: 'rgba(23,138,173,1)',
+                        },
+                        label: {
+                            show: false,
+                        },
+                        data: [0],
+                    },
+                ],
+            };
+            this.barChart.setOption(option);
+        },
+
+
+
+
+
         initLineChartBj() {
             this.lineChartBj = this.$echarts.init(this.$refs['line-Chart-Bj']);
             const dataX = ['中联伟业', '中驰山庄', '椰海风情'];
@@ -675,6 +951,7 @@ export default {
     mounted() {
         this.drawStats();
         this.initLineChartBj();
+        this.initBarChart();
         this.resize();
         // this.initBarChartBj();
     },
@@ -722,7 +999,6 @@ export default {
             &:has(.fire-overview) {
                 padding: 16px 20px;
             }
-
             .fire-overview {
                 height: 502px;
                 box-sizing: border-box;
@@ -863,7 +1139,9 @@ export default {
                     }
                 }
             }
-
+            .security-current {
+                height: 260px;
+            }
             .fire-device {
                 height: 300px;
                 box-sizing: border-box;
@@ -1090,7 +1368,7 @@ export default {
                 height: 307px;
 
                 .analysis-top {
-                    height: 94px;
+                    height: 67px;
 
                     .analysis-icon {
                         width: 65px;

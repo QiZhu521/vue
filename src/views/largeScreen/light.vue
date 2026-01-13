@@ -655,12 +655,12 @@ export default {
                         }
                     });
 
-                    console.log('this.realAxisData : ', this.realAxisData);
-                    console.log('this.realSeriesData : ', this.realSeriesData);
-                    console.log('this.jianData : ', this.jianData);
-                    console.log('this.fengData : ', this.fengData);
-                    console.log('this.pingData : ', this.pingData);
-                    console.log('this.guData : ', this.guData);
+                    // console.log('this.realAxisData : ', this.realAxisData);
+                    // console.log('this.realSeriesData : ', this.realSeriesData);
+                    // console.log('this.jianData : ', this.jianData);
+                    // console.log('this.fengData : ', this.fengData);
+                    // console.log('this.pingData : ', this.pingData);
+                    // console.log('this.guData : ', this.guData);
                     this.updateBarChart();
                     // 4. 强制更新图表（Vue响应式可能不会立即更新）
                     // this.$nextTick(() => {

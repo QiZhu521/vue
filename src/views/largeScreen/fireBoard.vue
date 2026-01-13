@@ -28,8 +28,8 @@
                 <div class="data-table">
                     <div class="data-head flex-between">
                         <div class="data-td">日期</div>
-                        <div class="data-td">告警级别动态加载1</div>
-                        <div class="data-td">告警级别动态加载2</div>
+                        <div class="data-td">轻微问题</div>
+                        <div class="data-td">严重告警</div>
                         <div class="data-td">告警总数</div>
                     </div>
                     <div class="data-body">
@@ -79,8 +79,8 @@
                             </div>
                             <div class="data-body">
                                 <div class="data-row flex-between" v-for="(item, index) in warningList" :key="index">
-                                    <div class="data-td">{{ item.warningName }}</div>
-                                    <div class="data-td">{{ item.deviceId }}</div>
+                                    <div class="data-td">{{ item.alertName }}</div>
+                                    <div class="data-td">{{ item.serialNumber }}</div>
                                     <div class="data-td">{{ item.deviceName }}</div>
                                     <div class="data-td sum">{{ item.level }}</div>
                                 </div>
@@ -119,7 +119,7 @@
 <script>
 import * as echarts from 'echarts';
 import nullIcon from '@/assets/icon/null.png';
-import {getOnlineData} from '@/api/iot/dashBoard';
+import {getOnlineData,getDeviceGroupNum,getDailyAlertCount,getTodayAlert,getFireDeviceData} from '@/api/iot/dashBoard';
 export default {
     name: 'FireBoard',
     data() {
@@ -149,14 +149,14 @@ export default {
             ],
             // 今日告警列表-表格数据
             warningList: [
-                { warningName: '设备停机', deviceId: '0001', deviceName: '设备1', level: '一级' },
-                { warningName: '设备停机', deviceId: '0001', deviceName: '设备1', level: '一级' },
-                { warningName: '设备停机', deviceId: '0001', deviceName: '设备1', level: '一级' },
-                { warningName: '设备停机', deviceId: '0001', deviceName: '设备1', level: '一级' },
-                { warningName: '设备停机', deviceId: '0001', deviceName: '设备1', level: '一级' },
-                { warningName: '设备停机', deviceId: '0001', deviceName: '设备1', level: '一级' },
-                { warningName: '设备停机', deviceId: '0001', deviceName: '设备1', level: '一级' },
-                { warningName: '设备停机', deviceId: '0001', deviceName: '设备1', level: '一级' },
+                { alertName: '设备停机', serialNumber: '0001', deviceName: '设备1', level: '一级' },
+                { alertName: '设备停机', serialNumber: '0001', deviceName: '设备1', level: '一级' },
+                { alertName: '设备停机', serialNumber: '0001', deviceName: '设备1', level: '一级' },
+                { alertName: '设备停机', serialNumber: '0001', deviceName: '设备1', level: '一级' },
+                { alertName: '设备停机', serialNumber: '0001', deviceName: '设备1', level: '一级' },
+                { alertName: '设备停机', serialNumber: '0001', deviceName: '设备1', level: '一级' },
+                { alertName: '设备停机', serialNumber: '0001', deviceName: '设备1', level: '一级' },
+                { alertName: '设备停机', serialNumber: '0001', deviceName: '设备1', level: '一级' },
             ],
             // 每日在线率-表格数据
             onlineData: [
@@ -217,12 +217,44 @@ export default {
             orderData: [1100, 1200, 800, 900, 1000, 400, 500, 1200, 1150, 800, 1026, 1300],
         };
     },
-    created() {},
+    created() {
+        //在线率
+        this.getOnlineData();
+        //设备分组详情
+        this.getDeviceGroupNum();
+        //每日告警数
+        this.getDailyAlertCount();
+        //今日告警信息
+        this.getTodayAlert();
+        //设备数量
+        this.getFireDeviceData();
+    },
     methods: {
+        getFireDeviceData(){
+            getFireDeviceData().then((response) => {
+                this.deviceData = response.data.deviceStatusList[0];
+            });
+        },
+        getTodayAlert(){
+            getTodayAlert("智慧消防").then((response) => {
+                this.warningList = response.data;
+            });
+        },
+        getDailyAlertCount(){
+            getDailyAlertCount("智慧消防").then((response) => {
+                this.warningData = response.data;
+            });
+        },
         getOnlineData() {
             getOnlineData("智慧消防").then((response) => {
                 this.onlineData = response.data;
 
+            });
+        },
+        getDeviceGroupNum() {
+            getDeviceGroupNum("智慧消防").then((response) => {
+                this.overviewData = response.data;
+                this.updateDrawOverviewChart();
             });
         },
         findDevice(categoryName) {
@@ -339,6 +371,9 @@ export default {
         },
         drawOverviewChart() {
             this.overviewChart = this.$echarts.init(this.$refs['overview-chart']);
+            this.updateDrawOverviewChart();
+        },
+        updateDrawOverviewChart() {
             let that = this;
             var colorList = [
                 {
@@ -439,17 +474,40 @@ export default {
                 },
             ];
 
+            // 定义计算总和的方法（抽离成独立函数方便复用）
+            const calculateSum = (selectedNames) => {
+                // 如果没有传入选中的名称，默认计算所有数据的总和
+                if (!selectedNames || selectedNames.length === 0) {
+                    return that.overviewData.reduce((total, item) => total + Number(item.value), 0);
+                }
+                // 只计算选中图例对应的数据总和
+                return that.overviewData
+                    .filter(item => selectedNames.includes(item.name))
+                    .reduce((total, item) => total + Number(item.value), 0);
+            };
+
+            // 初始总和（所有数据）
+            let sum = calculateSum();
             let option = {
                 title: {
-                    text: this.overviewSum,
-                    subtext: this.overviewTitle,
-                    x: '20%',
-                    y: '35%',
+                    text: `${sum}台`,
+                    left: '19%',
+                    top: 'center',
                     textAlign: 'center',
                     textStyle: {
-                        fontSize: 16,
-                        fontWeight: 'normal',
-                        color: '#FFFFFF',
+                        color: '#fff',
+                        fontSize: 25,
+                        fontWeight: 500,
+                        rich: {
+                            name: {
+                                fontSize: 20,
+                                color: '#00FFFF',
+                            },
+                            unit: {
+                                fontSize: 16,
+                                padding: [0, 0, 0, 5],
+                            },
+                        },
                     },
                     subtextStyle: {
                         fontSize: 12,
@@ -470,9 +528,7 @@ export default {
                         itemGap: 25,
                         data: this.overviewData,
                         formatter: function (name) {
-                            let obj = that.overviewData.find((i) => {
-                                return i.name == name;
-                            });
+                            let obj = that.overviewData.find((item) => item.name === name);
                             return '{name|' + name + '}{value|' + obj.value + '个}';
                         },
                         textStyle: {
@@ -542,6 +598,21 @@ export default {
                 ],
             };
             this.overviewChart.setOption(option);
+            this.overviewChart.setOption(option);
+            // 监听图例选中状态改变事件
+            this.overviewChart.off('legendselectchanged'); // 先移除旧的监听，避免重复绑定
+            this.overviewChart.on('legendselectchanged', function (params) {
+                // params.selected 是一个对象，key 是图例名称，value 是是否选中
+                const selectedNames = Object.keys(params.selected).filter(name => params.selected[name]);
+                // 重新计算总和
+                const newSum = calculateSum(selectedNames);
+                // 更新标题文本
+                that.overviewChart.setOption({
+                    title: {
+                        text: `${newSum}盏`
+                    }
+                });
+            });
             this.overviewChart.resize();
         },
         drawOrderChart() {

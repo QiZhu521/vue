@@ -44,16 +44,21 @@
                 </div>
             </div>
             <div class="box-title">设备详情</div>
-            <div class="overview-list">
-                <div class="overview-card" v-for="(item, index) in legendList" :key="index">
+            <div class="overview-list"  ref="scrollContainer" >
+                <div class="overview-card" v-for="(item, index) in legendList" :key="index"
+                     @mouseenter="pauseListScroll"
+                     @mouseleave="resumeListScroll">
                     <div class="card-main flex-between">
                         <div class="card-title">{{ item.label }}</div>
-                        <div class="card-value">{{ item.value }}</div>
+                        <div class="card-value"
+                             :class="{
+                            'card-value2': item.value== '运行中',
+                          }">{{ item.value }}</div>
                     </div>
                 </div>
             </div>
             <div class="box-title">
-                近一年完成报告数
+                近三个月完成报告数
             </div>
             <div class="electric-power">
 <!--                <div ref="echartsRef" style="width: 100%; height: 100%"></div>-->
@@ -100,57 +105,58 @@
                                 min-width="50"
                             ></el-table-column>
 
-                        <!-- 试验名称 -->
+                        <!-- 实验名称 -->
                         <el-table-column
-                            label="试验名称"
+                            label="实验名称"
                             prop="experimentName"
-                            min-width="150"
+                            min-width="140"
                         ></el-table-column>
 
                         <!-- 接收时间 -->
                         <el-table-column
-                            label="接收时间"
+                            label="接收时间 /实验时间"
                             prop="receiveTime"
-                            width="150"
-                            align="center"
-                        ></el-table-column>
-                        <!-- 实验时间 -->
-                        <el-table-column
-                            label="实验时间"
-                            prop="experimentTime"
-                            width="150"
-                            align="center"
-                        ></el-table-column>
-
-                        <!-- 试验状态：带状态样式 -->
-                        <el-table-column
-                            label="试验状态"
-                            prop="experimentStatus"
                             width="100"
                             align="center"
-                        >
-                            <template slot-scope="scope">
-                                <el-tag
-                                    :type="getStatusTagType(scope.row.experimentStatus)"
-                                    size="small"
-                                >
-                                    {{ scope.row.experimentStatus }}
-                                </el-tag>
-                            </template>
-                        </el-table-column>
+                        ></el-table-column>
 
-                        <!-- 试验说明 -->
+                            <!-- 实验状态：带状态样式 -->
+                            <el-table-column
+                                label="实验状态"
+                                prop="experimentStatus"
+                                width="100"
+                                align="center"
+                            >
+                                <template slot-scope="scope">
+                                    <el-tag
+                                        :type="getStatusTagType(scope.row.experimentStatus)"
+                                        size="small"
+                                    >
+                                        {{ scope.row.experimentStatus }}
+                                    </el-tag>
+                                </template>
+                            </el-table-column>
+                        <!-- 标准要求 -->
                         <el-table-column
-                            label="试验说明"
+                            label="标准要求"
+                            prop="experimentTime"
+                            width="250"
+                            align="center"
+                        ></el-table-column>
+
+
+                        <!-- 实验说明 -->
+                        <el-table-column
+                            label="检验结果"
                             prop="experimentDesc"
-                            min-width="220"
+                            min-width="320"
                         ></el-table-column>
 
                         <!-- 说明信息 -->
                         <el-table-column
-                            label="说明信息"
+                            label="单项结论"
                             prop="explainInfo"
-                            min-width="250"
+                            min-width="50"
                         ></el-table-column>
                         </el-table>
                     </div>
@@ -159,7 +165,7 @@
             <div class="electric-box electric-center flex-center">
                 <div class="video-card" v-for="(item, index) in sipList" :key="index">
                     <div class="video-name">{{ item.deviceName }}</div>
-                    <player width="420px" height="245px" :ref="`player_${index}`" :playerinfo="{ playtype: 'play', deviceId: item.deviceSipId, channelId: item.channelSipId }"></player>
+                    <player width="490px" height="245px" :ref="`player_${index}`" :playerinfo="{ playtype: 'play', deviceId: item.deviceSipId, channelId: item.channelSipId }"></player>
                     <i class="el-icon-caret-right btn" @click="handlePlay($event, item, index)"></i>
                 </div>
                 <el-empty :image="nullIcon" :image-size="100" v-if="sipList.length == 0"></el-empty>
@@ -205,6 +211,7 @@ export default {
         return {
             sipList: [],
             isScrollPaused: false, // 滚动暂停标识
+            isListScrollPaused: false, // 设备列表滚动暂停标识
 
             tableLoading: false,
             experimentTableData: [], // 表格数据源
@@ -213,12 +220,16 @@ export default {
             scrollInterval: 20, // 滚动间隔（毫秒，值越小滚动越流畅）
 
             legendList: [
-                { label: 'LORA感烟探测器', value: 10 },
-                { label: 'AI摄像头', value: 10 },
-                { label: 'NB感烟探测器', value: 10 },
-                { label: '消防主机', value: 20 },
-                { label: '智能断路器', value: 10 },
-                { label: '其他设备', value: 10 },
+                { label: '高低温交变湿热试验箱', value: "运行中" },
+                { label: '积分球', value: "运行中" },
+                { label: '水压试验机（电接点压力表）', value: "运行中" },
+                { label: '落球冲击试验机', value: "运行中" },
+                { label: '摆管淋雨试验装置', value: "运行中" },
+                { label: '盐雾试验箱', value: "已停止" },
+                { label: '卧式分布光度计', value: "已停止" },
+                { label: '砂尘试验箱', value: "运行中" },
+                { label: '紫外老化试验箱', value: "已停止" },
+                { label: '热剧变试验箱', value: "运行中" },
             ],
             weatherTimer: null, // 定时器实例，用于清除定时器
 
@@ -297,8 +308,8 @@ export default {
             // powerAxisData: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'], //X轴
             // powerSeriesData: [820, 932, 901, 934, 1290, 1330, 1320, 932, 901, 1290, 1330,932 ], //数据
             // 能耗用电统计
-            powerAxisData: [ '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12','1'], //X轴
-            powerSeriesData: [ 8,10,11,14,13,15,15,17,20,17,18,15], //数据
+            powerAxisData: [  '11', '12','1'], //X轴
+            powerSeriesData: [ 17,18,15], //数据
             //中间数据统计
             deviceStatus: {
                 online: 48,
@@ -684,69 +695,340 @@ export default {
         initTableData() {
             this.tableLoading = true;
             // 模拟多组数据（超过容器高度，触发纵向滚动）
-            const mockData = [
+            const mockData =[
                 {
-                    id:"1",
-                    experimentName: "高温环境下材料耐腐蚀性试验",
-                    receiveTime: "2025-12-01 08:00",
-                    experimentTime: "2025-12-01 08:30",
-                    experimentStatus: "进行中",
-                    experimentDesc: "本试验主要验证不锈钢材料在60℃高温、高湿度环境下的耐腐蚀性，持续时间72小时，记录材料表面腐蚀程度变化。",
-                    explainInfo: "试验设备：高温湿热试验箱；试验人员：王广伟；备注：需每2小时记录一次数据"
+                    "id": "1",
+                    "experimentName": "（防爆LED照明灯40W）结构检查",
+                    "receiveTime": "2026.1.22   —————   2026.1.23",
+                    "experimentTime": "相关标准要求。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "1.防爆结构符合标准要求;2.紧固件、接地、标志符合标准要求;3.隔爆接合面参数符合技术文件及标准规定;4.有外壳防护措施;",
+                    "explainInfo": "合格"
                 },
                 {
-                    id:"2",
-                    experimentName: "机械强度疲劳测试",
-                    receiveTime: "2025-12-02 13:40",
-                    experimentTime: "2025-12-02 14:15",
-                    experimentStatus: "已完成",
-                    experimentDesc: "对合金零件进行10万次循环加载测试，验证其抗疲劳性能，测试载荷为500N，加载频率为10Hz。",
-                    explainInfo: " "
+                    "id": "2",
+                    "experimentName": "（防爆LED照明灯40W）抗冲击试验",
+                    "receiveTime": "2026.1.22   —————   ",
+                    "experimentTime": "外壳、引入装置、观察窗等部分经1kg重锤，下落高度分别为0.7m/0.4m冲击试验，不应引起影响设备防爆型式失效的任何损伤。",
+                    "experimentStatus": "待开始",
+                    "experimentDesc": "",
+                    "explainInfo": ""
                 },
                 {
-                    id:"3",
-                    experimentName: "电气性能绝缘测试",
-                    receiveTime: "2025-12-03 09:30",
-                    experimentTime: "2025-12-03 10:00",
-                    experimentStatus: "待开始",
-                    experimentDesc: "测试电气设备在额定电压10kV下的绝缘电阻值，要求绝缘电阻不低于1000MΩ，测试环境温度25℃，湿度60%。",
-                    explainInfo: "准备工作：已完成设备接线检查；试验仪器：数字式绝缘电阻测试仪；计划用时：1小时"
+                    "id": "3",
+                    "experimentName": "（防爆LED照明灯60W）抗冲击试验",
+                    "receiveTime": "2026.1.23   —————   2026.1.24",
+                    "experimentTime": "外壳、引入装置、观察窗等部分经1kg重锤，下落高度分别为0.7m/0.4m冲击试验，不应引起影响设备防爆型式失效的任何损伤。",
+                    "experimentStatus": "进行中",
+                    "experimentDesc": "",
+                    "explainInfo": ""
                 },
                 {
-                    id:"4",
-                    experimentName: "低温环境下电池容量测试",
-                    receiveTime: "2025-12-04 09:40",
-                    experimentTime: "2025-12-04 09:45",
-                    experimentStatus: "异常",
-                    experimentDesc: "在-20℃低温环境下，测试锂电池的放电容量及循环稳定性，对比常温环境下的容量衰减情况。",
-                    explainInfo: "异常原因：试验过程中低温箱温度波动超出允许范围（±2℃），已暂停试验，待设备校准后重新开始"
+                    "id": "4",
+                    "experimentName": "（防爆LED照明灯40W）热剧变试验",
+                    "receiveTime": "2026.1.22   —————   2026.1.24",
+                    "experimentTime": "在82.2℃温度下，用温度为10.0℃,直径为1mm的喷嘴对玻璃透明罩喷水，不发生可见损坏。",
+                    "experimentStatus": "进行中",
+                    "experimentDesc": "",
+                    "explainInfo": ""
+
                 },
                 {
-                    id:"5",
-                    experimentName: "材料拉伸强度试验",
-                    receiveTime: "2025-12-05 15:00",
-                    experimentTime: "2025-12-05 15:30",
-                    experimentStatus: "进行中",
-                    experimentDesc: "采用电子万能试验机对塑料试样进行拉伸测试，拉伸速度为5mm/min，记录断裂强度及伸长率。",
-                    explainInfo: "试样规格：长100mm、宽10mm、厚2mm；数量：5组；当前进度：3/5组测试完成"
+                    "id": "5",
+                    "experimentName": "（防爆LED照明灯40W）外壳耐压试验",
+                    "receiveTime": "2026.1.20   —————   2026.1.22",
+                    "experimentTime": "试验后未发生与防爆型式失效的永久性变形或损坏，在结合面任何部位的间隙都不应有永久性的增大。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "1.参考压力测定               接线腔：试验次数：5次       最高爆炸压力： 0.4130MP  ; 2) 电器腔：试验次数：5次  最高爆炸压力： 0.5663MPa  3) 光源腔：5次            最高爆炸压力： 0.577MPa     对样件实施1.5倍参考压力试验，历时10s无损坏",
+                    "explainInfo": "合格"
                 },
                 {
-                    id:"6",
-                    experimentName: "气密性检测试验",
-                    receiveTime: "2025-12-06 9:10",
-                    experimentTime: "2025-12-06 11:20",
-                    experimentStatus: "已完成",
-                    experimentDesc: "对压力容器进行气密性测试，充气压力为1.2MPa，保压30分钟，检查是否存在泄漏现象。",
-                    explainInfo: "测试结果：无泄漏，合格；检测仪器：智能压力泄漏测试仪；试验人员：李四"
+                    "id": "6",
+                    "experimentName": "（防爆LED照明灯40W）耐热试验",
+                    "receiveTime": "2026.1.18   —————   2026.1.20",
+                    "experimentTime": "密封垫、O形圈存放在相对湿度90%,温度为95℃的环境中672h,应无明显变化。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "试验部件均无明显变化。",
+                    "explainInfo": "合格"
                 },
                 {
-                    id:"7",
-                    experimentName: "光学透过率测试",
-                    receiveTime: "2025-12-07 10:00 ",
-                    experimentTime: "2025-12-07 13:00 ",
-                    experimentStatus: "待开始",
-                    experimentDesc: "测试玻璃样品在可见光波段（400-760nm）的透过率，要求平均透过率不低于90%。",
-                    explainInfo: "样品数量：10片；测试设备：分光光度计；准备情况：样品已清洁完毕，等待测试"
+                    "id": "7",
+                    "experimentName": "（防爆LED照明灯40W）耐寒试验",
+                    "receiveTime": "2026.1.18   —————   2026.1.19",
+                    "experimentTime": "密封垫、O形圈存放在温度为-25℃的环境中24h,应无明显变化。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "试验部件均无明显变化。",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "8",
+                    "experimentName": "（防爆LED照明灯60W）结构检查",
+                    "receiveTime": "2026.1.18   —————   2026.1.20",
+                    "experimentTime": "相关标准要求。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "1.防爆结构符合标准要求；; 2.紧固件、接地、标志符合标准要求；; 3.隔爆接合面参数符合技术文件及标准规定；             4.有外壳防护措施 ；",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "9",
+                    "experimentName": "（防爆LED照明灯40W）外壳防护（IP）",
+                    "receiveTime": "2026.1.18   —————   2026.1.20",
+                    "experimentTime": "经IP6X防尘试验，外壳内应无明显的灰尘沉积。经IPX6防水试验，外壳内应无影响设备正常操作或安全的积水。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "外壳内无粉尘。            外壳内无积水。            防护等级 IP66。           衬垫仍保持在原处。",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "10",
+                    "experimentName": "（防爆LED照明灯60W）外壳防护（IP）",
+                    "receiveTime": "2026.1.15   —————   2026.1.17",
+                    "experimentTime": "经IP6X防尘试验，外壳内应无明显的灰尘沉积。                 经IPX6防水试验，外壳内应无影响设备正常操作或安全的积水。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "外壳内无粉尘。            外壳内无积水。            防护等级 IP66。           衬垫仍保持在原处。",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "11",
+                    "experimentName": "（防爆LED照明灯60W）外壳耐压试验",
+                    "receiveTime": "2026.1.15   —————   2026.1.16",
+                    "experimentTime": "试验后未发生与防爆型式失效的永久性变形或损坏，在结合面任何部位的间隙都不应有永久性的增大。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "1.参考压力测定               接线腔：试验次数：5次       最高爆炸压力： 0.4130MP  ; 2) 电器腔：试验次数：5次  最高爆炸压力： 0.5663MPa  3) 光源腔：5次            最高爆炸压力： 0.577MPa     对样件实施1.5倍参考压力试验，历时10s无损坏",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "12",
+                    "experimentName": "（防爆LED照明灯60W）热剧变试验",
+                    "receiveTime": "2026.1.15   —————   2026.1.17",
+                    "experimentTime": "在82.2℃温度下，用温度为10.0℃,直径为1mm的喷嘴对玻璃透明罩喷水，不发生可见损坏。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "Ⅱ类最高表面温度： 68.8℃;符合Ⅱ类设备T6温度组别。                  Ⅲ类最高表面 温度： 68.8℃;符合粉尘环境T80℃要求 。                   (环境温度按+40℃修正)",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "13",
+                    "experimentName": "（防爆LED照明灯60W）耐热试验",
+                    "receiveTime": "2026.1.10   —————   2026.1.11",
+                    "experimentTime": "密封垫、O形圈存放在相对湿度90%,温度为95℃的环境中672h,应无明显变化。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "试验部件均无明显变化。",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "14",
+                    "experimentName": "（防爆LED照明灯60W）耐寒试验",
+                    "receiveTime": "2026.1.10   —————   2026.1.12",
+                    "experimentTime": "密封垫、O形圈存放在温度为-25℃的环境中24h,应无明显变化。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "试验部件均无明显变化。",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "15",
+                    "experimentName": "（防爆防腐操作柱BZC8050）结构检查",
+                    "receiveTime": "2026.1.10   —————   2026.1.11",
+                    "experimentTime": "相关标准要求。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "1.防爆结构符合标准要求；; 2.紧固件、接地、标志符合标准要求；; 3.有外壳防护措施 ；",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "16",
+                    "experimentName": "（防爆防腐操作柱BZC8050）抗冲击试验",
+                    "receiveTime": "2025.12.30   —————   2025.12.31",
+                    "experimentTime": "外壳分别在 87.0℃和-45℃下承受质量为 1kg; 的试验物体，垂直落下高度为 0.7m 的冲击试; 验，结果均无损坏。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "未损伤，防爆型式未失效。",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "17",
+                    "experimentName": "（防爆防腐操作柱BZC8050）外壳防护（IP）",
+                    "receiveTime": "2025.12.30   —————   2026.1.1",
+                    "experimentTime": "经IP6X防尘试验，外壳内应无明显的灰尘沉积。                 经IPX6防水试验，外壳内应无影响设备正常操作或安全的积水。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "外壳内无粉尘。            外壳内无积水。            防护等级 IP66。           衬垫仍保持在原处。",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "18",
+                    "experimentName": "（防爆防腐操作柱BZC8050）耐热试验",
+                    "receiveTime": "2025.12.30   —————   2025.12.31",
+                    "experimentTime": "密封垫、O形圈存放在相对湿度90%,温度为95℃的环境中672h,应无明显变化。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "试验部件均无明显变化。",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "19",
+                    "experimentName": "（防爆防腐操作柱BZC8050）耐寒试验",
+                    "receiveTime": "2025.12.30   —————   2026.1.1",
+                    "experimentTime": "密封垫、O形圈存放在温度为-25℃的环境中24h,应无明显变化。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "试验部件均无明显变化。",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "20",
+                    "experimentName": "（防爆接线盒BHD51）结构检查",
+                    "receiveTime": "2025.12.25   —————   2025.12.26",
+                    "experimentTime": "相关标准要求。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "1.防爆结构符合标准要求；; 2.紧固件、接地、标志符合标准要求；; 3.隔爆接合面参数符合技术文件及标准规定；             4.有外壳防护措施 ；",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "21",
+                    "experimentName": "（防爆接线盒BHD51）抗冲击试验",
+                    "receiveTime": "2025.12.25   —————   2025.12.27",
+                    "experimentTime": "外壳、引入装置、观察窗等部分经1kg重锤，下落高度分别为0.7m/0.4m冲击试验，不应引起影响设备防爆型式失效的任何损伤。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "未损伤，防爆型式未失效。",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "22",
+                    "experimentName": "（防爆接线盒BHD51）外壳防护（IP）",
+                    "receiveTime": "2025.12.25   —————   2025.12.26",
+                    "experimentTime": "经IP6X防尘试验，外壳内应无明显的灰尘沉积。                 经IPX6防水试验，外壳内应无影响设备正常操作或安全的积水。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "外壳内无粉尘。            外壳内无积水。            防护等级 IP66。           衬垫仍保持在原处。",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "23",
+                    "experimentName": "（防爆接线盒BHD51）外壳耐压试验",
+                    "receiveTime": "2025.12.25   —————   2025.12.27",
+                    "experimentTime": "试验后未发生与防爆型式失效的永久性变形或损坏，在结合面任何部位的间隙都不应有永久性的增大。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "1.参考压力测定                 ;  电器腔：试验次数：5次  最高爆炸压力： 0.466MPa       对样件实施1.5倍参考压力试验，历时10s无损坏",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "24",
+                    "experimentName": "（防爆接线盒BHD51）耐热试验",
+                    "receiveTime": "2025.12.20   —————   2025.12.21",
+                    "experimentTime": "密封垫、O形圈存放在相对湿度90%,温度为95℃的环境中672h,应无明显变化。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "试验部件均无明显变化。",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "25",
+                    "experimentName": "（防爆接线盒BHD51）耐寒试验",
+                    "receiveTime": "2025.12.20   —————   2025.12.22",
+                    "experimentTime": "密封垫、O形圈存放在温度为-25℃的环境中24h,应无明显变化。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "试验部件均无明显变化。",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "26",
+                    "experimentName": "（防爆防腐接线箱BXJ8050）结构检查",
+                    "receiveTime": "2025.12.20   —————   2025.12.21",
+                    "experimentTime": "相关标准要求。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "1.防爆结构符合标准要求；; 2.紧固件、接地、标志符合标准要求；; 3.有外壳防护措施 ；",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "27",
+                    "experimentName": "（防爆防腐接线箱BXJ8050）抗冲击试验",
+                    "receiveTime": "2025.12.20   —————   2025.12.22",
+                    "experimentTime": "外壳分别在 87.0℃和-45℃下承受质量为 1kg; 的试验物体，垂直落下高度为 0.7m 的冲击试; 验，结果均无损坏。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "未损伤，防爆型式未失效。",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "28",
+                    "experimentName": "（防爆防腐接线箱BXJ8050）外壳防护（IP）",
+                    "receiveTime": "2025.12.15   —————   2025.12.16",
+                    "experimentTime": "经IP6X防尘试验，外壳内应无明显的灰尘沉积。                 经IPX6防水试验，外壳内应无影响设备正常操作或安全的积水。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "外壳内无粉尘。            外壳内无积水。            防护等级 IP66。           衬垫仍保持在原处。",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "29",
+                    "experimentName": "（防爆防腐接线箱BXJ8050）耐热试验",
+                    "receiveTime": "2025.12.15   —————   2025.12.17",
+                    "experimentTime": "密封垫、O形圈存放在相对湿度90%,温度为95℃的环境中672h,应无明显变化。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "试验部件均无明显变化。",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "30",
+                    "experimentName": "（防爆防腐接线箱BXJ8050）耐寒试验",
+                    "receiveTime": "2025.12.15   —————   2025.12.16",
+                    "experimentTime": "密封垫、O形圈存放在温度为-25℃的环境中24h,应无明显变化。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "试验部件均无明显变化。",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "31",
+                    "experimentName": "（防爆LED照明灯100W）结构检查",
+                    "receiveTime": "2025.12.15   —————   2025.12.17",
+                    "experimentTime": "相关标准要求。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "1.防爆结构符合标准要求；; 2.紧固件、接地、标志符合标准要求；; 3.隔爆接合面参数符合技术文件及标准规定；             4.有外壳防护措施 ；",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "32",
+                    "experimentName": "（防爆LED照明灯100W）抗冲击试验",
+                    "receiveTime": "2025.12.10   —————   2025.12.11",
+                    "experimentTime": "外壳、引入装置、观察窗等部分经1kg重锤，下落高度分别为0.7m/0.4m冲击试验，不应引起影响设备防爆型式失效的任何损伤。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "未损伤，防爆型式未失效。",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "33",
+                    "experimentName": "（防爆LED照明灯100W）外壳防护（IP）",
+                    "receiveTime": "2025.12.10   —————   2025.12.12",
+                    "experimentTime": "经IP6X防尘试验，外壳内应无明显的灰尘沉积。                 经IPX6防水试验，外壳内应无影响设备正常操作或安全的积水。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "外壳内无粉尘。            外壳内无积水。            防护等级 IP66。           衬垫仍保持在原处。",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "34",
+                    "experimentName": "（防爆LED照明灯100W）外壳耐压试验",
+                    "receiveTime": "2025.12.10   —————   2025.12.11",
+                    "experimentTime": "试验后未发生与防爆型式失效的永久性变形或损坏，在结合面任何部位的间隙都不应有永久性的增大。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "1.参考压力测定               接线腔：试验次数：5次       最高爆炸压力： 0.6130MP  ; 2) 电器腔：试验次数：5次  最高爆炸压力： 0.7663MPa  3) 光源腔：5次            最高爆炸压力： 0.677MPa     对样件实施1.5倍参考压力试验，历时10s无损坏",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "35",
+                    "experimentName": "（防爆LED照明灯100W）热剧变试验",
+                    "receiveTime": "2025.12.10   —————   2025.12.12",
+                    "experimentTime": "在82.2℃温度下，用温度为10.0℃,直径为1mm的喷嘴对玻璃透明罩喷水，不发生可见损坏。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "Ⅱ类最高表面温度： 68.8℃;符合Ⅱ类设备T6温度组别。                  Ⅲ类最高表面 温度： 68.8℃;符合粉尘环境T80℃要求 。                   (环境温度按+40℃修正)",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "36",
+                    "experimentName": "（防爆LED照明灯100W）耐热试验",
+                    "receiveTime": "2025.12.5   —————   2025.12.6",
+                    "experimentTime": "密封垫、O形圈存放在相对湿度90%,温度为95℃的环境中672h,应无明显变化。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "试验部件均无明显变化。",
+                    "explainInfo": "合格"
+                },
+                {
+                    "id": "37",
+                    "experimentName": "（防爆LED照明灯100W）耐寒试验",
+                    "receiveTime": "2025.12.5   —————   2025.12.7",
+                    "experimentTime": "密封垫、O形圈存放在温度为-25℃的环境中24h,应无明显变化。",
+                    "experimentStatus": "已完成",
+                    "experimentDesc": "试验部件均无明显变化。",
+                    "explainInfo": "合格"
                 }
             ];
             // 模拟接口延迟
@@ -810,6 +1092,33 @@ export default {
         // 恢复表格滚动（鼠标离开时调用）
         resumeTableScroll() {
             this.isScrollPaused = false;
+        },
+        // 暂停表格滚动（鼠标悬浮时调用）
+        pauseListScroll() {
+            this.isListScrollPaused = true;
+        },
+
+        // 恢复表格滚动（鼠标离开时调用）
+        resumeListScroll() {
+            this.isListScrollPaused = false;
+        },
+        startAutoScroll() {
+            const container = this.$refs.scrollContainer;
+            if (!container) return;
+
+            this.scrollTimer = setInterval(() => {
+                    if (!this.isListScrollPaused) {
+                        // 每次向下滚动指定步长
+                        container.scrollTop += this.scrollStep;
+
+                        // 判断是否滚动到底部（滚动距离 + 容器高度 >= 内容总高度）
+                        const isBottom = container.scrollTop + container.clientHeight >= container.scrollHeight - 1;
+                        if (isBottom) {
+                            // 滚动到底部后，返回顶部（可以加个缓动效果，这里直接回到顶部）
+                            container.scrollTop = 0;
+                        }
+                    }
+            }, this.scrollInterval);
         },
         // 调用彩云API获取上海宝山实时天气
         async getCaiyunRealTimeWeather() {
@@ -921,10 +1230,6 @@ export default {
             clearInterval(this.scrollTimer);
             this.scrollTimer = null;
         }
-        if (this.scrollTimer) {
-            clearInterval(this.scrollTimer);
-            this.scrollTimer = null;
-        }
     },
     mounted() {
 
@@ -933,7 +1238,8 @@ export default {
         this.initTableData();
         // 开启表格实时循环滚动
         this.startTableScroll();
-
+        //设备滚动
+        this.startAutoScroll();
         // 初始化时间
         this.updateDatetime();
         this.timer = setInterval(() => {
@@ -1046,7 +1352,7 @@ export default {
                 }
             }
 
-            width: 483px;
+            width: 403px;
             height: 100%;
             background-color: rgba(5, 25, 53, 0.6);
             border-radius: 6px;
@@ -1456,15 +1762,29 @@ export default {
     margin: 4px 0;
     line-height: 1.4;
 }
+.overview-list::-webkit-scrollbar {
+    width: 6px; /* 滚动条宽度 */
+}
+.overview-list::-webkit-scrollbar-track {
+    background: #092156 !important;
+    border-radius: 3px;
+}
+.overview-list::-webkit-scrollbar-thumb {
+    background: #172E59 !important;
+    border-radius: 3px;
+}
 .overview-list {
     padding: 0 10px;
     font-size: 0;
-
+    height: 250px;
+    /* 2. 纵向溢出显示滚动条，横向溢出隐藏（避免横向滚动） */
+    overflow-y: auto;
+    overflow-x: hidden;
     .overview-card {
         display: inline-block;
-        width: 176px;
+        width: 100%;
         height: 45px;
-        margin: 0 calc(100% - 352px) 20px 0;
+        margin: 5px 0;
 
         background: url('../../assets/images/largeScreen/fire/overview-border.png') no-repeat 100% 100% / 100% 100%;
 
@@ -1487,6 +1807,11 @@ export default {
                 font-size: 16.66px;
                 font-weight: 400;
                 color: #d1d6df;
+            }
+            .card-value2 {
+                font-size: 16.66px;
+                font-weight: 400;
+                color: #0fb269;
             }
         }
     }
