@@ -26,7 +26,7 @@
                 </div>
                 <div class="device-card flex-between">
                     <div class="device-info">
-                        <div class="device-title">今日在审实验</div>
+                        <div class="device-title">今日实验</div>
                         <div class="device-value">
                             {{ deviceOverview.feifangbaogui }}
                             <span class="value-unit">个</span>
@@ -116,7 +116,7 @@
                         <el-table-column
                             label="接收时间 /实验时间"
                             prop="receiveTime"
-                            width="100"
+                            width="86"
                             align="center"
                         ></el-table-column>
 
@@ -140,7 +140,7 @@
                         <el-table-column
                             label="标准要求"
                             prop="experimentTime"
-                            width="250"
+                            width="255"
                             align="center"
                         ></el-table-column>
 
@@ -256,8 +256,8 @@ export default {
             deviceOverview: {
                 duanluqi: '232', //智能断路器
                 fangbaogui: '232', //防爆配电柜
-                feifangbaogui: '3', //非防爆配电柜
-                bianyaqi: '2', //变压器
+                feifangbaogui: '6', //非防爆配电柜
+                bianyaqi: '0', //变压器
             },
             allElectricList:[],
             realAxisData: ['1月', '3月', '5月', '7月', '9月', '11月', '12月'], //X轴
@@ -696,37 +696,41 @@ export default {
             this.tableLoading = true;
             // 模拟多组数据（超过容器高度，触发纵向滚动）
             const mockData =[
+
                 {
                     "id": "1",
-                    "experimentName": "（防爆LED照明灯40W）结构检查",
-                    "receiveTime": "2026.1.22   —————   2026.1.23",
-                    "experimentTime": "相关标准要求。",
-                    "experimentStatus": "已完成",
-                    "experimentDesc": "1.防爆结构符合标准要求;2.紧固件、接地、标志符合标准要求;3.隔爆接合面参数符合技术文件及标准规定;4.有外壳防护措施;",
-                    "explainInfo": "合格"
-                },
-                {
-                    "id": "2",
-                    "experimentName": "（防爆LED照明灯40W）抗冲击试验",
-                    "receiveTime": "2026.1.22   —————   ",
-                    "experimentTime": "外壳、引入装置、观察窗等部分经1kg重锤，下落高度分别为0.7m/0.4m冲击试验，不应引起影响设备防爆型式失效的任何损伤。",
-                    "experimentStatus": "待开始",
-                    "experimentDesc": "",
-                    "explainInfo": ""
-                },
-                {
-                    "id": "3",
-                    "experimentName": "（防爆LED照明灯60W）抗冲击试验",
-                    "receiveTime": "2026.1.23   —————   2026.1.24",
-                    "experimentTime": "外壳、引入装置、观察窗等部分经1kg重锤，下落高度分别为0.7m/0.4m冲击试验，不应引起影响设备防爆型式失效的任何损伤。",
+                    "experimentName": "（防爆防腐接线箱BXJ8050）爬电距离和电气间隙",
+                    "receiveTime": "2026.01.20   ——————    2026.01.23",
+                    "experimentTime": "爬电距离和电气间隙符合相应防爆型式标准的规定。",
                     "experimentStatus": "进行中",
                     "experimentDesc": "",
                     "explainInfo": ""
+
+                },
+                {
+                    "id": "2",
+                    "experimentName": "（防爆防腐接线箱BXJ8050）绝缘介电强度试验",
+                    "receiveTime": "2026.01.20   ——————    2026.01.23",
+                    "experimentTime": "样品承受 2000V、1min 绝缘介电强度试验无击穿和闪络现象。",
+                    "experimentStatus": "进行中",
+                    "experimentDesc": "",
+                    "explainInfo": ""
+
+                },
+                {
+                    "id": "3",
+                    "experimentName": "（防爆照明（动力）配电箱300x300壳体）外壳耐压试验",
+                    "receiveTime": "2026.01.19   ——————    2026.01.23",
+                    "experimentTime": "试验后未发生与防爆型式失效的永久性变形或损坏，在结合面任何部位的间隙都不应有永久性的增大。",
+                    "experimentStatus": "进行中",
+                    "experimentDesc": "",
+                    "explainInfo": ""
+
                 },
                 {
                     "id": "4",
-                    "experimentName": "（防爆LED照明灯40W）热剧变试验",
-                    "receiveTime": "2026.1.22   —————   2026.1.24",
+                    "experimentName": "（防爆LED照明灯50W）热剧变试验",
+                    "receiveTime": "2026.01.20   ——————    2026.01.23",
                     "experimentTime": "在82.2℃温度下，用温度为10.0℃,直径为1mm的喷嘴对玻璃透明罩喷水，不发生可见损坏。",
                     "experimentStatus": "进行中",
                     "experimentDesc": "",
@@ -735,8 +739,28 @@ export default {
                 },
                 {
                     "id": "5",
+                    "experimentName": "（防爆防腐操作柱）耐热试验",
+                    "receiveTime": "2026.01.16   ——————    2026.01.21",
+                    "experimentTime": "壳体、指示灯罩、透明件、密封垫、O形圈存放在相对湿度90%,温度为85℃的环境中672h,应无明显变化。",
+                    "experimentStatus": "进行中",
+                    "experimentDesc": "",
+                    "explainInfo": ""
+
+                },
+                {
+                    "id": "6",
+                    "experimentName": "（防爆LED照明灯GK1601-LED40W）积分球",
+                    "receiveTime": "2026.01.19   ——————    2026.01.23",
+                    "experimentTime": "测试光通量、色温、显色指数",
+                    "experimentStatus": "进行中",
+                    "experimentDesc": "",
+                    "explainInfo": ""
+
+                },
+                {
+                    "id": "5",
                     "experimentName": "（防爆LED照明灯40W）外壳耐压试验",
-                    "receiveTime": "2026.1.20   —————   2026.1.22",
+                    "receiveTime": "2026.01.21   ——————    2026.01.22",
                     "experimentTime": "试验后未发生与防爆型式失效的永久性变形或损坏，在结合面任何部位的间隙都不应有永久性的增大。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "1.参考压力测定               接线腔：试验次数：5次       最高爆炸压力： 0.4130MP  ; 2) 电器腔：试验次数：5次  最高爆炸压力： 0.5663MPa  3) 光源腔：5次            最高爆炸压力： 0.577MPa     对样件实施1.5倍参考压力试验，历时10s无损坏",
@@ -745,7 +769,7 @@ export default {
                 {
                     "id": "6",
                     "experimentName": "（防爆LED照明灯40W）耐热试验",
-                    "receiveTime": "2026.1.18   —————   2026.1.20",
+                    "receiveTime": "2026.01.20   ——————    2026.01.21",
                     "experimentTime": "密封垫、O形圈存放在相对湿度90%,温度为95℃的环境中672h,应无明显变化。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "试验部件均无明显变化。",
@@ -754,7 +778,7 @@ export default {
                 {
                     "id": "7",
                     "experimentName": "（防爆LED照明灯40W）耐寒试验",
-                    "receiveTime": "2026.1.18   —————   2026.1.19",
+                    "receiveTime": "2026.01.19   ——————    2026.01.20",
                     "experimentTime": "密封垫、O形圈存放在温度为-25℃的环境中24h,应无明显变化。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "试验部件均无明显变化。",
@@ -763,7 +787,7 @@ export default {
                 {
                     "id": "8",
                     "experimentName": "（防爆LED照明灯60W）结构检查",
-                    "receiveTime": "2026.1.18   —————   2026.1.20",
+                    "receiveTime": "2026.01.19   ——————    2026.01.20",
                     "experimentTime": "相关标准要求。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "1.防爆结构符合标准要求；; 2.紧固件、接地、标志符合标准要求；; 3.隔爆接合面参数符合技术文件及标准规定；             4.有外壳防护措施 ；",
@@ -772,7 +796,7 @@ export default {
                 {
                     "id": "9",
                     "experimentName": "（防爆LED照明灯40W）外壳防护（IP）",
-                    "receiveTime": "2026.1.18   —————   2026.1.20",
+                    "receiveTime": "2026.01.19   ——————    2026.01.20",
                     "experimentTime": "经IP6X防尘试验，外壳内应无明显的灰尘沉积。经IPX6防水试验，外壳内应无影响设备正常操作或安全的积水。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "外壳内无粉尘。            外壳内无积水。            防护等级 IP66。           衬垫仍保持在原处。",
@@ -781,7 +805,7 @@ export default {
                 {
                     "id": "10",
                     "experimentName": "（防爆LED照明灯60W）外壳防护（IP）",
-                    "receiveTime": "2026.1.15   —————   2026.1.17",
+                    "receiveTime": "2026.01.14   ——————    2026.01.16",
                     "experimentTime": "经IP6X防尘试验，外壳内应无明显的灰尘沉积。                 经IPX6防水试验，外壳内应无影响设备正常操作或安全的积水。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "外壳内无粉尘。            外壳内无积水。            防护等级 IP66。           衬垫仍保持在原处。",
@@ -790,7 +814,7 @@ export default {
                 {
                     "id": "11",
                     "experimentName": "（防爆LED照明灯60W）外壳耐压试验",
-                    "receiveTime": "2026.1.15   —————   2026.1.16",
+                    "receiveTime": "2026.01.15   ——————    2026.01.16",
                     "experimentTime": "试验后未发生与防爆型式失效的永久性变形或损坏，在结合面任何部位的间隙都不应有永久性的增大。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "1.参考压力测定               接线腔：试验次数：5次       最高爆炸压力： 0.4130MP  ; 2) 电器腔：试验次数：5次  最高爆炸压力： 0.5663MPa  3) 光源腔：5次            最高爆炸压力： 0.577MPa     对样件实施1.5倍参考压力试验，历时10s无损坏",
@@ -799,7 +823,7 @@ export default {
                 {
                     "id": "12",
                     "experimentName": "（防爆LED照明灯60W）热剧变试验",
-                    "receiveTime": "2026.1.15   —————   2026.1.17",
+                    "receiveTime": "2026.01.14   ——————    2026.01.16",
                     "experimentTime": "在82.2℃温度下，用温度为10.0℃,直径为1mm的喷嘴对玻璃透明罩喷水，不发生可见损坏。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "Ⅱ类最高表面温度： 68.8℃;符合Ⅱ类设备T6温度组别。                  Ⅲ类最高表面 温度： 68.8℃;符合粉尘环境T80℃要求 。                   (环境温度按+40℃修正)",
@@ -808,7 +832,7 @@ export default {
                 {
                     "id": "13",
                     "experimentName": "（防爆LED照明灯60W）耐热试验",
-                    "receiveTime": "2026.1.10   —————   2026.1.11",
+                    "receiveTime": "2026.01.08   ——————    2026.01.09",
                     "experimentTime": "密封垫、O形圈存放在相对湿度90%,温度为95℃的环境中672h,应无明显变化。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "试验部件均无明显变化。",
@@ -817,7 +841,7 @@ export default {
                 {
                     "id": "14",
                     "experimentName": "（防爆LED照明灯60W）耐寒试验",
-                    "receiveTime": "2026.1.10   —————   2026.1.12",
+                    "receiveTime": "2026.01.06   ——————    2026.01.08",
                     "experimentTime": "密封垫、O形圈存放在温度为-25℃的环境中24h,应无明显变化。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "试验部件均无明显变化。",
@@ -826,7 +850,7 @@ export default {
                 {
                     "id": "15",
                     "experimentName": "（防爆防腐操作柱BZC8050）结构检查",
-                    "receiveTime": "2026.1.10   —————   2026.1.11",
+                    "receiveTime": "2026.01.06   ——————    2026.01.08",
                     "experimentTime": "相关标准要求。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "1.防爆结构符合标准要求；; 2.紧固件、接地、标志符合标准要求；; 3.有外壳防护措施 ；",
@@ -835,7 +859,7 @@ export default {
                 {
                     "id": "16",
                     "experimentName": "（防爆防腐操作柱BZC8050）抗冲击试验",
-                    "receiveTime": "2025.12.30   —————   2025.12.31",
+                    "receiveTime": "2025.12.29   ——————    2025.12.30",
                     "experimentTime": "外壳分别在 87.0℃和-45℃下承受质量为 1kg; 的试验物体，垂直落下高度为 0.7m 的冲击试; 验，结果均无损坏。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "未损伤，防爆型式未失效。",
@@ -844,7 +868,7 @@ export default {
                 {
                     "id": "17",
                     "experimentName": "（防爆防腐操作柱BZC8050）外壳防护（IP）",
-                    "receiveTime": "2025.12.30   —————   2026.1.1",
+                    "receiveTime": "2025.12.28   ——————    2025.12.30",
                     "experimentTime": "经IP6X防尘试验，外壳内应无明显的灰尘沉积。                 经IPX6防水试验，外壳内应无影响设备正常操作或安全的积水。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "外壳内无粉尘。            外壳内无积水。            防护等级 IP66。           衬垫仍保持在原处。",
@@ -853,7 +877,7 @@ export default {
                 {
                     "id": "18",
                     "experimentName": "（防爆防腐操作柱BZC8050）耐热试验",
-                    "receiveTime": "2025.12.30   —————   2025.12.31",
+                    "receiveTime": "2025.12.29   ——————    2025.12.31",
                     "experimentTime": "密封垫、O形圈存放在相对湿度90%,温度为95℃的环境中672h,应无明显变化。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "试验部件均无明显变化。",
@@ -862,7 +886,7 @@ export default {
                 {
                     "id": "19",
                     "experimentName": "（防爆防腐操作柱BZC8050）耐寒试验",
-                    "receiveTime": "2025.12.30   —————   2026.1.1",
+                    "receiveTime": "2025.12.30   ——————    2026.01.1",
                     "experimentTime": "密封垫、O形圈存放在温度为-25℃的环境中24h,应无明显变化。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "试验部件均无明显变化。",
@@ -871,7 +895,7 @@ export default {
                 {
                     "id": "20",
                     "experimentName": "（防爆接线盒BHD51）结构检查",
-                    "receiveTime": "2025.12.25   —————   2025.12.26",
+                    "receiveTime": "2025.12.25   ——————    2025.12.26",
                     "experimentTime": "相关标准要求。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "1.防爆结构符合标准要求；; 2.紧固件、接地、标志符合标准要求；; 3.隔爆接合面参数符合技术文件及标准规定；             4.有外壳防护措施 ；",
@@ -880,7 +904,7 @@ export default {
                 {
                     "id": "21",
                     "experimentName": "（防爆接线盒BHD51）抗冲击试验",
-                    "receiveTime": "2025.12.25   —————   2025.12.27",
+                    "receiveTime": "2025.12.25   ——————    2025.12.25",
                     "experimentTime": "外壳、引入装置、观察窗等部分经1kg重锤，下落高度分别为0.7m/0.4m冲击试验，不应引起影响设备防爆型式失效的任何损伤。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "未损伤，防爆型式未失效。",
@@ -889,7 +913,7 @@ export default {
                 {
                     "id": "22",
                     "experimentName": "（防爆接线盒BHD51）外壳防护（IP）",
-                    "receiveTime": "2025.12.25   —————   2025.12.26",
+                    "receiveTime": "2025.12.25   ——————    2025.12.26",
                     "experimentTime": "经IP6X防尘试验，外壳内应无明显的灰尘沉积。                 经IPX6防水试验，外壳内应无影响设备正常操作或安全的积水。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "外壳内无粉尘。            外壳内无积水。            防护等级 IP66。           衬垫仍保持在原处。",
@@ -898,7 +922,7 @@ export default {
                 {
                     "id": "23",
                     "experimentName": "（防爆接线盒BHD51）外壳耐压试验",
-                    "receiveTime": "2025.12.25   —————   2025.12.27",
+                    "receiveTime": "2025.12.24   ——————    2025.12.26",
                     "experimentTime": "试验后未发生与防爆型式失效的永久性变形或损坏，在结合面任何部位的间隙都不应有永久性的增大。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "1.参考压力测定                 ;  电器腔：试验次数：5次  最高爆炸压力： 0.466MPa       对样件实施1.5倍参考压力试验，历时10s无损坏",
@@ -907,7 +931,7 @@ export default {
                 {
                     "id": "24",
                     "experimentName": "（防爆接线盒BHD51）耐热试验",
-                    "receiveTime": "2025.12.20   —————   2025.12.21",
+                    "receiveTime": "2025.12.22   ——————    2025.12.23",
                     "experimentTime": "密封垫、O形圈存放在相对湿度90%,温度为95℃的环境中672h,应无明显变化。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "试验部件均无明显变化。",
@@ -916,7 +940,7 @@ export default {
                 {
                     "id": "25",
                     "experimentName": "（防爆接线盒BHD51）耐寒试验",
-                    "receiveTime": "2025.12.20   —————   2025.12.22",
+                    "receiveTime": "2025.12.18   ——————    2025.12.19",
                     "experimentTime": "密封垫、O形圈存放在温度为-25℃的环境中24h,应无明显变化。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "试验部件均无明显变化。",
@@ -925,7 +949,7 @@ export default {
                 {
                     "id": "26",
                     "experimentName": "（防爆防腐接线箱BXJ8050）结构检查",
-                    "receiveTime": "2025.12.20   —————   2025.12.21",
+                    "receiveTime": "2025.12.17   ——————    2025.12.18",
                     "experimentTime": "相关标准要求。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "1.防爆结构符合标准要求；; 2.紧固件、接地、标志符合标准要求；; 3.有外壳防护措施 ；",
@@ -934,7 +958,7 @@ export default {
                 {
                     "id": "27",
                     "experimentName": "（防爆防腐接线箱BXJ8050）抗冲击试验",
-                    "receiveTime": "2025.12.20   —————   2025.12.22",
+                    "receiveTime": "2025.12.17   ——————    2025.12.18",
                     "experimentTime": "外壳分别在 87.0℃和-45℃下承受质量为 1kg; 的试验物体，垂直落下高度为 0.7m 的冲击试; 验，结果均无损坏。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "未损伤，防爆型式未失效。",
@@ -943,7 +967,7 @@ export default {
                 {
                     "id": "28",
                     "experimentName": "（防爆防腐接线箱BXJ8050）外壳防护（IP）",
-                    "receiveTime": "2025.12.15   —————   2025.12.16",
+                    "receiveTime": "2025.12.15   ——————    2025.12.16",
                     "experimentTime": "经IP6X防尘试验，外壳内应无明显的灰尘沉积。                 经IPX6防水试验，外壳内应无影响设备正常操作或安全的积水。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "外壳内无粉尘。            外壳内无积水。            防护等级 IP66。           衬垫仍保持在原处。",
@@ -952,7 +976,7 @@ export default {
                 {
                     "id": "29",
                     "experimentName": "（防爆防腐接线箱BXJ8050）耐热试验",
-                    "receiveTime": "2025.12.15   —————   2025.12.17",
+                    "receiveTime": "2025.12.15   ——————    2025.12.17",
                     "experimentTime": "密封垫、O形圈存放在相对湿度90%,温度为95℃的环境中672h,应无明显变化。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "试验部件均无明显变化。",
@@ -961,7 +985,7 @@ export default {
                 {
                     "id": "30",
                     "experimentName": "（防爆防腐接线箱BXJ8050）耐寒试验",
-                    "receiveTime": "2025.12.15   —————   2025.12.16",
+                    "receiveTime": "2025.12.15   ——————    2025.12.16",
                     "experimentTime": "密封垫、O形圈存放在温度为-25℃的环境中24h,应无明显变化。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "试验部件均无明显变化。",
@@ -970,7 +994,7 @@ export default {
                 {
                     "id": "31",
                     "experimentName": "（防爆LED照明灯100W）结构检查",
-                    "receiveTime": "2025.12.15   —————   2025.12.17",
+                    "receiveTime": "2025.12.15   ——————    2025.12.17",
                     "experimentTime": "相关标准要求。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "1.防爆结构符合标准要求；; 2.紧固件、接地、标志符合标准要求；; 3.隔爆接合面参数符合技术文件及标准规定；             4.有外壳防护措施 ；",
@@ -979,7 +1003,7 @@ export default {
                 {
                     "id": "32",
                     "experimentName": "（防爆LED照明灯100W）抗冲击试验",
-                    "receiveTime": "2025.12.10   —————   2025.12.11",
+                    "receiveTime": "2025.12.10   ——————    2025.12.11",
                     "experimentTime": "外壳、引入装置、观察窗等部分经1kg重锤，下落高度分别为0.7m/0.4m冲击试验，不应引起影响设备防爆型式失效的任何损伤。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "未损伤，防爆型式未失效。",
@@ -988,46 +1012,10 @@ export default {
                 {
                     "id": "33",
                     "experimentName": "（防爆LED照明灯100W）外壳防护（IP）",
-                    "receiveTime": "2025.12.10   —————   2025.12.12",
+                    "receiveTime": "2025.12.10   ——————    2025.12.12",
                     "experimentTime": "经IP6X防尘试验，外壳内应无明显的灰尘沉积。                 经IPX6防水试验，外壳内应无影响设备正常操作或安全的积水。",
                     "experimentStatus": "已完成",
                     "experimentDesc": "外壳内无粉尘。            外壳内无积水。            防护等级 IP66。           衬垫仍保持在原处。",
-                    "explainInfo": "合格"
-                },
-                {
-                    "id": "34",
-                    "experimentName": "（防爆LED照明灯100W）外壳耐压试验",
-                    "receiveTime": "2025.12.10   —————   2025.12.11",
-                    "experimentTime": "试验后未发生与防爆型式失效的永久性变形或损坏，在结合面任何部位的间隙都不应有永久性的增大。",
-                    "experimentStatus": "已完成",
-                    "experimentDesc": "1.参考压力测定               接线腔：试验次数：5次       最高爆炸压力： 0.6130MP  ; 2) 电器腔：试验次数：5次  最高爆炸压力： 0.7663MPa  3) 光源腔：5次            最高爆炸压力： 0.677MPa     对样件实施1.5倍参考压力试验，历时10s无损坏",
-                    "explainInfo": "合格"
-                },
-                {
-                    "id": "35",
-                    "experimentName": "（防爆LED照明灯100W）热剧变试验",
-                    "receiveTime": "2025.12.10   —————   2025.12.12",
-                    "experimentTime": "在82.2℃温度下，用温度为10.0℃,直径为1mm的喷嘴对玻璃透明罩喷水，不发生可见损坏。",
-                    "experimentStatus": "已完成",
-                    "experimentDesc": "Ⅱ类最高表面温度： 68.8℃;符合Ⅱ类设备T6温度组别。                  Ⅲ类最高表面 温度： 68.8℃;符合粉尘环境T80℃要求 。                   (环境温度按+40℃修正)",
-                    "explainInfo": "合格"
-                },
-                {
-                    "id": "36",
-                    "experimentName": "（防爆LED照明灯100W）耐热试验",
-                    "receiveTime": "2025.12.5   —————   2025.12.6",
-                    "experimentTime": "密封垫、O形圈存放在相对湿度90%,温度为95℃的环境中672h,应无明显变化。",
-                    "experimentStatus": "已完成",
-                    "experimentDesc": "试验部件均无明显变化。",
-                    "explainInfo": "合格"
-                },
-                {
-                    "id": "37",
-                    "experimentName": "（防爆LED照明灯100W）耐寒试验",
-                    "receiveTime": "2025.12.5   —————   2025.12.7",
-                    "experimentTime": "密封垫、O形圈存放在温度为-25℃的环境中24h,应无明显变化。",
-                    "experimentStatus": "已完成",
-                    "experimentDesc": "试验部件均无明显变化。",
                     "explainInfo": "合格"
                 }
             ];

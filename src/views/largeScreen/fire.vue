@@ -101,7 +101,7 @@
 
 <!--        <div class="fire-box fire-center"></div>-->
         <div class="fire-box">
-            <div class="box-title">单位风险排行</div>
+            <div class="box-title">报警信息</div>
             <div class="fire-risk">
                 <div class="risk-table">
                     <div class="risk-head flex-between">
@@ -123,14 +123,11 @@
                     </div>
                 </div>
             </div>
-            <div class="box-title">近30天报警统计</div>
+            <div class="box-title">区域报警统计</div>
             <div class="fire-analysis">
                 <div class="analysis-top flex-between">
                     <img class="analysis-icon" src="@/assets/images/largeScreen/fire/analysis-icon01.png" alt="" />
                     <div class="analysis-info">
-                        <div class="analysis-title">
-                            <div class="title-text">单位响应率</div>
-                        </div>
 <!--                        <div class="analysis-row flex-between">-->
 <!--                            <div class="analysis-data flex-center">-->
 <!--                                <div>中联伟业</div>-->
@@ -185,7 +182,7 @@
 
 <script>
 import * as echarts from 'echarts';
-import { getOverviewData,fireProportion ,fireProductStatus,fireProductAlert} from '@/api/iot/dashBoard';
+import { getOverviewData,fireProportion ,fireProductStatus,fireProductAlert,fireAlertStatistics} from '@/api/iot/dashBoard';
 
 import 'echarts-gl';
 export default {
@@ -361,8 +358,10 @@ export default {
             this.fireProportion();
             //设备状态检测
             this.fireProductStatus();
-            //单位风险排行
+            //告警信息
             this.fireProductAlert();
+            //近30天报警统计
+            this.fireAlertStatistics();
         },
         getDeviceData() {
             getOverviewData().then((response) => {
@@ -383,6 +382,13 @@ export default {
         fireProductAlert() {
             fireProductAlert().then((response) => {
                 this.riskData = response.data;
+            });
+        },
+        fireAlertStatistics() {
+            fireAlertStatistics().then((response) => {
+                this.warningAnalysisAxis = response.data.warningAnalysisAxis;
+                this.warningAnalysisData = response.data.warningAnalysisData;
+                this.updateInitLineChartBj();
             });
         },
 
@@ -577,14 +583,11 @@ export default {
             };
             this.barChart.setOption(option);
         },
-
-
-
-
-
         initLineChartBj() {
             this.lineChartBj = this.$echarts.init(this.$refs['line-Chart-Bj']);
-            const dataX = ['中联伟业', '中驰山庄', '椰海风情'];
+            this.updateInitLineChartBj();
+        },
+        updateInitLineChartBj() {
             let option = {
                 tooltip: {
                     trigger: 'axis',
@@ -627,9 +630,6 @@ export default {
                     axisTick: { show: false },
                     axisLine: {
                         show: false,
-                    },
-                    axisLine: {
-                        show: false,
                         lineStyle: {
                             color: '#cdd5e2',
                         },
@@ -644,7 +644,7 @@ export default {
                 },
                 series: [
                     {
-                        name: '总流量',
+                        name: '总告警数',
                         smooth: true,
                         type: 'line',
                         // 填充颜色设置

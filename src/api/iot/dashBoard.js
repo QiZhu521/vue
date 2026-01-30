@@ -218,10 +218,24 @@ export function fireProductStatus(query) {
         method: 'get',
     })
 }
-//单位风险排行
+//告警信息
 export function fireProductAlert(query) {
     return request({
         url: '/dashBoard/fireProductAlert',
+        method: 'get',
+    })
+}
+//告警信息
+export function fireAlertStatistics(query) {
+    return request({
+        url: '/dashBoard/fireAlertStatistics',
+        method: 'get',
+    })
+}
+//消防看板近-30天告警记录
+export function fireStatisticsAMonth(query) {
+    return request({
+        url: '/dashBoard/fireStatisticsAMonth',
         method: 'get',
     })
 }

@@ -388,6 +388,7 @@ export default {
                 params: query,
             })
                 .then((res) => {
+                    console.log('TopoToolbox获取成功!',res);
                     if (res.code == 200) {
                         if (res.rows.length > 0) {
                             let newJson = this.getJson();

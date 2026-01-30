@@ -227,6 +227,8 @@ export default {
         getList() {
             this.loading = true;
             listUpload(this.queryParams).then(response => {
+                console.log("baseApi ： "+this.baseApi);
+                console.log(response);
                 this.uploadList = response.rows;
                 this.total = response.total
                 this.loading = false;

@@ -138,9 +138,11 @@
         <div style="width: 100%; text-align: center; font-size: 14px; color: #666; line-height: 32px; margin-top: 50px">
             <span>
                 Copyright © 2024
-                <a href="https://iot.yanfankeji.com/" target="_blank">Yanfan</a>
+                <!--                <a href="https://iot.yanfankeji.com/" target="_blank">Yanfan</a>-->
+                <a target="_blank">Baolin</a>
                 |
-                <a href="https://iot.yanfankeji.com/" target="_blank">{{ $t('index.index.20250324-28') }}</a>
+                <!--                <a href="https://iot.yanfankeji.com/" target="_blank">宝临防爆</a>-->
+                <a target="_blank">宝临防爆</a>
                 | Apache License
             </span>
             <br />

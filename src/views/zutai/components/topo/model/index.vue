@@ -119,7 +119,7 @@ export default {
                 params: this.queryParams,
             })
                 .then((res) => {
-                    // console.log('获取成功!',res);
+                    console.log('model获取成功!',res);
                     if (res.code == 200) {
                         this.uploadList = res.rows;
                         this.total = res.total;

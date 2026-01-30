@@ -32,6 +32,11 @@ import Layout from '@/layout';
 // 公共路由
 export const constantRoutes = [
     {
+        path: '/deviceAddress',
+        component: () => import('@/views/bigScreen2/home'),
+        hidden: true,
+        meta: { bigScreen: true },
+    },{
         path: '/preview',
         component: () => import('@/views/largeScreen/preview'),
         hidden: true,

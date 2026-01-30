@@ -83,7 +83,7 @@
 
 <script>
 import moment from 'moment';
-import { listDeviceShort, listThingsModel } from '@/api/iot/device.js';
+import { listAllDeviceShort, listThingsModel } from '@/api/iot/device.js';
 import { getDataCenterDeviceHistory, getDataCenterCountAlertProcess, getDataCenterCountAlertLevel, getDataCenterCountThingsModelInvoke } from '@/api/data/center.js';
 import { listAlertLog } from '@/api/iot/alertLog';
 
@@ -160,7 +160,7 @@ export default {
                 pageNum: 1,
                 pageSize: 9999,
             };
-            listDeviceShort(params).then((res) => {
+            listAllDeviceShort(params).then((res) => {
                 if (res.code === 200) {
                     this.deviceList = res.rows;
                 }

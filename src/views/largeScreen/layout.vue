@@ -100,7 +100,6 @@ export default {
     watch: {
         active() {
             if (this.active == 1) {
-                console.log("*******************************")
                 this.title = '智慧照明';
                 this.currentBgImage= require('../../assets/images/largeScreen/light.png');
             } else if (this.active == 2) {
@@ -130,6 +129,7 @@ export default {
                 this.currentBgImage= null;
             } else {
                 this.title = '宝临防爆CIS云盾智能系统';
+                this.currentBgImage= require('../../assets/images/largeScreen/lay.png');
             }
         },
     },

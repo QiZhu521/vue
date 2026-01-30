@@ -115,7 +115,7 @@
 
 <script>
 import moment from 'moment';
-import { listDeviceShort, listThingsModel } from '@/api/iot/device.js';
+import { listAllDeviceShort, listThingsModel } from '@/api/iot/device.js';
 import { getSceneModelList, getSceneModelDetail, getSceneModelDataList } from '@/api/scene/list.js';
 import {
     exportDataCenterDeviceHistory,
@@ -249,7 +249,7 @@ export default {
                 pageNum: 1,
                 pageSize: 9999,
             };
-            listDeviceShort(params).then((res) => {
+            listAllDeviceShort(params).then((res) => {
                 if (res.code === 200) {
                     this.devDeviceList = res.rows;
                 }

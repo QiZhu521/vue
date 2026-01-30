@@ -1,25 +1,27 @@
 <template>
     <div class="fire-board layout-board flex-between">
         <div class="fire-box">
-            <div class="box-title">日用电费用</div>
+            <div class="box-title">报警信息</div>
             <div class="fire-data price-table">
                 <div class="data-table">
                     <div class="data-head flex-between">
-                        <div class="data-td">日期</div>
-                        <div class="data-td">用电量</div>
-                        <div class="data-td">费用（万元）</div>
+                        <div class="data-td">序号</div>
+                        <div class="data-td">设备名称</div>
+                        <div class="data-td">位置</div>
+                        <div class="data-td">告警次数</div>
                     </div>
                     <div class="data-body">
-                        <div class="data-row flex-between" v-for="(item, index) in priceData" :key="index">
-                            <div class="data-td">{{ item.date }}</div>
-                            <div class="data-td">{{ item.power }}</div>
-                            <div class="data-td price">{{ item.price }}</div>
+                        <div class="data-row flex-between" v-for="(item, index) in riskData" :key="index">
+                            <div class="data-td">{{ index + 1 }}</div>
+                            <div class="data-td">{{ item.deviceName }}</div>
+                            <div class="data-td">{{ item.address }}</div>
+                            <div class="data-td price">{{ item.count }}</div>
                         </div>
-                        <el-empty :image="nullIcon" :image-size="100" v-if="priceData.length == 0"></el-empty>
+                        <el-empty :image="nullIcon" :image-size="100" v-if="riskData.length == 0"></el-empty>
                     </div>
                 </div>
             </div>
-            <div class="box-title">月用电量趋势</div>
+            <div class="box-title">近30天报警统计</div>
             <div class="fire-power">
                 <div ref="power-chart" style="width: 100%; height: 100%"></div>
             </div>
@@ -58,7 +60,7 @@
                         <div class="device-title">离线数</div>
                     </div>
                     <div class="device-box">
-                        <div class="device-value">{{ deviceData.online }}</div>
+                        <div class="device-value">{{ deviceData.onlineNum }}</div>
                         <img src="@/assets/images/largeScreen/lightBoard/device-bg02.png" alt="" class="device-bg" />
                         <div class="device-title">在线数</div>
                     </div>
@@ -119,22 +121,53 @@
 <script>
 import * as echarts from 'echarts';
 import nullIcon from '@/assets/icon/null.png';
-import {getOnlineData,getDeviceGroupNum,getDailyAlertCount,getTodayAlert,getFireDeviceData} from '@/api/iot/dashBoard';
+import {getOnlineData,getDeviceGroupNum,getDailyAlertCount,getTodayAlert,getFireDeviceData,fireProductAlert,fireStatisticsAMonth} from '@/api/iot/dashBoard';
 export default {
     name: 'FireBoard',
     data() {
         return {
             nullIcon,
-            // 日用电费用-表格数据
-            priceData: [
-                { date: '2025-10-20', power: 1000, price: '1000' },
-                { date: '2025-10-19', power: 2000, price: '2000' },
-                { date: '2025-10-18', power: 3000, price: '3000' },
-                { date: '2025-10-17', power: 4000, price: '4000' },
-                { date: '2025-10-16', power: 5000, price: '5000' },
-                { date: '2025-10-15', power: 6000, price: '6000' },
-                { date: '2025-10-14', power: 7000, price: '7000' },
-                { date: '2025-10-13', power: 8000, price: '8000' },
+            riskData: [
+                {
+                    deviceName: 'AI摄像头',
+                    address: '宝临厂区一号厂房',
+                    count: 211,
+                },
+                {
+                    deviceName: 'AI摄像头',
+                    address: '宝临厂区一号厂房',
+                    count: 211,
+                },
+                {
+                    deviceName: 'AI摄像头',
+                    address: '宝临厂区一号厂房',
+                    count: 211,
+                },
+                {
+                    deviceName: 'AI摄像头',
+                    address: '宝临厂区一号厂房',
+                    count: 211,
+                },
+                {
+                    deviceName: 'AI摄像头',
+                    address: '宝临厂区一号厂房',
+                    count: 211,
+                },
+                {
+                    deviceName: 'AI摄像头',
+                    address: '宝临厂区一号厂房',
+                    count: 211,
+                },
+                {
+                    deviceName: 'AI摄像头',
+                    address: '宝临厂区一号厂房',
+                    count: 211,
+                },
+                {
+                    deviceName: 'AI摄像头',
+                    address: '宝临厂区一号厂房',
+                    count: 211,
+                },
             ],
             // 每日告警数-表格数据
             warningData: [
@@ -228,8 +261,24 @@ export default {
         this.getTodayAlert();
         //设备数量
         this.getFireDeviceData();
+        //告警信息
+        this.fireProductAlert();
+        //近一个月的告警信息
+        this.fireStatisticsAMonth();
     },
     methods: {
+        fireStatisticsAMonth() {
+            fireStatisticsAMonth().then((response) => {
+                this.powerAxisData = response.data.powerAxisData;
+                this.powerData = response.data.powerData;
+                this.updateDrawPowerChart();
+            });
+        },
+        fireProductAlert() {
+            fireProductAlert().then((response) => {
+                this.riskData = response.data;
+            });
+        },
         getFireDeviceData(){
             getFireDeviceData().then((response) => {
                 this.deviceData = response.data.deviceStatusList[0];
@@ -276,11 +325,21 @@ export default {
         },
         drawPowerChart() {
             this.powerChart = this.$echarts.init(this.$refs['power-chart']);
+            this.updateDrawPowerChart();
+            },
+        updateDrawPowerChart() {
             let option = {
                 color: ['#45CDFA'],
                 tooltip: {
                     show: true, // 是否显示提示框
                     trigger: 'axis',
+                    formatter: (params) => {
+                        // params[0] 取第一个系列的tooltip数据
+                        const day = params[0].axisValue; // 获取X轴原始值（如1、2）
+                        const value = params[0].data;    // 获取Y轴数值（告警数）
+                        // 拼接提示内容：X轴显示“X日”，Y轴显示告警数
+                        return `${day}号<br/>告警数：${value}条`;
+                    },
                 },
                 gird: {
                     right: 50,
@@ -304,7 +363,7 @@ export default {
                 },
                 yAxis: {
                     type: 'value',
-                    name: '用电量/kWH',
+                    name: '告警数/条',
                     nameLocation: 'end',
                     nameTextStyle: {
                         color: '#B5C5D4',
@@ -329,24 +388,6 @@ export default {
                         data: this.powerData,
                         type: 'line',
                         symbolSize: 8,
-                        markLine: {
-                            data: [
-                                {
-                                    type: 'average',
-                                    name: '平均值',
-                                    symbol: 'none',
-                                    symbolSize: 0,
-                                    lineStyle: {
-                                        color: '#FFAB08',
-                                    },
-                                    label: {
-                                        color: '#FFAB08',
-                                        position: 'end',
-                                        formatter: '平均值',
-                                    },
-                                },
-                            ],
-                        },
                         areaStyle: {
                             color: new echarts.graphic.LinearGradient(0, 1, 0, 0, [
                                 {
@@ -732,7 +773,7 @@ export default {
                     {
                         name: '每月工单量',
                         type: 'line',
-                        showSymbol: false,
+                        // showSymbol: false,
                         smooth: true,
                         // symbolSize: 8,
                         lineStyle: {
