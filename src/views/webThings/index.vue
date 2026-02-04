@@ -3,7 +3,7 @@
     <el-row :gutter="40">
       <el-col :lg="10" :md="10" :sm="24" :xl="10" :xs="24" style="padding:40px;">
         <div style="padding:30px;margin:20px 0;font-size:14px;">
-          <div style="font-size:28px;font-weight:bold;margin-bottom:20px;">宝临防爆CIS云盾智能系统</div>
+          <div style="font-size:28px;font-weight:bold;margin-bottom:20px;">宝临防爆CIS安工智控系统</div>
         </div>
         <div style="padding:30px;font-size:14px;">
           <div style="float:left;">
