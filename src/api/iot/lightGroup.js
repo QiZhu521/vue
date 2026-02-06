@@ -46,6 +46,13 @@ export function selectViewDeviceList(id){
         method: 'get',
     })
 }
+export function getDeviceNumber(data){// data--id  2智慧安防  3智慧照明   4智慧配电  5智慧消防
+    return request({
+        url: '/iot/lightGroup/device/view/getDeviceNumber',
+        method: 'post',
+        data: data
+    })
+}
 
 export function addDeviceInGroup(data){
     return request({
