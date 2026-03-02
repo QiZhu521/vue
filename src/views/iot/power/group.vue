@@ -2,10 +2,12 @@
     <div>
         <el-card style="margin-bottom: 6px">
             <el-form :model="queryParams" ref="queryForm" :inline="true" label-width="100px"
-                     style="margin-bottom: -20px">
+                     style="margin-bottom: -20px"
+            >
                 <el-form-item label="照明组名称" prop="logName">
                     <el-input v-model="queryParams.groupName" placeholder="请输入照明组名称" clearable size="small"
-                              @keyup.enter.native="handleQuery"/>
+                              @keyup.enter.native="handleQuery"
+                    />
                 </el-form-item>
                 <el-form-item>
                     <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">{{
@@ -23,7 +25,8 @@
             <el-row :gutter="10" class="mb8">
                 <el-col :span="1.5">
                     <el-button type="primary" plain icon="el-icon-plus" size="mini" @click="handleAdd"
-                               v-hasPermi="['iot:log:add']">{{ $t('add') }}
+                               v-hasPermi="['iot:log:add']"
+                    >{{ $t('add') }}
                     </el-button>
                 </el-col>
             </el-row>
@@ -40,22 +43,27 @@
                 <el-table-column label="操作" align="center" class-name="small-padding fixed-width" width="380">
                     <template slot-scope="scope">
                         <el-button size="small" type="info" style="padding: 5px" icon="el-icon-edit"
-                                   @click="handelUpdate(scope.row)" v-hasPermi="['iot:log:edit']">编辑配电组
+                                   @click="handelUpdate(scope.row)" v-hasPermi="['iot:log:edit']"
+                        >编辑配电组
                         </el-button>
                         <el-button size="small" type="success" style="padding: 5px" icon="el-icon-plus"
-                                   @click="handelSelect(scope.row)" v-hasPermi="['iot:log:edit']">添加配电设备
+                                   @click="handelSelect(scope.row)" v-hasPermi="['iot:log:edit']"
+                        >添加配电设备
                         </el-button>
                         <el-button size="small" type="primary" style="padding: 5px" icon="el-icon-view"
-                                   @click="handelView(scope.row)" v-hasPermi="['iot:log:edit']">查看组设备
+                                   @click="handelView(scope.row)" v-hasPermi="['iot:log:edit']"
+                        >查看组设备
                         </el-button>
                         <el-button size="small" type="danger" style="padding: 5px" icon="el-icon-delete"
-                                   @click="handelDelete(scope.row)" v-hasPermi="['iot:log:edit']">删除
+                                   @click="handelDelete(scope.row)" v-hasPermi="['iot:log:edit']"
+                        >删除
                         </el-button>
                     </template>
                 </el-table-column>
             </el-table>
             <pagination v-show="total > 0" :total="total" :page.sync="queryParams.pageNum"
-                        :limit.sync="queryParams.pageSize" @pagination="getList"/>
+                        :limit.sync="queryParams.pageSize" @pagination="getList"
+            />
             <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
                 <el-form ref="form" :model="form" :rules="rules" label-width="100px">
                     <el-form-item label="照明组名称" prop="groupName">
@@ -80,7 +88,8 @@
                     <el-table-column label="操作" align="center" class-name="small-padding fixed-width" width="250">
                         <template slot-scope="scope">
                             <el-button size="small" type="success" style="padding: 5px" icon="el-icon-plus"
-                                       @click="addDevice(scope.row)" v-hasPermi="['iot:log:edit']">添加
+                                       @click="addDevice(scope.row)" v-hasPermi="['iot:log:edit']"
+                            >添加
                             </el-button>
                         </template>
                     </el-table-column>
@@ -93,7 +102,8 @@
                     <el-table-column label="操作" align="center" class-name="small-padding fixed-width" width="250">
                         <template slot-scope="scope">
                             <el-button size="small" type="danger" style="padding: 5px" icon="el-icon-delete"
-                                       @click="deleteDevice(scope.row)" v-hasPermi="['iot:log:edit']">删除
+                                       @click="deleteDevice(scope.row)" v-hasPermi="['iot:log:edit']"
+                            >删除
                             </el-button>
                         </template>
                     </el-table-column>
@@ -103,7 +113,16 @@
     </div>
 </template>
 <script>
-import {addPowerGroup, getPowerGroupList, updatePowerGroup} from "@/api/iot/powerGroup";
+import {
+    addDeviceInGroup,
+    addPowerGroup, deleteDeviceInGroup,
+    deletePowerGroup,
+    getDeviceList,
+    getPowerGroupList,
+    getViewList,
+    updatePowerGroup,
+} from '@/api/iot/powerGroup';
+import { parseTime } from '../../../utils/yanfan';
 
 export default {
     data() {
@@ -111,7 +130,7 @@ export default {
             queryParams: {
                 pageNum: 1,
                 pageSize: 10,
-                groupName: null
+                groupName: null,
             },
             loading: false,
             powerGroupList: [],
@@ -146,17 +165,20 @@ export default {
             groupLoading: false,
             viewLoading: false,
             deviceList: [],
-            viewList: []
-        }
+            viewList: [],
+            currentGroupId: null,
+        };
     },
     methods: {
+        parseTime,
         handleQuery() {
             this.loading = true;
             getPowerGroupList().then(response => {
+                console.log(response.rows);
                 this.powerGroupList = response.rows;
                 this.total = response.total;
                 this.loading = false;
-            })
+            });
         },
         resetQuery() {
             this.resetForm('queryForm');
@@ -164,12 +186,12 @@ export default {
         },
         handleAdd() {
             this.open = true;
-            this.title = "新增配电组"
+            this.title = '新增配电组';
         },
         handelUpdate(row) {
             this.open = true;
-            this.title = "修改配电组"
-            this.form = row
+            this.title = '修改配电组';
+            this.form = row;
 
         },
         submitForm() {
@@ -180,13 +202,13 @@ export default {
                             this.$modal.msgSuccess('修改成功');
                             this.open = false;
                             this.getList();
-                        })
+                        });
                     } else {
                         addPowerGroup(this.form).then((response) => {
                             this.$modal.msgSuccess('新增成功');
                             this.open = false;
                             this.getList();
-                        })
+                        });
                     }
                 }
             });
@@ -199,32 +221,64 @@ export default {
             this.form = {
                 id: null,
                 groupName: null,
-                sort: null
+                sort: null,
             };
             this.resetForm('form');
         },
-        handelSelect() {
-            this.groupOpen  = true;
-            this.groupTitle = '分配设备'
+        handelSelect(row) {
+            this.groupOpen = true;
+            this.groupTitle = '分配设备';
+            this.groupLoading = true;
+            this.currentGroupId = row.id;
+            getDeviceList(row.id).then(response => {
+                this.deviceList = response.rows;
+                this.groupLoading = false;
+            });
         },
-        handelView() {
+        handelView(row) {
             this.viewOpen = true;
             this.viewTitle = '配电设备';
+            this.currentGroupId = row.id;
+            getViewList(row.id).then(response => {
+                this.viewList = response.rows;
+            });
         },
-        handelDelete() {
+        handelDelete(row) {
+            deletePowerGroup(row.id).then(response => {
+                this.getList();
+            });
+        },
+        addDevice(row) {
+            this.groupLoading = true;
+            addDeviceInGroup({ groupId: this.currentGroupId, deviceId: row.deviceId }).then(response => {
+                getDeviceList(this.currentGroupId).then(response => {
+                    this.deviceList = response.rows;
+                    this.groupLoading = false;
+                });
+            });
+        },
+        deleteDevice(row) {
+            this.viewLoading = true;
+            deleteDeviceInGroup({ id: row.id, groupId: this.currentGroupId, deviceId: row.deviceId }).then(response => {
+                getViewList(this.currentGroupId).then(response => {
+                    this.viewList = response.rows;
+                    this.viewLoading = false;
+                });
+            });
         },
         getList() {
             this.loading = true;
             getPowerGroupList().then(response => {
+                console.log(response.rows);
                 this.powerGroupList = response.rows;
                 this.total = response.total;
                 this.loading = false;
-            })
-        }
+            });
+        },
     },
     mounted() {
-        this.getList()
-    }
-}
+        this.getList();
+    },
+};
 </script>
 
