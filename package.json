@@ -1,7 +1,7 @@
 {
     "name": "yanfan",
     "version": "4.0.0",
-    "description": "宝临防爆CIS云盾智能系统",
+    "description": "宝临防爆CIS安工智控系统",
     "author": "yanfan",
     "scripts": {
         "dev": "vue-cli-service serve",

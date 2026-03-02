@@ -10,7 +10,7 @@
                           <div>Yanfan</div>
                             <div
                                 style="letter-spacing: 1.5px; font-size: 20px; font-weight: 600; margin-top: -8px; margin-left: 3px">
-                                宝临防爆CIS云盾智能系统
+                                宝临防爆CIS安工智控系统
                             </div>
                         </div>
                     </div>

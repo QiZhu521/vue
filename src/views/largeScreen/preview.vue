@@ -71,7 +71,7 @@ export default {
     name: 'Preview',
     data() {
         return {
-            title: '上海宝临防爆-CIS云盾系统中心',
+            title: '宝临防爆CIS安工智控系统',
             // 中心文字
             previewCenter: '数据中心',
             // 预览列表

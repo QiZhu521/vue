@@ -1,18 +1,34 @@
 <template>
     <div>
-        <el-card style="margin-bottom: 6px">
-            <el-row ype="flex" :gutter="30" style="flex-wrap: wrap">
+        <el-card style="margin-bottom: 6px;text-align: center">
+            <!-- 修正ype为type，flex布局保持不变 -->
+            <el-row type="flex" :gutter="30" style="flex-wrap: wrap">
+                <!-- 照明设备总数 -->
                 <el-col :span="8">
-                    <el-card shadow="hover">
-                        <el-icon name="sunny"></el-icon>
-                        照明设备总数
+                    <el-card shadow="hover" class="stat-card">
+<!--                        <el-icon name="sunny" class="stat-icon"></el-icon>-->
+                        <div class="stat-label">照明设备总数</div>
+                        <!-- 动态绑定总数，空值兜底显示0 -->
+                        <div class="device-num">{{ deviceNum.deviceNum || 0 }}</div>
                     </el-card>
                 </el-col>
+                <!-- 在线数 -->
                 <el-col :span="8">
-                    <el-card shadow="hover">在线数</el-card>
+                    <el-card shadow="hover" class="stat-card">
+<!--                        <el-icon name="connection" class="stat-icon online-icon"></el-icon>-->
+                        <div class="stat-label">在线数</div>
+                        <!-- 动态绑定在线数，空值兜底显示0 -->
+                        <div class="device-onlineNum">{{ deviceNum.onlineNum || 0 }}</div>
+                    </el-card>
                 </el-col>
+                <!-- 离线数 -->
                 <el-col :span="8">
-                    <el-card shadow="hover">离线数</el-card>
+                    <el-card shadow="hover" class="stat-card">
+<!--                        <el-icon name="disconnect" class="stat-icon offline-icon"></el-icon>-->
+                        <div class="stat-label">离线数</div>
+                        <!-- 动态绑定离线数，空值兜底显示0 -->
+                        <div class="device-underlineNum">{{ deviceNum.underlineNum || 0 }}</div>
+                    </el-card>
                 </el-col>
             </el-row>
         </el-card>
@@ -91,7 +107,7 @@
     </div>
 </template>
 <script>
-import {getLightGroupList, selectViewDeviceList} from "@/api/iot/lightGroup";
+import {getLightGroupList, selectViewDeviceList,getDeviceNumber} from "@/api/iot/lightGroup";
 import {serviceInvoke} from "@/api/iot/runstatus";
 
 export default {
@@ -99,6 +115,11 @@ export default {
     data() {
         return {
             activeNames: null,
+            deviceNum: {
+                deviceNum: 0,
+                onlineNum: 0,
+                underlineNum: 0
+            },
             list: [],
             deviceList: [],
             loading : false
@@ -111,7 +132,20 @@ export default {
             console.log(val);
             if (val !== ''){
                 this.getDeviceList(val);
+                this.getDeviceNumber(val);
+            }else {
+                this.getDeviceNumber();
             }
+        },
+        // 查询照明组列表
+        getDeviceNumber(val) {
+            const data = {
+                id: 3,
+                lightGroupId: val,
+            };
+            getDeviceNumber(data).then(response => {
+                this.deviceNum = response.data;
+            })
         },
         // 查询照明组列表
         getGroupList() {
@@ -119,6 +153,7 @@ export default {
                 this.list = response.rows;
                 this.activeNames = this.list[0].id;
                 this.getDeviceList(this.activeNames);
+                this.getDeviceNumber(this.activeNames);
             })
         },
         getDeviceList(groupId) {
@@ -175,5 +210,17 @@ export default {
 </script>
 
 <style scoped lang="scss">
+.device-num{
+    font-size: 35px;
+    color: #0782D8;
+}
 
+.device-onlineNum{
+    font-size: 35px;
+    color: #03DB6C;
+}
+.device-underlineNum{
+    font-size: 35px;
+    color: red;
+}
 </style>

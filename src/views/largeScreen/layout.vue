@@ -92,8 +92,8 @@ export default {
             active: null,
             layoutTime: '',
             setInter: null,
-            companyName: '宝临防爆CIS云盾智能系统',
-            title: '宝临防爆CIS云盾智能系统',
+            companyName: '宝临防爆CIS安工智控系统',
+            title: '宝临防爆CIS安工智控系统',
             currentBgImage: require('../../assets/images/largeScreen/lay.png')
         };
     },
@@ -128,7 +128,7 @@ export default {
                 // this.currentBgImage=require('../../assets/images/largeScreen/laboratory.png')
                 this.currentBgImage= null;
             } else {
-                this.title = '宝临防爆CIS云盾智能系统';
+                this.title = '宝临防爆CIS安工智控系统';
                 this.currentBgImage= require('../../assets/images/largeScreen/lay.png');
             }
         },
