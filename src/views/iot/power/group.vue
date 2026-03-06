@@ -212,6 +212,7 @@ export default {
                     }
                 }
             });
+            this.reset();
         },
         cancel() {
             this.open = false;
