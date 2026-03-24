@@ -159,7 +159,7 @@ export default {
         getDeviceList(groupId) {
             this.loading = true;
             selectViewDeviceList(groupId).then(response => {
-                this.deviceList = response.rows.map(row => {
+                this.deviceList = response.map(row => {
                     const updatedModels = row.thingsModels.map(model => {
                         // 打印当前model的value值（关键新增代码）
                         return ({

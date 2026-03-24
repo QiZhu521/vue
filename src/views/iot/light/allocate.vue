@@ -243,8 +243,8 @@ export default {
             this.viewTitle = "照明组设备"
             this.viewOpen = true;
             selectViewDeviceList(row.id).then(response => {
-                this.viewList = response.rows;
-                this.viewTotal = response.total;
+                this.viewList = response;
+                // this.viewTotal = response.total;
             })
         },
         addDevice(row) {
