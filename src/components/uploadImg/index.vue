@@ -11,7 +11,7 @@
         :accept="accept" :on-error="handleUploadError" :on-success="handleUploadSuccess"
         :before-upload="compressedImage" :auto-upload="autoLoad" :http-request="uploadFile" :on-change="change"
         :data="data" :action="actionUrl">
-        <el-button size="mini" type="primary">{{ $t('index.dialog.20250324-02') }}</el-button></el-button>
+        <el-button size="mini" type="primary">{{ $t('index.dialog.20250324-02') }}</el-button>
         <div slot="tip" class="el-upload__tip">只能上传jpg/png文件，且不超过500k</div>
       </el-upload>
       <el-upload v-else ref="upload" style="margin-top:12px" :show-file-list="false" :headers="headers" :accept="accept"

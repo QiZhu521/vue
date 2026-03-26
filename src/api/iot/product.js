@@ -76,3 +76,19 @@ export function selectByTempleId(params) {
     params: params
   })
 }
+
+// 根据采集点模板id查询所有产品
+export function selectDeviceById(id) {
+    return request({
+        url: '/iot/product/device/list/' + id,
+        method: 'get'
+    })
+}
+// 根据采集点模板id查询所有产品
+export function selectProductAllList() {
+    return request({
+        url: '/iot/product/allList',
+        method: 'get'
+    })
+}
+

@@ -22,6 +22,7 @@ const port = process.env.port || process.env.npm_config_port || 80; // 端口
 //分片打包
 
 module.exports = {
+    transpileDependencies: ['pdfjs-dist'],
     runtimeCompiler: true,
     // 部署生产环境和开发环境下的URL。
     // 默认情况下，Vue CLI 会假设你的应用是被部署在一个域名的根路径上
