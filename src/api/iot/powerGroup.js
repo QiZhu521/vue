@@ -69,3 +69,18 @@ export function deleteDeviceInGroup(data){
         data: data
     })
 }
+export function queryPowerGroupLine(data){
+    return request({
+        url: '/iot/powerGroup/powerLine',
+        method: 'post',
+        data: data
+    })
+}
+
+export function updateDeviceInGroupMaster(data){
+    return request({
+        url: '/iot/powerGroup/updateDeviceInGroupMaster',
+        method: 'post',
+        data: data
+    })
+}

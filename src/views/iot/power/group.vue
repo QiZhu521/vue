@@ -40,7 +40,7 @@
                     </template>
                 </el-table-column>
                 <el-table-column label="备注" align="center" prop="remark"/>
-                <el-table-column label="操作" align="center" class-name="small-padding fixed-width" width="380">
+                <el-table-column label="操作" align="center" class-name="small-padding fixed-width" width="470">
                     <template slot-scope="scope">
                         <el-button size="small" type="info" style="padding: 5px" icon="el-icon-edit"
                                    @click="handelUpdate(scope.row)" v-hasPermi="['iot:log:edit']"
@@ -53,6 +53,10 @@
                         <el-button size="small" type="primary" style="padding: 5px" icon="el-icon-view"
                                    @click="handelView(scope.row)" v-hasPermi="['iot:log:edit']"
                         >查看组设备
+                        </el-button>
+                        <el-button size="small" type="warning" style="padding: 5px" icon="el-icon-set-up"
+                                   @click="handelLine(scope.row)" v-hasPermi="['iot:log:edit']"
+                        >查看线路图
                         </el-button>
                         <el-button size="small" type="danger" style="padding: 5px" icon="el-icon-delete"
                                    @click="handelDelete(scope.row)" v-hasPermi="['iot:log:edit']"
@@ -102,6 +106,11 @@
                     <el-table-column label="操作" align="center" class-name="small-padding fixed-width" width="250">
                         <template slot-scope="scope">
                             <el-button size="small" type="danger" style="padding: 5px" icon="el-icon-delete"
+                                       @click="updateDevice(scope.row)" v-hasPermi="['iot:log:view']"
+                                       v-if="scope.row.isMaster !== 1"
+                            >设为总开
+                            </el-button>
+                            <el-button size="small" type="danger" style="padding: 5px" icon="el-icon-delete"
                                        @click="deleteDevice(scope.row)" v-hasPermi="['iot:log:edit']"
                             >删除
                             </el-button>
@@ -115,12 +124,14 @@
 <script>
 import {
     addDeviceInGroup,
-    addPowerGroup, deleteDeviceInGroup,
+    addPowerGroup,
+    deleteDeviceInGroup,
     deletePowerGroup,
     getDeviceList,
     getPowerGroupList,
     getViewList,
     updatePowerGroup,
+    updateDeviceInGroupMaster
 } from '@/api/iot/powerGroup';
 import { parseTime } from '../../../utils/yanfan';
 
@@ -241,7 +252,19 @@ export default {
             this.viewTitle = '配电设备';
             this.currentGroupId = row.id;
             getViewList(row.id).then(response => {
-                this.viewList = response.rows;
+                this.viewList = response;
+            });
+        },
+        handelLine(row) {
+            let groupId = 0;
+            if (row != null) {
+                groupId = row.id;
+            }
+            this.$router.push({
+                path: '/iotdev/power/powerLine',
+                query: {
+                    groupId: groupId,
+                },
             });
         },
         handelDelete(row) {
@@ -256,6 +279,13 @@ export default {
                     this.deviceList = response.rows;
                     this.groupLoading = false;
                 });
+            });
+        },
+        updateDevice(row) {
+            this.viewLoading = true;
+            updateDeviceInGroupMaster({ groupId: this.currentGroupId, deviceId: row.deviceId }).then(response => {
+                this.viewLoading = false;
+                this.viewOpen = false;
             });
         },
         deleteDevice(row) {

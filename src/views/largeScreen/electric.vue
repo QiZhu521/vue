@@ -1,6 +1,19 @@
 <template>
     <div class="electric flex-between">
-        <div class="electric-box">
+        <!-- 隐藏/显示 按钮 -->
+        <div
+            class="toggle-btn"
+            @click="toggleScreen"
+            :class="isHidden ? 'toggle-btn-right' : ''"
+        >
+            {{ isHidden ? '显示' : '隐藏' }}
+        </div>
+
+        <div
+            class="electric-box electric-left"
+            :class="{ moveLeft: isHidden }"
+        >
+            <!-- 你原来的左侧内容不变 -->
             <div class="box-title">设备统计</div>
             <div class="electric-device flex-center">
                 <div class="device-card flex-between" @click="findDevice(deviceOverview.duanluqiProductId)">
@@ -83,7 +96,12 @@
                 <div ref="echartsRef" style="width: 100%; height: 100%"></div>
             </div>
         </div>
-        <div class="electric-box electric-center flex-center">
+
+        <div
+            class="electric-box electric-center flex-center"
+            :class="{ moveDown: isHidden }"
+        >
+            <!-- 你原来的中间内容不变 -->
             <div class="center-card online">
                 <div class="center-value">{{ deviceStatus.onlineNum }}</div>
                 <div class="center-title">在线</div>
@@ -97,13 +115,17 @@
                 <div class="center-title">告警</div>
             </div>
         </div>
-        <div class="electric-box">
+
+        <div
+            class="electric-box electric-right"
+            :class="{ moveRight: isHidden }"
+        >
+            <!-- 你原来的右侧内容不变 -->
             <div class="box-title">
                 告警记录
                 <div class="title-select">
                     <div class="select-btn flex-center">
                         <div class="btn-text" @click="goLayout(3)"><a style="color: #01f0ff">更多</a></div>
-<!--                        <img src="@/assets/images/largeScreen/electric/title-point.png" alt="" class="btn-point" />-->
                     </div>
                 </div>
             </div>
@@ -119,7 +141,6 @@
                             <div class="warn-info">{{ item.date }}</div>
                         </div>
                     </div>
-
                     <div class="warn-line"></div>
                 </div>
                 <el-empty :image="nullIcon" :image-size="100" v-if="warningData.length == 0"></el-empty>
@@ -129,7 +150,6 @@
                 <div class="title-select">
                     <div class="select-btn flex-center">
                         <div class="btn-text" @click="goLayout(2)"><a style="color: #01f0ff">更多</a></div>
-<!--                        <img src="@/assets/images/largeScreen/electric/title-point.png" alt="" class="btn-point" />-->
                     </div>
                 </div>
             </div>
@@ -145,7 +165,6 @@
                             <div class="warn-info">{{ item.date }}</div>
                         </div>
                     </div>
-
                     <div class="warn-line"></div>
                 </div>
                 <el-empty :image="nullIcon" :image-size="100" v-if="slightData.length == 0"></el-empty>
@@ -161,7 +180,6 @@
                     </div>
                 </div>
             </div>
-
             <div class="electric-current">
                 <div ref="bar-chart" style="width: 100%; height: 100%" v-if="this.rankSeriesData.length != 0"></div>
                 <el-empty :image="nullIcon" :image-size="100" v-if="this.rankSeriesData.length == 0"></el-empty>
@@ -179,6 +197,7 @@ export default {
     name: 'Electric',
     data() {
         return {
+            isHidden: false, // 控制显示隐藏
             index:0,
             dateList:[],
             currentYear:0,
@@ -322,11 +341,6 @@ export default {
     created() {
         // 立即执行一次
         this.executeMethods();
-        //
-        // // 设置定时器，每10秒执行一次
-        // this.timer = setInterval(() => {
-        //     this.executeMethods();
-        // }, 10000);
         this.getYear();
     },
     activated() {
@@ -349,9 +363,12 @@ export default {
         }
     },
     methods: {
+        // 隐藏/显示 切换
+        toggleScreen() {
+            this.isHidden = !this.isHidden;
+        },
         getYear() {
             this.currentYear = new Date().getFullYear()
-
         },
         nextYear() {
             this.currentYear = this.currentYear-1;
@@ -552,10 +569,6 @@ export default {
         updateLineChart() {
             this.myChart.setOption({
                 color: ['rgba(32, 100, 175,0.5)', '#F19F09', '#F4DF58'],
-                tooltip: {
-                    show: true, // 是否显示提示框
-                    trigger: 'axis',
-                },
                 grid: {
                     left: '40',
                     right: '40',
@@ -791,182 +804,6 @@ export default {
                 ],
             });
         },
-        // initLineChart() {
-        //     // 注册自定义图形
-        //     this.registerCustomShapes();
-        //     const container = this.$refs.echartsRef;
-        //     const width = container.offsetWidth;
-        //     const height = container.offsetHeight;
-        //     this.myChart = echarts.init(container, null, {
-        //         width: width,
-        //         height: height,
-        //     });
-        //     // const option = this.getOption();
-        //     this.updateBarChart();
-        //
-        //     // 监听窗口resize事件，让图表自适应
-        //     window.addEventListener('resize', () => {
-        //         if (this.myChart) {
-        //             this.myChart.resize();
-        //         }
-        //     });
-        // },
-        // registerCustomShapes() {
-        //     // 绘制左侧面
-        //     const CubeLeft = echarts.graphic.extendShape({
-        //         shape: {
-        //             x: 0,
-        //             y: 0,
-        //         },
-        //         buildPath: (ctx, shape) => {
-        //             const xAxisPoint = shape.xAxisPoint;
-        //             const c0 = [shape.x, shape.y];
-        //             const c1 = [shape.x - this.offsetX, shape.y - this.offsetY];
-        //             const c2 = [xAxisPoint[0] - this.offsetX, xAxisPoint[1] - this.offsetY];
-        //             const c3 = [xAxisPoint[0], xAxisPoint[1]];
-        //             ctx.moveTo(c0[0], c0[1]).lineTo(c1[0], c1[1]).lineTo(c2[0], c2[1]).lineTo(c3[0], c3[1]).closePath();
-        //         },
-        //     }); // 绘制右侧面
-        //     const CubeRight = echarts.graphic.extendShape({
-        //         shape: {
-        //             x: 0,
-        //             y: 0,
-        //         },
-        //         buildPath: (ctx, shape) => {
-        //             const xAxisPoint = shape.xAxisPoint;
-        //             const c1 = [shape.x, shape.y];
-        //             const c2 = [xAxisPoint[0], xAxisPoint[1]];
-        //             const c3 = [xAxisPoint[0] + this.offsetX, xAxisPoint[1] - this.offsetY];
-        //             const c4 = [shape.x + this.offsetX, shape.y - this.offsetY];
-        //             ctx.moveTo(c1[0], c1[1]).lineTo(c2[0], c2[1]).lineTo(c3[0], c3[1]).lineTo(c4[0], c4[1]).closePath();
-        //         },
-        //     });
-        //
-        //     // 绘制顶面
-        //     const CubeTop = echarts.graphic.extendShape({
-        //         shape: {
-        //             x: 0,
-        //             y: 0,
-        //         },
-        //         buildPath: (ctx, shape) => {
-        //             const c1 = [shape.x, shape.y];
-        //             const c2 = [shape.x + this.offsetX, shape.y - this.offsetY];
-        //             const c3 = [shape.x, shape.y - this.offsetX];
-        //             const c4 = [shape.x - this.offsetX, shape.y - this.offsetY];
-        //             ctx.moveTo(c1[0], c1[1]).lineTo(c2[0], c2[1]).lineTo(c3[0], c3[1]).lineTo(c4[0], c4[1]).closePath();
-        //         },
-        //     });
-        //
-        //     // 注册三个面图形
-        //     echarts.graphic.registerShape('CubeLeft', CubeLeft);
-        //     echarts.graphic.registerShape('CubeRight', CubeRight);
-        //     echarts.graphic.registerShape('CubeTop', CubeTop);
-        // },
-        // updateBarChart() {
-        //     this.myChart.setOption(
-        //         {
-        //             tooltip: {
-        //                 show: true, // 是否显示提示框
-        //                 trigger: 'axis',
-        //             },
-        //             grid: {
-        //                 left: '3%',
-        //                 right: '4%',
-        //                 bottom: '10%',
-        //                 top: '15%',
-        //                 containLabel: true,
-        //             },
-        //             xAxis: {
-        //                 type: 'category',
-        //                 data: this.powerAxisData,
-        //                 axisLine: { lineStyle: { color: '#ABCCDD' } },
-        //                 axisLabel: { color: '#A5C9DB', fontSize: 18 },
-        //                 axisTick: { show: false },
-        //             },
-        //             yAxis: {
-        //                 type: 'value',
-        //                 name: '电量（kw/h）',
-        //                 nameTextStyle: {
-        //                     color: '#A5C9DB',
-        //                     fontSize: 14,
-        //                     align: 'left',
-        //                     padding: [0, 0, 0, -30],
-        //                 },
-        //                 axisLine: {
-        //                     show: false,
-        //                     lineStyle: { color: '#fff' },
-        //                 },
-        //                 min: 0,
-        //                 axisLabel: { color: '#fff', fontSize: 14 },
-        //                 splitLine: {
-        //                     lineStyle: {
-        //                         color: 'rgba(124, 148, 171, 0.6)',
-        //                         type: 'dashed',
-        //                     },
-        //                 },
-        //             },
-        //             series: [
-        //                 {
-        //                     type: 'custom',
-        //                     renderItem: (params, api) => {
-        //                         const location = api.coord([api.value(0), api.value(1)]);
-        //                         return {
-        //                             type: 'group',
-        //                             children: [
-        //                                 {
-        //                                     type: 'CubeLeft',
-        //                                     shape: {
-        //                                         api,
-        //                                         xValue: api.value(0),
-        //                                         yValue: api.value(1),
-        //                                         x: location[0],
-        //                                         y: location[1],
-        //                                         xAxisPoint: api.coord([api.value(0), 0]),
-        //                                     },
-        //                                     style: {
-        //                                         fill: '#5cc7e48a',
-        //                                     },
-        //                                 },
-        //                                 {
-        //                                     type: 'CubeRight',
-        //                                     shape: {
-        //                                         api,
-        //                                         xValue: api.value(0),
-        //                                         yValue: api.value(1),
-        //                                         x: location[0],
-        //                                         y: location[1],
-        //                                         xAxisPoint: api.coord([api.value(0), 0]),
-        //                                     },
-        //                                     style: {
-        //                                         fill: '#5cc7e48a',
-        //                                     },
-        //                                 },
-        //                                 {
-        //                                     type: 'CubeTop',
-        //                                     shape: {
-        //                                         api,
-        //                                         xValue: api.value(0),
-        //                                         yValue: api.value(1),
-        //                                         x: location[0],
-        //                                         y: location[1],
-        //                                         xAxisPoint: api.coord([api.value(0), 0]),
-        //                                     },
-        //                                     style: {
-        //                                         fill: '#5cc7e4',
-        //                                     },
-        //                                 },
-        //                             ],
-        //                         };
-        //                     },
-        //                     data: this.powerSeriesData,
-        //                 },
-        //             ],
-        //         }
-        //     );
-        // },
-        // getOption() {
-        //     return ;
-        // },
         initBarChart() {
             this.barChart = this.$echarts.init(this.$refs['bar-chart']);
             let echartData = this.rankSeriesData;
@@ -1144,8 +981,6 @@ export default {
     mounted() {
         this.initLineChart();
         this.initBarChart();
-
-        // this.resize();
     },
 };
 </script>
@@ -1155,6 +990,75 @@ export default {
     .electric {
         width: 100%;
         height: 100%;
+        position: relative; /* 让按钮绝对定位生效 */
+
+        /* 隐藏/显示 按钮样式 */
+        .toggle-btn {
+            position: fixed;
+            top: 10%;
+            right: 26%;
+            z-index: 9999;
+            padding: 8px 16px;
+            color: #ffffff;
+            text-align: center;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.6s ease;
+            width: 65px;
+            height: 27px;
+            background: url('../../assets/images/largeScreen/electric/title-btn-bg.png') no-repeat 100% 100% / 100% 100%;
+            &.hidden {
+                right: 20px; /* 隐藏后固定在最右侧 */
+            }
+        }
+        /* 隐藏/显示 按钮样式 */
+        .toggle-btn-right {
+            width: 65px;
+            height: 27px;
+            background: url('../../assets/images/largeScreen/electric/title-btn-bg.png') no-repeat 100% 100% / 100% 100%;
+            position: fixed;
+            top: 10%;
+            right: 0%;
+            z-index: 9999;
+            padding: 8px 16px;
+            background: #01f0ff;
+            color: #051935;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.6s ease;
+
+            &.hidden {
+                right: 20px; /* 隐藏后固定在最右侧 */
+            }
+        }
+
+        /* 三个面板默认过渡 */
+        .electric-box {
+            transition: all 0.8s ease;
+            position: relative;
+        }
+
+        /* 左侧向左移出 */
+        .electric-left.moveLeft {
+            transform: translateX(-150%);
+            opacity: 0;
+        }
+
+        /* 中间向下移出 */
+        .electric-center.moveDown {
+            transform: translateY(150%);
+            opacity: 0;
+        }
+
+        /* 右侧向右移出 */
+        .electric-right.moveRight {
+            transform: translateX(150%);
+            opacity: 0;
+        }
 
         .box-title {
             width: 100%;
