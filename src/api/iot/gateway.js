@@ -69,3 +69,66 @@ export function editGatewayBatch(data) {
     data: data
   })
 }
+
+
+
+// 智能网关列表
+export function getGatewayList(data) {
+    return request({
+        url: '/iot/gateway/gatewayList',
+        method: 'post',
+        data: data
+    })
+}
+// 智能网关新增
+export function addIotGateway(data) {
+    return request({
+        url: '/iot/gateway/add',
+        method: 'post',
+        data: data
+    })
+}
+// 智能网关编辑
+export function updateIotGateway(data) {
+    return request({
+        url: '/iot/gateway/update',
+        method: 'post',
+        data: data
+    })
+}
+// 智能网关绑定设备
+export function addGatewayDevice(data) {
+    return request({
+        url: '/iot/gateway/addGatewayDevice',
+        method: 'post',
+        data: data
+    })
+}
+export function deleteGateway(id) {
+    return request({
+        url: '/iot/gateway/' + id,
+        method: 'delete',
+    });
+}
+export function deleteDeviceInGateway(id) {
+    return request({
+        url: '/iot/gateway/deleteDeviceInGateway/' + id,
+        method: 'delete',
+    });
+}
+// 查询未绑定的设备
+export function getDeviceList(data) {
+    return request({
+        url: '/iot/gateway/getDeviceList',
+        method: 'get',
+        params: data
+    })
+}
+// 查询已绑定的设备
+export function getGatewayDeviceList(data) {
+    return request({
+        url: '/iot/gateway/getGatewayDeviceList',
+        method: 'get',
+        params: data
+    })
+}
